@@ -1,0 +1,137 @@
+{
+ "script": "design_inputs",
+ "section": "A",
+ "title": "Design inputs and power budget",
+ "checks": [
+  {
+   "label": "motor is the smallest standard rating above demand",
+   "value": 7.5,
+   "allowable": 6.611111111111111,
+   "higher_is_better": true,
+   "ratio": 1.134453781512605,
+   "unit": "kW",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "tip speed inside the 76 to 117 m/s hammer mill band",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "peak to mean is below peak to idle, as it must be",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "published power.specific_grinding_energy_kWh_per_t",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "published power.grinding_power_kW",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "published power.total_demand_kW",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "published power.motor.rated_kW",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "published power.motor.margin_percent",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "published power.motor.torque_Nm",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "published power.peak_to_idle_ratio",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "published power.peak_to_mean_ratio",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "published rotor.tip_speed_m_per_s",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "published rotor.hammer_length_mm",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  }
+ ]
+}

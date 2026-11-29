@@ -1,0 +1,97 @@
+{
+ "script": "pulleys",
+ "section": "D",
+ "title": "V-belt sheave bodies",
+ "checks": [
+  {
+   "label": "driver rim meets the clutch's 14 mm requirement",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "both hubs respect Khurmi's 2d cap",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "both hub lengths inside [2B/3, B]",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "driven sheave is a solid disc per the under-200 rule",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "driver web clears the cast iron bending allowable",
+   "value": 0.37382307155125466,
+   "allowable": 15.0,
+   "higher_is_better": false,
+   "ratio": 40.12593427621911,
+   "unit": "MPa",
+   "note": "Khurmi Example 19.1",
+   "ok": true
+  },
+  {
+   "label": "both sheave rims clear the cast iron working stress",
+   "value": 4.352379210300994,
+   "allowable": 6.0,
+   "higher_is_better": false,
+   "ratio": 1.3785563504667744,
+   "unit": "MPa",
+   "note": "worse rim, St = rho v^2, Khurmi Example 22.5",
+   "ok": true
+  },
+  {
+   "label": "driven sheave build-up agrees with the measured STEP mass",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "driver sheave inertia now published, clutch bound closed",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "clutch verdict unaffected, sheave under 10 percent of the total",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  }
+ ]
+}

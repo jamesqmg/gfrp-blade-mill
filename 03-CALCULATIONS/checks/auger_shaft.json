@@ -1,0 +1,157 @@
+{
+ "script": "auger_shaft",
+ "section": "I",
+ "title": "Auger shaft",
+ "checks": [
+  {
+   "label": "design torque exceeds the running torque",
+   "value": 133751.45929339476,
+   "allowable": 92630.0,
+   "higher_is_better": true,
+   "ratio": 1.443932411674347,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "selected diameter clears the worst Km/Kt corner",
+   "value": 45.0,
+   "allowable": 44.56131206383469,
+   "higher_is_better": true,
+   "ratio": 1.0098445919980292,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "deflection inside the Khurmi L/3000 span rule",
+   "value": 0.04303499026171208,
+   "allowable": 0.1,
+   "higher_is_better": false,
+   "ratio": 2.323690545573779,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "slope at the worst bearing under 0.001 rad",
+   "value": 0.00047329797227362724,
+   "allowable": 0.001,
+   "higher_is_better": false,
+   "ratio": 2.112833898687973,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "angle of twist inside 0.25 deg per metre",
+   "value": 0.001245890422594499,
+   "allowable": 0.0013089969389957472,
+   "higher_is_better": false,
+   "ratio": 1.0506517389144323,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "lighter bearing clears 0.023 C0r (NTN 8.4), drive section alone",
+   "value": 1678.4417938379925,
+   "allowable": 469.19999999999993,
+   "higher_is_better": true,
+   "ratio": 3.577241674846532,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "bearing life is not the governing criterion",
+   "value": 692874.5778598861,
+   "allowable": 100000.0,
+   "higher_is_better": true,
+   "ratio": 6.928745778598861,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "helical wheel bore fits the shaft",
+   "value": 264.0,
+   "allowable": 45.0,
+   "higher_is_better": true,
+   "ratio": 5.866666666666666,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "spur pinion bore fits the shaft",
+   "value": 54.0,
+   "allowable": 45.0,
+   "higher_is_better": true,
+   "ratio": 1.2,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "gear face width clears the bearing span",
+   "value": 300.0,
+   "allowable": 135.0,
+   "higher_is_better": true,
+   "ratio": 2.2222222222222223,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "wheel weight exceeds the tangential tooth load, so it governs",
+   "value": 617.4088565890308,
+   "allowable": 522.2222222222222,
+   "higher_is_better": true,
+   "ratio": 1.18227227857474,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "thrust couple exceeds the countershaft's 10.26 N.m, per OQ48",
+   "value": 50.17936296416708,
+   "allowable": 10.26,
+   "higher_is_better": true,
+   "ratio": 4.890776117365213,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "the two jam cases differ by more than 5 percent, so the envelope did work",
+   "value": 0.6058587827105629,
+   "allowable": 0.05,
+   "higher_is_better": true,
+   "ratio": 12.117175654211257,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "J1 beam solve in equilibrium, M zero at supports",
+   "value": 1.173212913024843e-10,
+   "allowable": 1e-06,
+   "higher_is_better": false,
+   "ratio": 8523.602058059045,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "J2 beam solve in equilibrium, M zero at supports",
+   "value": 5.820943724320258e-11,
+   "allowable": 1e-06,
+   "higher_is_better": false,
+   "ratio": 17179.344919998777,
+   "unit": "",
+   "note": "",
+   "ok": true
+  }
+ ]
+}

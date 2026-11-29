@@ -1,0 +1,67 @@
+{
+ "script": "hoist_drum",
+ "section": "H",
+ "title": "Sack hoist drum and sheave rim",
+ "checks": [
+  {
+   "label": "wire_rope.py starting FS against the 7 row",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "drum not smaller than the proven sheave D",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "pitch exceeds the rope diameter (Art. 20.20)",
+   "value": 6.8999999999999995,
+   "allowable": 6.0,
+   "higher_is_better": true,
+   "ratio": 1.15,
+   "unit": "mm",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "groove radius exceeds the rope radius",
+   "value": 3.18,
+   "allowable": 3.0,
+   "higher_is_better": true,
+   "ratio": 1.06,
+   "unit": "mm",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "one layer only: every turn has a groove",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "sheave groove wider than the rope",
+   "value": 12.600000000000001,
+   "allowable": 6.0,
+   "higher_is_better": true,
+   "ratio": 2.1,
+   "unit": "mm",
+   "note": "",
+   "ok": true
+  }
+ ]
+}

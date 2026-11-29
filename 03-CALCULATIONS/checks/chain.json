@@ -1,0 +1,137 @@
+{
+ "script": "chain",
+ "section": "E",
+ "title": "Roller chain drive, line shaft to countershaft",
+ "checks": [
+  {
+   "label": "table reading reproduces Sample Problem 1's 19 teeth",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "rated hp clears design hp",
+   "value": 2.175,
+   "allowable": 1.7975399381988648,
+   "higher_is_better": true,
+   "ratio": 1.2099870238095238,
+   "unit": "hp",
+   "note": "Appendix XVI rating against the design power",
+   "ok": true
+  },
+  {
+   "label": "selection unchanged on the no-loss transmitted power",
+   "value": 2.175,
+   "allowable": 1.689687541906933,
+   "higher_is_better": true,
+   "ratio": 1.287220238095238,
+   "unit": "hp",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "sprocket bores for the motor shaft with a keyway",
+   "value": 41.275,
+   "allowable": 38.0,
+   "higher_is_better": true,
+   "ratio": 1.0861842105263158,
+   "unit": "mm",
+   "note": "Art. 15-8 maximum sprocket bore",
+   "ok": true
+  },
+  {
+   "label": "T1 meets the high-speed tooth count floor of 21",
+   "value": 31.0,
+   "allowable": 21.0,
+   "higher_is_better": true,
+   "ratio": 1.4761904761904763,
+   "unit": "teeth",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "T2 is a whole number of teeth",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "output speed within 0.5 percent of target",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "centre distance within 30p to 50p",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "centre distance clears Khurmi minimum",
+   "value": 11.201293439001926,
+   "allowable": 7.35099808572539,
+   "higher_is_better": true,
+   "ratio": 1.5237785819524658,
+   "unit": "in",
+   "note": "slide 10, Cmin = (D1+D2)/2 + 30 mm",
+   "ok": true
+  },
+  {
+   "label": "arc of contact at least 120 deg",
+   "value": 141.43709270116915,
+   "allowable": 120.0,
+   "higher_is_better": true,
+   "ratio": 1.1786424391764097,
+   "unit": "deg",
+   "note": "small sprocket",
+   "ok": true
+  },
+  {
+   "label": "chain length is an even number of links",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "chain speed under the 2500 fpm economical limit",
+   "value": 1136.6666666666667,
+   "allowable": 2500.0,
+   "higher_is_better": false,
+   "ratio": 2.19941348973607,
+   "unit": "fpm",
+   "note": "slide 8",
+   "ok": true
+  },
+  {
+   "label": "torque limiter window exists",
+   "value": 5.194854283705481,
+   "allowable": 8.799988783410932,
+   "higher_is_better": false,
+   "ratio": 1.6939818333333336,
+   "unit": "N.m",
+   "note": "running torque under the chain's capacity",
+   "ok": true
+  }
+ ]
+}

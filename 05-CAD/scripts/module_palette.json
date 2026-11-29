@@ -1,0 +1,118 @@
+{
+ "_about": "Part -> module -> colour, shared by the Fusion capture script, exploded.py and motion_loop.py so every rendered view of the machine uses one palette. sRGB 0-255. Scheme A, James 2026-09-26, industrial RAL: housings RAL 7035 light grey, frame RAL 7016 anthracite, chain guard and hoist RAL 1003 signal yellow (the ISO 3864 hazard colour for guards and lifting gear), motor RAL 5010 gentian blue, machined steel bright, cast iron graphite, rubber near black.",
+ "module": {
+  "frame": "frame",
+  "motor": "motor",
+  "rotor_train": "steel",
+  "lineshaft": "steel",
+  "countershaft": "steel",
+  "auger_shaft": "steel",
+  "feed_roll_shaft_driven": "steel",
+  "feed_roll_shaft_idler": "steel",
+  "feed_roll_driven": "steel",
+  "feed_roll_idler": "steel",
+  "feed_auger": "steel",
+  "helical_pinion": "gear",
+  "helical_wheel": "gear",
+  "spur_pinion": "gear",
+  "spur_gear": "gear",
+  "oneone_gear_driven": "gear",
+  "oneone_gear_idler": "gear",
+  "driver_sprocket": "gear",
+  "driven_sprocket": "gear",
+  "driver_sheave": "cast",
+  "feed_sheave": "cast",
+  "feed_sheave_ls": "cast",
+  "flat_pulley_driver": "cast",
+  "flat_pulley_fan": "cast",
+  "torque_limiter": "cast",
+  "hoist_drum": "cast",
+  "hoist_sheave": "cast",
+  "belt_main_vbelt": "rubber",
+  "belt_feed_vbelt": "rubber",
+  "belt_flat": "rubber",
+  "belt_chain": "rubber",
+  "hoist_rope": "rubber",
+  "chamber": "housing",
+  "screen": "screen",
+  "chute": "housing",
+  "mount": "cast",
+  "hopper": "housing",
+  "auger_trough": "housing",
+  "guarding": "guard",
+  "classifier": "housing",
+  "fan": "housing",
+  "duct_hood": "housing",
+  "duct_pickup": "housing",
+  "duct_fines": "housing",
+  "hoist_jib": "hoist",
+  "bearing_lineshaft_A": "bearing",
+  "bearing_lineshaft_B": "bearing",
+  "bearing_countershaft_A": "bearing",
+  "bearing_countershaft_B": "bearing",
+  "bearing_auger_shaft_A": "bearing",
+  "bearing_auger_shaft_B": "bearing",
+  "bearing_feed_roll_driven_A": "bearing",
+  "bearing_feed_roll_driven_B": "bearing",
+  "bearing_feed_roll_idler_A": "bearing",
+  "bearing_feed_roll_idler_B": "bearing",
+  "bearing_auger_tail": "bearing"
+ },
+ "colour": {
+  "frame": [
+   56,
+   62,
+   66
+  ],
+  "motor": [
+   29,
+   72,
+   122
+  ],
+  "steel": [
+   196,
+   200,
+   206
+  ],
+  "gear": [
+   150,
+   156,
+   164
+  ],
+  "cast": [
+   78,
+   82,
+   88
+  ],
+  "rubber": [
+   30,
+   30,
+   32
+  ],
+  "housing": [
+   205,
+   207,
+   205
+  ],
+  "screen": [
+   140,
+   146,
+   150
+  ],
+  "guard": [
+   240,
+   180,
+   0
+  ],
+  "hoist": [
+   240,
+   180,
+   0
+  ],
+  "bearing": [
+   60,
+   62,
+   66
+  ]
+ }
+}

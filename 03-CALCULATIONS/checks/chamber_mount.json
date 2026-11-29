@@ -1,0 +1,57 @@
+{
+ "script": "chamber_mount",
+ "section": "Q",
+ "title": "Chamber mounting brackets",
+ "checks": [
+  {
+   "label": "bolt edge distances on the end plate",
+   "value": 28.970818777322506,
+   "allowable": 19.5,
+   "higher_is_better": true,
+   "ratio": 1.485683014221667,
+   "unit": "mm",
+   "note": "worst bolt, Khurmi 1.5 x clearance hole",
+   "ok": true
+  },
+  {
+   "label": "cleat bolts, Khurmi 11.20",
+   "value": 2.6541253269074527,
+   "allowable": 84.0,
+   "higher_is_better": false,
+   "ratio": 31.64884459238236,
+   "unit": "MPa",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "post weld, Khurmi 10.23, against the FATIGUE row",
+   "value": 1.934422651721985,
+   "allowable": 35.0,
+   "higher_is_better": false,
+   "ratio": 18.093253803062993,
+   "unit": "MPa",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "mount frequency clear of 1x rotor",
+   "value": 589.9335599623212,
+   "allowable": 73.33333333333333,
+   "higher_is_better": true,
+   "ratio": 8.044548544940744,
+   "unit": "Hz",
+   "note": "1.25x separation, outside course material",
+   "ok": true
+  },
+  {
+   "label": "mount frequency clear of pin pass",
+   "value": 589.9335599623212,
+   "allowable": 440.0,
+   "higher_is_better": true,
+   "ratio": 1.340758090823457,
+   "unit": "Hz",
+   "note": "1.25x separation, outside course material",
+   "ok": true
+  }
+ ]
+}

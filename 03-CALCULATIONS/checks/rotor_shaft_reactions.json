@@ -1,0 +1,37 @@
+{
+ "script": "rotor_shaft_reactions",
+ "section": "I",
+ "title": "Rotor shaft reactions",
+ "checks": [
+  {
+   "label": "published bearing_A_radial_load_N",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "published bearing_B_radial_load_N",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "published bending_moment_at_A_Nm",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  }
+ ]
+}

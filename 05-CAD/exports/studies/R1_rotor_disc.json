@@ -1,0 +1,20 @@
+{
+ "sigma_y_MPa": 370.0,
+ "lame_hoop_ref_MPa": 9.245995,
+ "r_ref_mm": 72.25,
+ "rho_v2_MPa": 27.3,
+ "bearing_MPa": 47.010417,
+ "shear_out_MPa": 17.094697,
+ "LC1_peak_MPa": 32.121362,
+ "LC1_peak_r_mm": 23.759078,
+ "LC1_hoop_ref_MPa": 9.320822,
+ "LC1_fos": 11.518814,
+ "LC1_mesh_change": 0.019381,
+ "lame_vm_bore_MPa": 15.000987,
+ "LC1_keyway_kt": 2.141283,
+ "LC2_peak_MPa": 66.403199,
+ "LC2_peak_r_mm": 130.382491,
+ "LC2_hoop_ref_MPa": 13.653496,
+ "LC2_fos": 5.572021,
+ "LC2_mesh_change": 0.003932
+}

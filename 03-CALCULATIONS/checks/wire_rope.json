@@ -1,0 +1,107 @@
+{
+ "script": "wire_rope",
+ "section": "H",
+ "title": "Wire rope sack hoist",
+ "checks": [
+  {
+   "label": "rope type matches Table 20.5's named application",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "rope diameter is an available nominal size",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "strength requirement is met with margin",
+   "value": 6.0,
+   "allowable": 3.264305386322244,
+   "higher_is_better": true,
+   "ratio": 1.8380633212629496,
+   "unit": "mm",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "sheave at or above Table 20.12 minimum for 6 x 19",
+   "value": 360.0,
+   "allowable": 180.0,
+   "higher_is_better": true,
+   "ratio": 2.0,
+   "unit": "mm",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "normal working FoS meets Table 20.11",
+   "value": 10.395705975977554,
+   "allowable": 7.0,
+   "higher_is_better": true,
+   "ratio": 1.4851008537110792,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "starting FoS meets Table 20.11",
+   "value": 8.670105476317657,
+   "allowable": 7.0,
+   "higher_is_better": true,
+   "ratio": 1.238586496616808,
+   "unit": "",
+   "note": "governing case",
+   "ok": true
+  },
+  {
+   "label": "accelerating FoS meets Table 20.11",
+   "value": 10.343244119719017,
+   "allowable": 7.0,
+   "higher_is_better": true,
+   "ratio": 1.4776063028170026,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "specified 85 percent fastener clears the required FoS",
+   "value": 7.369589654870008,
+   "allowable": 7.0,
+   "higher_is_better": true,
+   "ratio": 1.0527985221242868,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "the excluded 75 percent fastener is correctly excluded",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "declared carrier allowance cannot change a verdict",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  }
+ ]
+}

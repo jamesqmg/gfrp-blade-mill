@@ -1,0 +1,157 @@
+{
+ "script": "feed_roll_shaft",
+ "section": "I",
+ "title": "Feed roll shafts",
+ "checks": [
+  {
+   "label": "design torque exceeds the running torque",
+   "value": 389212.5,
+   "allowable": 132370.0,
+   "higher_is_better": true,
+   "ratio": 2.940337689808869,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "selected diameter clears the worst Km/Kt corner",
+   "value": 60.0,
+   "allowable": 56.08678945407452,
+   "higher_is_better": true,
+   "ratio": 1.0697706284138395,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "deflection inside the Khurmi L/3000 span rule",
+   "value": 0.036077607405709464,
+   "allowable": 0.11,
+   "higher_is_better": false,
+   "ratio": 3.0489826767889254,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "angle of twist inside 0.25 deg per metre",
+   "value": 0.001261844492906847,
+   "allowable": 0.0014398966328953218,
+   "higher_is_better": false,
+   "ratio": 1.1411046614613383,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "lighter bearing clears 0.023 C0r (NTN 8.4)",
+   "value": 3822.436306712634,
+   "allowable": 828.0,
+   "higher_is_better": true,
+   "ratio": 4.616468969459703,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "reduction gear rim clears the shaft by 2 x module",
+   "value": 124.5,
+   "allowable": 12.0,
+   "higher_is_better": true,
+   "ratio": 10.375,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "one-to-one gear rim clears the shaft by 2 x module",
+   "value": 70.5,
+   "allowable": 12.0,
+   "higher_is_better": true,
+   "ratio": 5.875,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "roll wall clears the shaft by 4 x the key depth",
+   "value": 70.0,
+   "allowable": 40.0,
+   "higher_is_better": true,
+   "ratio": 1.75,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "nip force exceeds the largest tooth load, so it governs",
+   "value": 3782.0,
+   "allowable": 2402.546296296296,
+   "higher_is_better": true,
+   "ratio": 1.574163214182484,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "idler shaft is a real case, above 50 percent of the driven shaft",
+   "value": 1.0297342416319781,
+   "allowable": 0.5,
+   "higher_is_better": true,
+   "ratio": 2.0594684832639563,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "bearing span exceeds the roll face",
+   "value": 330.0,
+   "allowable": 250.0,
+   "higher_is_better": true,
+   "ratio": 1.32,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "reduction gear overhang is shorter than the span",
+   "value": 330.0,
+   "allowable": 70.0,
+   "higher_is_better": true,
+   "ratio": 4.714285714285714,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "one-to-one gear overhang is shorter than the span",
+   "value": 330.0,
+   "allowable": 70.0,
+   "higher_is_better": true,
+   "ratio": 4.714285714285714,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "driven beam solve in equilibrium at the free end",
+   "value": 2.6031257322754127e-10,
+   "allowable": 1e-06,
+   "higher_is_better": false,
+   "ratio": 3841.5355339977837,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "idler beam solve in equilibrium at the free end",
+   "value": 2.399963341663627e-10,
+   "allowable": 1e-06,
+   "higher_is_better": false,
+   "ratio": 4166.7303105838755,
+   "unit": "",
+   "note": "",
+   "ok": true
+  }
+ ]
+}

@@ -1,0 +1,218 @@
+{
+"rotor_train": [
+348.0,
+657.3
+],
+"chamber": [
+476.8,
+589.5
+],
+"screen": [
+476.8,
+824.3
+],
+"chute": [
+476.8,
+981.0
+],
+"mount": [
+476.8,
+723.1
+],
+"driver_sheave": [
+810.1,
+823.5
+],
+"motor": [
+867.9,
+855.7
+],
+"lineshaft": [
+720.8,
+425.8
+],
+"feed_sheave": [
+909.9,
+879.4
+],
+"feed_sheave_ls": [
+735.2,
+433.8
+],
+"flat_pulley_driver": [
+720.0,
+425.3
+],
+"driver_sprocket": [
+706.5,
+417.7
+],
+"countershaft": [
+659.7,
+474.5
+],
+"driven_sprocket": [
+669.8,
+480.2
+],
+"torque_limiter": [
+665.4,
+477.7
+],
+"helical_pinion": [
+649.5,
+468.8
+],
+"auger_shaft": [
+578.5,
+489.8
+],
+"helical_wheel": [
+587.8,
+495.0
+],
+"spur_pinion": [
+569.2,
+484.6
+],
+"feed_auger": [
+494.8,
+442.9
+],
+"auger_trough": [
+500.0,
+456.9
+],
+"feed_roll_shaft_driven": [
+508.6,
+429.2
+],
+"feed_roll_shaft_idler": [
+550.5,
+411.4
+],
+"feed_roll_driven": [
+508.6,
+429.2
+],
+"feed_roll_idler": [
+550.5,
+411.4
+],
+"spur_gear": [
+548.3,
+451.4
+],
+"oneone_gear_driven": [
+468.9,
+407.0
+],
+"oneone_gear_idler": [
+510.9,
+389.2
+],
+"bearing_lineshaft_A": [
+744.5,
+439.0
+],
+"bearing_lineshaft_B": [
+697.2,
+412.5
+],
+"bearing_countershaft_A": [
+679.9,
+485.8
+],
+"bearing_countershaft_B": [
+639.4,
+463.1
+],
+"bearing_auger_shaft_A": [
+603.8,
+503.9
+],
+"bearing_auger_shaft_B": [
+553.2,
+475.6
+],
+"bearing_feed_roll_driven_A": [
+536.5,
+444.8
+],
+"bearing_feed_roll_driven_B": [
+480.8,
+413.6
+],
+"bearing_feed_roll_idler_A": [
+578.4,
+427.0
+],
+"bearing_feed_roll_idler_B": [
+522.7,
+395.8
+],
+"bearing_auger_tail": [
+443.1,
+413.9
+],
+"hopper": [
+529.6,
+273.1
+],
+"classifier": [
+854.9,
+647.9
+],
+"fan": [
+958.2,
+613.2
+],
+"flat_pulley_fan": [
+997.4,
+479.8
+],
+"hoist_jib": [
+231.6,
+565.4
+],
+"hoist_drum": [
+171.1,
+124.9
+],
+"hoist_sheave": [
+323.0,
+210.0
+],
+"hoist_rope": [
+265.7,
+230.3
+],
+"duct_hood": [
+601.3,
+844.4
+],
+"duct_pickup": [
+685.6,
+780.9
+],
+"duct_fines": [
+882.7,
+477.8
+],
+"belt_main_vbelt": [
+763.0,
+837.5
+],
+"belt_feed_vbelt": [
+912.1,
+808.4
+],
+"belt_flat": [
+792.4,
+383.8
+],
+"belt_chain": [
+679.0,
+463.4
+]
+}

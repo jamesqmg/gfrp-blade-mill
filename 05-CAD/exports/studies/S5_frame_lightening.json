@@ -1,0 +1,204 @@
+{
+ "rule": "first mode >= 1.3 x the 1x running line",
+ "cases": [
+  {
+   "case": "baseline (as built)",
+   "override": {},
+   "frame_kg": 1349.7489105746874,
+   "mode1_Hz": 76.75217832738544,
+   "ratio_1x": 1.30827576694407,
+   "worst_MPa": 21.291551949641153,
+   "pass": true
+  },
+  {
+   "case": "super braces 50x4",
+   "override": {
+    "super_brace": [
+     50,
+     4
+    ]
+   },
+   "frame_kg": 1113.3264681341177,
+   "mode1_Hz": 68.85320425455522,
+   "ratio_1x": 1.1736341634299186,
+   "worst_MPa": 21.291551949641658,
+   "pass": false
+  },
+  {
+   "case": "super braces 50x4, stringers 60x4",
+   "override": {
+    "super_brace": [
+     50,
+     4
+    ],
+    "super_stringer": [
+     60,
+     4
+    ]
+   },
+   "frame_kg": 1048.5206361341177,
+   "mode1_Hz": 59.93123890711034,
+   "ratio_1x": 1.0215552086439263,
+   "worst_MPa": 21.29155194964644,
+   "pass": false
+  },
+  {
+   "case": "super braces 50x4, stringers and columns 60x4",
+   "override": {
+    "super_brace": [
+     50,
+     4
+    ],
+    "super_stringer": [
+     60,
+     4
+    ],
+    "super_column": [
+     60,
+     4
+    ]
+   },
+   "frame_kg": 1005.2174157096304,
+   "mode1_Hz": 58.00548864295218,
+   "ratio_1x": 0.9887299200503213,
+   "worst_MPa": 21.291551949661798,
+   "pass": false
+  },
+  {
+   "case": "super braces 40x3, stringers and columns 60x4",
+   "override": {
+    "super_brace": [
+     40,
+     3
+    ],
+    "super_stringer": [
+     60,
+     4
+    ],
+    "super_column": [
+     60,
+     4
+    ]
+   },
+   "frame_kg": 880.6426505035348,
+   "mode1_Hz": 54.12247997063554,
+   "ratio_1x": 0.9225422722267421,
+   "worst_MPa": 21.291551949662363,
+   "pass": false
+  },
+  {
+   "case": "super braces 75x4 (thinner wall)",
+   "override": {
+    "super_brace": [
+     75,
+     4
+    ]
+   },
+   "frame_kg": 1283.9768314301389,
+   "mode1_Hz": 75.64276561798651,
+   "ratio_1x": 1.289365323033861,
+   "worst_MPa": 21.291551949641253,
+   "pass": false
+  },
+  {
+   "case": "super braces 60x5",
+   "override": {
+    "super_brace": [
+     60,
+     5
+    ]
+   },
+   "frame_kg": 1268.6182987334969,
+   "mode1_Hz": 73.6826539153807,
+   "ratio_1x": 1.25595432810308,
+   "worst_MPa": 21.29155194964138,
+   "pass": false
+  },
+  {
+   "case": "stringers 75x4, columns 75x4",
+   "override": {
+    "super_stringer": [
+     75,
+     4
+    ],
+    "super_column": [
+     75,
+     4
+    ]
+   },
+   "frame_kg": 1293.1203593047178,
+   "mode1_Hz": 74.49840626635097,
+   "ratio_1x": 1.2698591977218916,
+   "worst_MPa": 21.291551949643893,
+   "pass": false
+  },
+  {
+   "case": "all 75x5 members 75x4",
+   "override": {
+    "super_brace": [
+     75,
+     4
+    ],
+    "super_stringer": [
+     75,
+     4
+    ],
+    "super_column": [
+     75,
+     4
+    ],
+    "super_leg": [
+     75,
+     4
+    ],
+    "super_arm": [
+     75,
+     4
+    ],
+    "main": [
+     75,
+     4
+    ],
+    "motor_mount": [
+     75,
+     4
+    ],
+    "bearing_leg": [
+     75,
+     4
+    ],
+    "bearing_rail": [
+     75,
+     4
+    ]
+   },
+   "error": "the frame is in more than one piece: 879 of 885 nodes reachable. Members are crossing without being joined."
+  },
+  {
+   "case": "as above, hopper brackets all 75x5",
+   "override": {
+    "super_brace": [
+     40,
+     3
+    ],
+    "super_stringer": [
+     60,
+     4
+    ],
+    "super_column": [
+     60,
+     4
+    ],
+    "hopper_bracket": [
+     75,
+     5
+    ]
+   },
+   "frame_kg": 894.3698175584659,
+   "mode1_Hz": 55.250747207724345,
+   "ratio_1x": 0.941774100131665,
+   "worst_MPa": 21.291551949662377,
+   "pass": false
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "script": "clutch",
+ "section": "N",
+ "title": "Centrifugal clutch, motor sheave",
+ "checks": [
+  {
+   "label": "torque capacity meets the design torque",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "pressure at or under the lecture's life figure",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "shoe footprint fits the sheave width",
+   "value": 36.43653478410079,
+   "allowable": 63.0,
+   "higher_is_better": false,
+   "ratio": 1.7290337946047016,
+   "unit": "mm",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "pressure under the material maximum",
+   "value": 0.10000000000000006,
+   "allowable": 0.3,
+   "higher_is_better": false,
+   "ratio": 2.9999999999999982,
+   "unit": "N/mm2",
+   "note": "powder metal, dry",
+   "ok": true
+  },
+  {
+   "label": "drum fits inside the closed sheave",
+   "value": 100.0,
+   "allowable": 114.0,
+   "higher_is_better": false,
+   "ratio": 1.14,
+   "unit": "mm",
+   "note": "rim left is published to pulleys.md",
+   "ok": true
+  },
+  {
+   "label": "shoe heat bound clears the facing ceiling",
+   "value": 74.38931821850721,
+   "allowable": 550.0,
+   "higher_is_better": false,
+   "ratio": 7.393534625286649,
+   "unit": "deg C",
+   "note": "upper bound, all heat into the shoes",
+   "ok": true
+  }
+ ]
+}

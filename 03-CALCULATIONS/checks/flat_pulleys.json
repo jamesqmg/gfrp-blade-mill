@@ -1,0 +1,117 @@
+{
+ "script": "flat_pulleys",
+ "section": "D",
+ "title": "Flat belt pulleys",
+ "checks": [
+  {
+   "label": "driver diameter is on Khurmi's standard series",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "driven diameter is on Khurmi's standard series",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "face width clears the IS 2122 minimum",
+   "value": 63.0,
+   "allowable": 53.0,
+   "higher_is_better": true,
+   "ratio": 1.1886792452830188,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "face width is on Khurmi's standard width list",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "driver rim clears Khurmi's upper rule",
+   "value": 6.0,
+   "allowable": 4.12,
+   "higher_is_better": true,
+   "ratio": 1.4563106796116505,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "driven rim clears Khurmi's upper rule",
+   "value": 6.0,
+   "allowable": 3.7,
+   "higher_is_better": true,
+   "ratio": 1.6216216216216215,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "driver is over the 200 mm arm threshold",
+   "value": 224.0,
+   "allowable": 200.0,
+   "higher_is_better": true,
+   "ratio": 1.12,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "driven is under it, so a solid web is correct",
+   "value": 200.0,
+   "allowable": 140.0,
+   "higher_is_better": true,
+   "ratio": 1.4285714285714286,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "arm minor axis clears the stress requirement",
+   "value": 13.0,
+   "allowable": 10.064631901351182,
+   "higher_is_better": true,
+   "ratio": 1.29165180877154,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "driver hub clears the line shaft keyway",
+   "value": 30.0,
+   "allowable": 16.0,
+   "higher_is_better": true,
+   "ratio": 1.875,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "crown is under 5 percent of the face",
+   "value": 1.9,
+   "allowable": 3.1500000000000004,
+   "higher_is_better": false,
+   "ratio": 1.6578947368421055,
+   "unit": "",
+   "note": "",
+   "ok": true
+  }
+ ]
+}

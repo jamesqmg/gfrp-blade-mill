@@ -1,0 +1,147 @@
+{
+ "script": "flat_belt",
+ "section": "C",
+ "title": "Flat belt drive and classifier",
+ "checks": [
+  {
+   "label": "Stokes valid at the cut, Re below 1",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "both bracketing particles inside Stokes range",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "the fibre really does settle slower than the powder",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "classifying velocity sits inside the band",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "belt speed inside the efficient band, slide 11",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "fan speed within 10 percent of the SPEC 27 target",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "wrap at the smaller pulley at least 150 deg",
+   "value": 173.98117609161716,
+   "allowable": 150.0,
+   "higher_is_better": true,
+   "ratio": 1.1598745072774477,
+   "unit": "deg",
+   "note": "at the fan pulley",
+   "ok": true
+  },
+  {
+   "label": "belt stress clears the 15 year allowable",
+   "value": 938613.3507937114,
+   "allowable": 1750000.0,
+   "higher_is_better": false,
+   "ratio": 1.8644524910285614,
+   "unit": "Pa",
+   "note": "lec 1 slide 9",
+   "ok": true
+  },
+  {
+   "label": "belt stress clears the average allowable with margin",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "centrifugal tension under half the allowable",
+   "value": 426106.94913362653,
+   "allowable": 875000.0,
+   "higher_is_better": false,
+   "ratio": 2.053475076571918,
+   "unit": "Pa",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "selected width is a standard size at a standard thickness",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "centre distance inside 2 to 4 times the pulley sum",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "derived fan duty does not exceed the SPEC 37 allocation",
+   "value": 332.2700691121743,
+   "allowable": 1100.0,
+   "higher_is_better": false,
+   "ratio": 3.3105600000000006,
+   "unit": "W",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "throat sized on the criterion that actually governs",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  }
+ ]
+}

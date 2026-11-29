@@ -1,0 +1,98 @@
+{
+"lineshaft": [
+182.7,
+588.5
+],
+"feed_sheave": [
+148.8,
+1027.7
+],
+"feed_sheave_ls": [
+134.4,
+561.5
+],
+"flat_pulley_driver": [
+185.6,
+590.1
+],
+"driver_sprocket": [
+231.0,
+615.6
+],
+"countershaft": [
+388.6,
+740.1
+],
+"driven_sprocket": [
+354.5,
+721.0
+],
+"torque_limiter": [
+369.2,
+729.2
+],
+"helical_pinion": [
+422.7,
+759.2
+],
+"auger_shaft": [
+661.7,
+688.7
+],
+"helical_wheel": [
+630.4,
+671.2
+],
+"spur_pinion": [
+692.9,
+706.2
+],
+"feed_auger": [
+943.5,
+846.6
+],
+"auger_trough": [
+926.0,
+874.3
+],
+"feed_roll_shaft_driven": [
+897.0,
+609.7
+],
+"feed_roll_shaft_idler": [
+755.9,
+669.5
+],
+"feed_roll_driven": [
+897.0,
+609.7
+],
+"feed_roll_idler": [
+755.9,
+669.5
+],
+"spur_gear": [
+763.5,
+534.9
+],
+"oneone_gear_driven": [
+1030.5,
+684.5
+],
+"oneone_gear_idler": [
+889.4,
+744.2
+],
+"hopper": [
+826.5,
+374.9
+],
+"belt_feed_vbelt": [
+141.6,
+794.6
+],
+"belt_chain": [
+323.4,
+690.8
+]
+}

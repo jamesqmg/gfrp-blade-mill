@@ -1,0 +1,37 @@
+{
+ "script": "classifier_duct",
+ "section": "C",
+ "title": "Classifier ducting",
+ "checks": [
+  {
+   "label": "duct velocity at or above HSG258 grinding dust minimum",
+   "value": 20.4779360111572,
+   "allowable": 20.0,
+   "higher_is_better": true,
+   "ratio": 1.0238968005578601,
+   "unit": "m/s",
+   "note": "HSG258 Table 12",
+   "ok": true
+  },
+  {
+   "label": "bore passes the largest screened piece with room",
+   "value": 60.0,
+   "allowable": 40.0,
+   "higher_is_better": true,
+   "ratio": 1.5,
+   "unit": "mm",
+   "note": "5 x screen aperture",
+   "ok": true
+  },
+  {
+   "label": "duct loss inside the fan's 3 kPa static allowance",
+   "value": 2126.397322906703,
+   "allowable": 3000.0,
+   "higher_is_better": false,
+   "ratio": 1.4108369906613296,
+   "unit": "Pa",
+   "note": "",
+   "ok": true
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "script": "spur_gear",
+ "section": "F",
+ "title": "Spur gear drive, auger shaft to feed rolls",
+ "checks": [
+  {
+   "label": "Reduction pair (pinion, weaker member): Lewis",
+   "value": 22980.856317568567,
+   "allowable": 3079.42597739102,
+   "higher_is_better": true,
+   "ratio": 7.4627078183703,
+   "unit": "N",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "Reduction pair (pinion, weaker member): static/1.5WD",
+   "value": 61355.30452460866,
+   "allowable": 5803.901040568426,
+   "higher_is_better": true,
+   "ratio": 10.5713905347014,
+   "unit": "N",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "Reduction pair (pinion, weaker member): wear/WD",
+   "value": 14078.985583886493,
+   "allowable": 3869.267360378951,
+   "higher_is_better": true,
+   "ratio": 3.638669616903293,
+   "unit": "N",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "1:1 pair (either member, equal teeth): Lewis",
+   "value": 30068.59366739112,
+   "allowable": 2274.3983741644333,
+   "higher_is_better": true,
+   "ratio": 13.220460412278344,
+   "unit": "N",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "1:1 pair (either member, equal teeth): static/1.5WD",
+   "value": 76397.25014999659,
+   "allowable": 4077.596004239723,
+   "higher_is_better": true,
+   "ratio": 18.735855653812138,
+   "unit": "N",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "1:1 pair (either member, equal teeth): wear/WD",
+   "value": 18771.980778515324,
+   "allowable": 2718.397336159815,
+   "higher_is_better": true,
+   "ratio": 6.905532362327079,
+   "unit": "N",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "feed roll nip condition, spec follows from it",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "feed roll throughput",
+   "value": 631.037893318906,
+   "allowable": 200.0,
+   "higher_is_better": true,
+   "ratio": 3.1551894665945297,
+   "unit": "kg/h",
+   "note": "",
+   "ok": true
+  }
+ ]
+}

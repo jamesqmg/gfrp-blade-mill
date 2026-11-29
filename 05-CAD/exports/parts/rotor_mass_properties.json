@@ -1,0 +1,23 @@
+{
+ "_note": "Measured off the generated solids by 05-CAD/scripts/assembly.py. Consumed by 03-CALCULATIONS/scripts/modal_M1.py. Regenerate both together after any geometry change.",
+ "params_revision": 50,
+ "shaft_diameter_mm": 45,
+ "stations_mm": {
+  "sheave_centre": 51.5,
+  "bearing_A": 171.5,
+  "rotor_centre": 371.5,
+  "bearing_B": 571.5
+ },
+ "rotor": {
+  "mass_kg": 37.43696789753707,
+  "Ip_kg_m2": 0.6115827344115607,
+  "Id_kg_m2": 0.38050168438090287,
+  "z_mm": 371.5
+ },
+ "sheave": {
+  "mass_kg": 4.048254189793282,
+  "Ip_kg_m2": 0.00829170214760732,
+  "Id_kg_m2": 0.00558795614067691,
+  "z_mm": 51.5
+ }
+}

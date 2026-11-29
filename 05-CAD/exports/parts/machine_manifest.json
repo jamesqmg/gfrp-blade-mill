@@ -1,0 +1,510 @@
+{
+ "revision": 50,
+ "total_kg": 2612.9748,
+ "parts": {
+  "frame": {
+   "mass_kg": 1202.9261,
+   "solids": 1,
+   "bbox_mm": [
+    1275,
+    1505,
+    1689
+   ]
+  },
+  "rotor_train": {
+   "mass_kg": 52.1878,
+   "solids": 29,
+   "bbox_mm": [
+    500,
+    612,
+    458
+   ]
+  },
+  "chamber": {
+   "mass_kg": 31.902,
+   "solids": 1,
+   "bbox_mm": [
+    572,
+    262,
+    572
+   ]
+  },
+  "screen": {
+   "mass_kg": 4.3464,
+   "solids": 1,
+   "bbox_mm": [
+    568,
+    250,
+    284
+   ]
+  },
+  "chute": {
+   "mass_kg": 24.1784,
+   "solids": 1,
+   "bbox_mm": [
+    579,
+    268,
+    671
+   ]
+  },
+  "mount": {
+   "mass_kg": 11.9944,
+   "solids": 4,
+   "bbox_mm": [
+    520,
+    475,
+    177
+   ]
+  },
+  "driver_sheave": {
+   "mass_kg": 13.4289,
+   "solids": 1,
+   "bbox_mm": [
+    258,
+    135,
+    258
+   ]
+  },
+  "motor": {
+   "mass_kg": 78.0,
+   "solids": 1,
+   "bbox_mm": [
+    268,
+    550,
+    266
+   ]
+  },
+  "lineshaft": {
+   "mass_kg": 1.7201,
+   "solids": 1,
+   "bbox_mm": [
+    30,
+    310,
+    30
+   ]
+  },
+  "feed_sheave": {
+   "mass_kg": 4.6148,
+   "solids": 1,
+   "bbox_mm": [
+    133,
+    44,
+    133
+   ]
+  },
+  "feed_sheave_ls": {
+   "mass_kg": 4.5834,
+   "solids": 1,
+   "bbox_mm": [
+    133,
+    44,
+    133
+   ]
+  },
+  "flat_pulley_driver": {
+   "mass_kg": 3.7256,
+   "solids": 1,
+   "bbox_mm": [
+    228,
+    63,
+    228
+   ]
+  },
+  "driver_sprocket": {
+   "mass_kg": 0.1912,
+   "solids": 1,
+   "bbox_mm": [
+    64,
+    19,
+    64
+   ]
+  },
+  "countershaft": {
+   "mass_kg": 1.4982,
+   "solids": 1,
+   "bbox_mm": [
+    30,
+    270,
+    30
+   ]
+  },
+  "driven_sprocket": {
+   "mass_kg": 2.0966,
+   "solids": 1,
+   "bbox_mm": [
+    252,
+    6,
+    252
+   ]
+  },
+  "torque_limiter": {
+   "mass_kg": 2.9547,
+   "solids": 1,
+   "bbox_mm": [
+    127,
+    76,
+    127
+   ]
+  },
+  "helical_pinion": {
+   "mass_kg": 4.8248,
+   "solids": 1,
+   "bbox_mm": [
+    120,
+    75,
+    120
+   ]
+  },
+  "auger_shaft": {
+   "mass_kg": 4.0434,
+   "solids": 1,
+   "bbox_mm": [
+    45,
+    330,
+    45
+   ]
+  },
+  "helical_wheel": {
+   "mass_kg": 63.0337,
+   "solids": 1,
+   "bbox_mm": [
+    540,
+    75,
+    540
+   ]
+  },
+  "spur_pinion": {
+   "mass_kg": 3.4437,
+   "solids": 1,
+   "bbox_mm": [
+    120,
+    60,
+    119
+   ]
+  },
+  "feed_auger": {
+   "mass_kg": 135.7489,
+   "solids": 1,
+   "bbox_mm": [
+    200,
+    662,
+    200
+   ]
+  },
+  "auger_trough": {
+   "mass_kg": 7.4186,
+   "solids": 1,
+   "bbox_mm": [
+    226,
+    570,
+    199
+   ]
+  },
+  "feed_roll_shaft_driven": {
+   "mass_kg": 12.3356,
+   "solids": 1,
+   "bbox_mm": [
+    60,
+    570,
+    60
+   ]
+  },
+  "feed_roll_shaft_idler": {
+   "mass_kg": 12.3868,
+   "solids": 1,
+   "bbox_mm": [
+    60,
+    570,
+    60
+   ]
+  },
+  "feed_roll_driven": {
+   "mass_kg": 56.1049,
+   "solids": 1,
+   "bbox_mm": [
+    200,
+    250,
+    200
+   ]
+  },
+  "feed_roll_idler": {
+   "mass_kg": 56.1049,
+   "solids": 1,
+   "bbox_mm": [
+    200,
+    250,
+    200
+   ]
+  },
+  "spur_gear": {
+   "mass_kg": 21.8322,
+   "solids": 1,
+   "bbox_mm": [
+    336,
+    60,
+    336
+   ]
+  },
+  "oneone_gear_driven": {
+   "mass_kg": 15.7473,
+   "solids": 1,
+   "bbox_mm": [
+    228,
+    60,
+    228
+   ]
+  },
+  "oneone_gear_idler": {
+   "mass_kg": 15.7473,
+   "solids": 1,
+   "bbox_mm": [
+    227,
+    60,
+    227
+   ]
+  },
+  "bearing_lineshaft_A": {
+   "mass_kg": 0.2904,
+   "solids": 1,
+   "bbox_mm": [
+    62,
+    16,
+    62
+   ]
+  },
+  "bearing_lineshaft_B": {
+   "mass_kg": 0.2904,
+   "solids": 1,
+   "bbox_mm": [
+    62,
+    16,
+    62
+   ]
+  },
+  "bearing_countershaft_A": {
+   "mass_kg": 0.2904,
+   "solids": 1,
+   "bbox_mm": [
+    62,
+    16,
+    62
+   ]
+  },
+  "bearing_countershaft_B": {
+   "mass_kg": 0.2904,
+   "solids": 1,
+   "bbox_mm": [
+    62,
+    16,
+    62
+   ]
+  },
+  "bearing_auger_shaft_A": {
+   "mass_kg": 0.6091,
+   "solids": 1,
+   "bbox_mm": [
+    85,
+    19,
+    85
+   ]
+  },
+  "bearing_auger_shaft_B": {
+   "mass_kg": 0.6091,
+   "solids": 1,
+   "bbox_mm": [
+    85,
+    19,
+    85
+   ]
+  },
+  "bearing_feed_roll_driven_A": {
+   "mass_kg": 1.1529,
+   "solids": 1,
+   "bbox_mm": [
+    110,
+    22,
+    110
+   ]
+  },
+  "bearing_feed_roll_driven_B": {
+   "mass_kg": 1.1529,
+   "solids": 1,
+   "bbox_mm": [
+    110,
+    22,
+    110
+   ]
+  },
+  "bearing_feed_roll_idler_A": {
+   "mass_kg": 1.1529,
+   "solids": 1,
+   "bbox_mm": [
+    110,
+    22,
+    110
+   ]
+  },
+  "bearing_feed_roll_idler_B": {
+   "mass_kg": 1.1529,
+   "solids": 1,
+   "bbox_mm": [
+    110,
+    22,
+    110
+   ]
+  },
+  "bearing_auger_tail": {
+   "mass_kg": 0.6091,
+   "solids": 1,
+   "bbox_mm": [
+    85,
+    19,
+    85
+   ]
+  },
+  "guarding": {
+   "mass_kg": 5.3317,
+   "solids": 1,
+   "bbox_mm": [
+    551,
+    43,
+    564
+   ]
+  },
+  "hopper": {
+   "mass_kg": 13.6778,
+   "solids": 1,
+   "bbox_mm": [
+    446,
+    556,
+    400
+   ]
+  },
+  "classifier": {
+   "mass_kg": 71.1184,
+   "solids": 1,
+   "bbox_mm": [
+    813,
+    773,
+    1000
+   ]
+  },
+  "fan": {
+   "mass_kg": 271.0181,
+   "solids": 1,
+   "bbox_mm": [
+    500,
+    548,
+    2044
+   ]
+  },
+  "flat_pulley_fan": {
+   "mass_kg": 2.5368,
+   "solids": 1,
+   "bbox_mm": [
+    144,
+    63,
+    144
+   ]
+  },
+  "hoist_jib": {
+   "mass_kg": 313.296,
+   "solids": 1,
+   "bbox_mm": [
+    600,
+    1184,
+    3680
+   ]
+  },
+  "hoist_drum": {
+   "mass_kg": 36.4958,
+   "solids": 1,
+   "bbox_mm": [
+    77,
+    397,
+    397
+   ]
+  },
+  "hoist_sheave": {
+   "mass_kg": 5.0677,
+   "solids": 1,
+   "bbox_mm": [
+    16,
+    373,
+    373
+   ]
+  },
+  "hoist_rope": {
+   "mass_kg": 11.348,
+   "solids": 2,
+   "bbox_mm": [
+    80,
+    1120,
+    833
+   ]
+  },
+  "duct_hood": {
+   "mass_kg": 1.1844,
+   "solids": 1,
+   "bbox_mm": [
+    154,
+    266,
+    150
+   ]
+  },
+  "duct_pickup": {
+   "mass_kg": 5.0598,
+   "solids": 1,
+   "bbox_mm": [
+    1049,
+    200,
+    509
+   ]
+  },
+  "duct_fines": {
+   "mass_kg": 4.0999,
+   "solids": 1,
+   "bbox_mm": [
+    213,
+    519,
+    746
+   ]
+  },
+  "belt_main_vbelt": {
+   "mass_kg": 7.1697,
+   "solids": 3,
+   "bbox_mm": [
+    703,
+    55,
+    280
+   ]
+  },
+  "belt_feed_vbelt": {
+   "mass_kg": 5.0017,
+   "solids": 2,
+   "bbox_mm": [
+    177,
+    36,
+    780
+   ]
+  },
+  "belt_flat": {
+   "mass_kg": 3.4378,
+   "solids": 1,
+   "bbox_mm": [
+    980,
+    40,
+    331
+   ]
+  },
+  "belt_chain": {
+   "mass_kg": 0.4096,
+   "solids": 1,
+   "bbox_mm": [
+    352,
+    8,
+    371
+   ]
+  }
+ }
+}

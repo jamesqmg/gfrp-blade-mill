@@ -1,0 +1,37 @@
+{
+ "script": "shaft_rigidity",
+ "section": "I",
+ "title": "Rotor shaft rigidity",
+ "checks": [
+  {
+   "label": "torsion within 1 deg per 20d",
+   "value": 0.011585028001165934,
+   "allowable": 0.35555555555555557,
+   "higher_is_better": false,
+   "ratio": 30.69095348925975,
+   "unit": "deg",
+   "note": "Khurmi, sheave to rotor length",
+   "ok": true
+  },
+  {
+   "label": "bearing slopes within 1.75 mrad",
+   "value": 0.7370105261652726,
+   "allowable": 1.75,
+   "higher_is_better": false,
+   "ratio": 2.374457267395347,
+   "unit": "mrad",
+   "note": "limit outside lecture and Khurmi",
+   "ok": true
+  },
+  {
+   "label": "mid-span deflection within L/3000",
+   "value": 0.011836327297820247,
+   "allowable": 0.13333333333333333,
+   "higher_is_better": false,
+   "ratio": 11.264755525802984,
+   "unit": "mm",
+   "note": "machinery rule of thumb, declared",
+   "ok": true
+  }
+ ]
+}

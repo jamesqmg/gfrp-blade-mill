@@ -1,0 +1,226 @@
+{
+"frame": [
+501.1,
+1017.1
+],
+"rotor_train": [
+373.8,
+1002.0
+],
+"chamber": [
+359.8,
+994.1
+],
+"screen": [
+359.8,
+1034.4
+],
+"chute": [
+359.8,
+1089.3
+],
+"mount": [
+359.8,
+986.1
+],
+"driver_sheave": [
+554.3,
+986.3
+],
+"motor": [
+627.2,
+1026.9
+],
+"lineshaft": [
+667.4,
+867.5
+],
+"feed_sheave": [
+680.2,
+1056.8
+],
+"feed_sheave_ls": [
+685.5,
+877.6
+],
+"flat_pulley_driver": [
+666.4,
+866.9
+],
+"driver_sprocket": [
+649.4,
+857.3
+],
+"countershaft": [
+590.3,
+928.9
+],
+"driven_sprocket": [
+603.1,
+936.0
+],
+"torque_limiter": [
+597.6,
+933.0
+],
+"helical_pinion": [
+577.6,
+921.7
+],
+"auger_shaft": [
+488.0,
+948.1
+],
+"helical_wheel": [
+499.7,
+954.7
+],
+"spur_pinion": [
+476.3,
+941.6
+],
+"feed_auger": [
+382.5,
+889.0
+],
+"auger_trough": [
+389.0,
+906.7
+],
+"feed_roll_shaft_driven": [
+399.9,
+871.8
+],
+"feed_roll_shaft_idler": [
+452.7,
+849.4
+],
+"feed_roll_driven": [
+399.9,
+871.8
+],
+"feed_roll_idler": [
+452.7,
+849.4
+],
+"spur_gear": [
+449.9,
+899.8
+],
+"oneone_gear_driven": [
+349.8,
+843.8
+],
+"oneone_gear_idler": [
+402.7,
+821.4
+],
+"bearing_lineshaft_A": [
+697.2,
+884.2
+],
+"bearing_lineshaft_B": [
+637.7,
+850.8
+],
+"bearing_countershaft_A": [
+615.9,
+943.2
+],
+"bearing_countershaft_B": [
+564.8,
+914.6
+],
+"bearing_auger_shaft_A": [
+519.9,
+966.0
+],
+"bearing_auger_shaft_B": [
+456.1,
+930.3
+],
+"bearing_feed_roll_driven_A": [
+435.0,
+891.4
+],
+"bearing_feed_roll_driven_B": [
+364.7,
+852.1
+],
+"bearing_feed_roll_idler_A": [
+487.8,
+869.1
+],
+"bearing_feed_roll_idler_B": [
+417.6,
+829.7
+],
+"bearing_auger_tail": [
+317.2,
+852.5
+],
+"guarding": [
+618.5,
+909.8
+],
+"hopper": [
+426.3,
+761.4
+],
+"classifier": [
+679.5,
+957.8
+],
+"fan": [
+809.7,
+914.1
+],
+"flat_pulley_fan": [
+859.2,
+745.9
+],
+"hoist_jib": [
+272.7,
+693.2
+],
+"hoist_drum": [
+196.4,
+137.8
+],
+"hoist_sheave": [
+388.0,
+245.1
+],
+"hoist_rope": [
+315.6,
+270.7
+],
+"duct_hood": [
+359.8,
+1205.6
+],
+"duct_pickup": [
+466.0,
+1125.5
+],
+"duct_fines": [
+714.5,
+743.4
+],
+"belt_main_vbelt": [
+494.9,
+1003.9
+],
+"belt_feed_vbelt": [
+682.8,
+967.2
+],
+"belt_flat": [
+757.7,
+814.5
+],
+"belt_chain": [
+614.7,
+914.9
+]
+}

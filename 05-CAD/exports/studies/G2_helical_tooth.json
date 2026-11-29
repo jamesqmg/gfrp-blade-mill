@@ -1,0 +1,13 @@
+{
+ "W_T_N": 651.1,
+ "T_E": 21.692772,
+ "y_lewis": 0.111958,
+ "lewis_MPa": 4.113664,
+ "fe_root_MPa": 11.391147,
+ "fe_root_with_axial_MPa": 16.943805,
+ "fe_over_lewis": 2.7691,
+ "mesh_change": 0.022908,
+ "elems": 85065.0,
+ "fillet_mm": 1.8,
+ "fos_to_So": 20.191119
+}

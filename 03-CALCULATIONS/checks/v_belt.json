@@ -1,0 +1,167 @@
+{
+ "script": "v_belt",
+ "section": "B",
+ "title": "V-belt drive, motor to rotor",
+ "checks": [
+  {
+   "label": "design power inside section B's 2 to 15 kW row",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "rotor sheave at or above section B minimum pitch dia",
+   "value": 125.0,
+   "allowable": 125.0,
+   "higher_is_better": true,
+   "ratio": 1.0,
+   "unit": "mm",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "both sheaves give one belt speed",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "belt speed inside slide 10's 5 to 50 m/s band",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "inside length lands on a slide 6 standard length",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "belts selected cover design power",
+   "value": 12958.474272990574,
+   "allowable": 11250.0,
+   "higher_is_better": true,
+   "ratio": 1.1518643798213843,
+   "unit": "W",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "drive within 5 percent of the max-power belt speed",
+   "value": 0.011202561257632526,
+   "allowable": 0.05,
+   "higher_is_better": false,
+   "ratio": 4.463265038245965,
+   "unit": "",
+   "note": "deviation from the max-power speed",
+   "ok": true
+  },
+  {
+   "label": "V-belt ratio collapses to flat belt at beta 90 deg",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "published rotor.speed_rpm",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "published rotor.torque_Nm",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "published vbelt.n_belts",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "published vbelt.driver_sheave_od_mm",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "published vbelt.driven_sheave_od_mm",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "published vbelt.sheave_width_mm",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "published vbelt.belt_speed_m_per_s",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "published vbelt.overhung_pull_N",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "study": "S0b",
+ "title": "Beam solver, three closed-form cases",
+ "pairs": [
+  {
+   "quantity": "A  cantilever tip deflection, mm",
+   "unit": "mm",
+   "hand": 58.0130529369108,
+   "fe": 58.013052936919756
+  },
+  {
+   "quantity": "B  simply supported central deflection, mm",
+   "unit": "mm",
+   "hand": 3.625815808556925,
+   "fe": 3.6258158085567445
+  },
+  {
+   "quantity": "B  simply supported central moment, N.mm",
+   "unit": "N.mm",
+   "hand": 2500000.0,
+   "fe": 2499999.999999933
+  },
+  {
+   "quantity": "C  cantilever first bending mode, Hz",
+   "unit": "Hz",
+   "hand": 20.22881050493879,
+   "fe": 20.23105718366531
+  }
+ ],
+ "passed": true
+}

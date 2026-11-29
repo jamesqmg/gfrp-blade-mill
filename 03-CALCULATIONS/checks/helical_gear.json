@@ -1,0 +1,57 @@
+{
+ "script": "helical_gear",
+ "section": "G",
+ "title": "Helical gear drive, countershaft to auger shaft",
+ "checks": [
+  {
+   "label": "formative pinion teeth clear interference",
+   "value": 21.692772205366218,
+   "allowable": 18.0,
+   "higher_is_better": true,
+   "ratio": 1.2051540114092343,
+   "unit": "teeth",
+   "note": "lec 12 slide 32, 20 deg full depth",
+   "ok": true
+  },
+  {
+   "label": "face width clears the overlap condition",
+   "value": 75.0,
+   "allowable": 59.55703865035114,
+   "higher_is_better": true,
+   "ratio": 1.2592969982995925,
+   "unit": "mm",
+   "note": "lec 12 slide 5",
+   "ok": true
+  },
+  {
+   "label": "Lewis strength, pinion, Cs-loaded",
+   "value": 25732.69936543119,
+   "allowable": 651.0884035577537,
+   "higher_is_better": true,
+   "ratio": 39.52258898303141,
+   "unit": "N",
+   "note": "weaker member; capacity against Cs-loaded WT",
+   "ok": true
+  },
+  {
+   "label": "static/endurance load against 1.5x dynamic (shock)",
+   "value": 83095.62676172207,
+   "allowable": 13594.537997516072,
+   "higher_is_better": true,
+   "ratio": 6.112427415841928,
+   "unit": "N",
+   "note": "Buckingham dynamic, 1.5x shock per lec 11 slide 53",
+   "ok": true
+  },
+  {
+   "label": "wear load against dynamic load",
+   "value": 18432.09304851474,
+   "allowable": 9063.025331677381,
+   "higher_is_better": true,
+   "ratio": 2.0337682367597814,
+   "unit": "N",
+   "note": "Buckingham wear",
+   "ok": true
+  }
+ ]
+}

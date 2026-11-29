@@ -1,0 +1,46 @@
+{
+ "passed": true,
+ "sigma_y_MPa": 400.0,
+ "LC1_mesh": [
+  {
+   "cl_mm": 3.0,
+   "elems": 10659,
+   "peak_MPa": 73.96050149201459,
+   "ref_MPa": 14.063360326230328
+  },
+  {
+   "cl_mm": 2.0,
+   "elems": 32078,
+   "peak_MPa": 94.67240219663891,
+   "ref_MPa": 14.055153686102408
+  }
+ ],
+ "LC1_ref_MPa": 14.055154,
+ "LC1_hand_MPa": 14.079465,
+ "LC1_ratio": 0.998273,
+ "LC2_mesh": [
+  {
+   "cl_mm": 3.0,
+   "elems": 10659,
+   "peak_MPa": 173.52428708264608,
+   "ref_MPa": 150.71352689424714
+  },
+  {
+   "cl_mm": 2.0,
+   "elems": 32078,
+   "peak_MPa": 174.9391049198209,
+   "ref_MPa": 151.69267231929737
+  }
+ ],
+ "LC2_ref_MPa": 151.692672,
+ "LC2_hand_MPa": 157.889877,
+ "LC2_ratio": 0.96075,
+ "boss_nominal_MPa": 182.28829,
+ "kt": 1.379722,
+ "boss_hand_peak_MPa": 251.507205,
+ "fos_boss_hand": 1.590412,
+ "fos_boss_fe410": 0.994007,
+ "boss_fe_peak_MPa": 174.939105,
+ "fos_boss_fe": 2.28651,
+ "fos_ref": 2.63691
+}

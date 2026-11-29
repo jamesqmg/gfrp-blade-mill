@@ -1,0 +1,27 @@
+{
+ "script": "modal_M1",
+ "section": "I",
+ "title": "Rotor assembly modal, study M1",
+ "checks": [
+  {
+   "label": "every stiffness in the sweep returned three elastic modes",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "first bending mode clears 1.3x running speed at every bearing stiffness",
+   "value": 84.4537,
+   "allowable": 76.26666666666667,
+   "higher_is_better": true,
+   "ratio": 1.107347465034965,
+   "unit": "Hz",
+   "note": "ROSS, k swept 1e+07 to 1e+10 N/m",
+   "ok": true
+  }
+ ]
+}

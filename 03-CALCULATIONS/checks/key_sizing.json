@@ -1,0 +1,97 @@
+{
+ "script": "key_sizing",
+ "section": "K",
+ "title": "Rotor shaft keys",
+ "checks": [
+  {
+   "label": "selected key length meets the strength requirement",
+   "value": 63.0,
+   "allowable": 2.5841269841269843,
+   "higher_is_better": true,
+   "ratio": 24.37960687960688,
+   "unit": "mm",
+   "note": "shear and crushing, Khurmi Art. 13.10",
+   "ok": true
+  },
+  {
+   "label": "selected key length fits inside the sheave hub",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "key section is the Khurmi Table 13.1 band entry for this shaft",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "key is wider than it is thick, as a sunk key must be",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "tabulated key is wider than the d/4 rule of thumb, the usual direction",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "Moore keyway factor is less severe than the blanket 0.75 derate",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "the keyway derate is NOT double counted: shafting.md already carries it",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "strength, not hub width, is the slack requirement here",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "torque and shaft diameter both read from the spec, not retyped",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "first_yield_kN": 18.110444,
+ "elastic_J": 6.124427,
+ "share": 0.007436,
+ "ke_J": 823.644283,
+ "ke_spin_J": 45.661444,
+ "plug_J": 991.9,
+ "margin": 1.204282,
+ "margin_with_spin": 1.141025,
+ "passed": true,
+ "mesh": [
+  {
+   "cl_mm": 10.0,
+   "elems": 67988,
+   "sigma_MPa": 14.20875672441024,
+   "first_yield_kN": 17.594783614706213,
+   "elastic_J": 5.851996087764689
+  },
+  {
+   "cl_mm": 7.0,
+   "elems": 113046,
+   "sigma_MPa": 13.804189828705791,
+   "first_yield_kN": 18.11044350318375,
+   "elastic_J": 6.124426645618529
+  }
+ ]
+}

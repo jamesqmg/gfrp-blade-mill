@@ -1,0 +1,87 @@
+{
+ "script": "sliding_bearing",
+ "section": "M",
+ "title": "Hammer pivot bushing",
+ "checks": [
+  {
+   "label": "boss OD is twice the pin, Khurmi p.562",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "eye bore is pin plus two bush walls",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "bush wall is Khurmi's 3 mm phosphor bronze",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "boss fits the inter-disc gap with float",
+   "value": 25.0,
+   "allowable": 33.0,
+   "higher_is_better": false,
+   "ratio": 1.32,
+   "unit": "mm",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "pressure inside the matching-motion allowable",
+   "value": 22.56559680400734,
+   "allowable": 25.0,
+   "higher_is_better": false,
+   "ratio": 1.107881179351762,
+   "unit": "N/mm2",
+   "note": "Khurmi Ex. 15.5 lever safety valve",
+   "ok": true
+  },
+  {
+   "label": "swing-out speed is a small fraction of running speed",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "pressure while sliding is negligible",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "the remedy if needed fits the existing gap",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  }
+ ]
+}

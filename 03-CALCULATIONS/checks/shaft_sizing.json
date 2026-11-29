@@ -1,0 +1,97 @@
+{
+ "script": "shaft_sizing",
+ "section": "I",
+ "title": "Rotor shaft diameter, ASME code",
+ "checks": [
+  {
+   "label": "selected diameter clears the mild Km/Kt corner",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "selected diameter clears the WORST Km/Kt corner",
+   "value": 45.0,
+   "allowable": 43.21398238060902,
+   "higher_is_better": true,
+   "ratio": 1.0413296234459615,
+   "unit": "mm",
+   "note": "Khurmi Art. 14.11, Table 14.2",
+   "ok": true
+  },
+  {
+   "label": "selected diameter is in the preferred series",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "worst corner governs over the mild one, as it must",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "both ASME routes return a real positive diameter",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "bending and torsion routes agree within a factor of 2, so neither has blown up",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "first critical clears the 1.3x separation rule",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "operating frequency matches the published rotor speed",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "allowables are the KEYED Art. 14.7 pair, not the solid-shaft pair",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  }
+ ]
+}

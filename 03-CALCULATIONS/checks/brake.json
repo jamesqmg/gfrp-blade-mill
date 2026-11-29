@@ -1,0 +1,107 @@
+{
+ "script": "brake",
+ "section": "O",
+ "title": "Band brake, rotor shaft",
+ "checks": [
+  {
+   "label": "braked inertia includes everything on the shaft",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "SPEC 45's 'as strong as the drive' anchor survives",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "band width inside the lecture's 100 mm ceiling",
+   "value": 32.0,
+   "allowable": 100.0,
+   "higher_is_better": false,
+   "ratio": 3.125,
+   "unit": "mm",
+   "note": "lec 8 slide 48, drums under 1 m",
+   "ok": true
+  },
+  {
+   "label": "lining pressure under Table 24.1 maximum",
+   "value": 0.060192056109961756,
+   "allowable": 0.3,
+   "higher_is_better": false,
+   "ratio": 4.984046390639082,
+   "unit": "N/mm2",
+   "note": "Khurmi Table 24.1, powder metal dry",
+   "ok": true
+  },
+  {
+   "label": "p.v under the slide 13 row 2 recommendation",
+   "value": 1775008.541077099,
+   "allowable": 1930000.0,
+   "higher_is_better": false,
+   "ratio": 1.087318711620875,
+   "unit": "N.m/m2.s",
+   "note": "tightest in this element; v at full rotor speed, mean over a stop is half",
+   "ok": true
+  },
+  {
+   "label": "band tensile stress under 50 MPa",
+   "value": 5.350820184707852,
+   "allowable": 50.0,
+   "higher_is_better": false,
+   "ratio": 9.344361849963743,
+   "unit": "MPa",
+   "note": "lec 8 Sample Problem 6",
+   "ok": true
+  },
+  {
+   "label": "band thickness at or above the empirical 0.005d",
+   "value": 2.0,
+   "allowable": 0.8,
+   "higher_is_better": true,
+   "ratio": 2.5,
+   "unit": "mm",
+   "note": "lec 8 slide 48",
+   "ok": true
+  },
+  {
+   "label": "drum temperature rise clears the lining ceiling",
+   "value": 48.94280037160776,
+   "allowable": 550.0,
+   "higher_is_better": false,
+   "ratio": 11.23760789787298,
+   "unit": "deg C",
+   "note": "all heat into the drum, nothing shed",
+   "ok": true
+  },
+  {
+   "label": "drum stays inside the driven sheave's radial envelope",
+   "value": 160.0,
+   "allowable": 166.75,
+   "higher_is_better": false,
+   "ratio": 1.0421875,
+   "unit": "mm",
+   "note": "drive end adds no new radial envelope",
+   "ok": true
+  },
+  {
+   "label": "actuating force is a hand force",
+   "value": 6.499568591994884,
+   "allowable": 200.0,
+   "higher_is_better": false,
+   "ratio": 30.77127307285096,
+   "unit": "N",
+   "note": "",
+   "ok": true
+  }
+ ]
+}

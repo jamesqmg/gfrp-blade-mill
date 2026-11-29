@@ -1,0 +1,27 @@
+{
+ "script": "motor_shaft_loads",
+ "section": "J",
+ "title": "Motor shaft extensions",
+ "checks": [
+  {
+   "label": "drive end: design pull inside the 20,000 h rating at the shaft tip",
+   "value": 1840.9,
+   "allowable": 2071.846470240881,
+   "higher_is_better": false,
+   "ratio": 1.1254530231087407,
+   "unit": "N",
+   "note": "WEG Table 14.1",
+   "ok": true
+  },
+  {
+   "label": "non-drive end: 28 mm extension in combined bending and torsion",
+   "value": 11.022391384109852,
+   "allowable": 42.0,
+   "higher_is_better": false,
+   "ratio": 3.810425391040661,
+   "unit": "MPa",
+   "note": "",
+   "ok": true
+  }
+ ]
+}

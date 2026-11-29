@@ -1,0 +1,16 @@
+{
+ "line_shaft_err_pct": 0.47595,
+ "line_shaft_fe_at_clear_Nm": 48.357049,
+ "line_shaft_hand_at_clear_Nm": 48.389057,
+ "line_shaft_hand_peak_Nm": 50.845668,
+ "countershaft_old_plane_err_pct": 4.27997,
+ "countershaft_err_pct": 0.721108,
+ "countershaft_fe_at_clear_Nm": 25.28391,
+ "countershaft_hand_at_clear_Nm": 25.375511,
+ "countershaft_hand_peak_Nm": 30.605506,
+ "auger_shaft_old_plane_err_pct": 10.07114,
+ "auger_shaft_err_pct": 0.770388,
+ "auger_shaft_fe_at_clear_Nm": 183.799742,
+ "auger_shaft_hand_at_clear_Nm": 184.381064,
+ "auger_shaft_hand_peak_Nm": 203.163441
+}

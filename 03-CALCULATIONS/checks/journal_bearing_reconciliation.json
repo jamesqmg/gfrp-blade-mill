@@ -1,0 +1,37 @@
+{
+ "script": "journal_bearing_reconciliation",
+ "section": "M",
+ "title": "Pivot bushing, groupmate method reconciled",
+ "checks": [
+  {
+   "label": "his six published intermediate values reproduce within 1 percent",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "the SystemExit above stops the script otherwise",
+   "ok": true
+  },
+  {
+   "label": "bossed eye clears the safety-valve figure on the working load",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "FS 1.11, recorded as a margin in sliding_bearing",
+   "ok": true
+  },
+  {
+   "label": "heat balance clears the 50x recirculation oscillation rate",
+   "value": 5.715592135345222,
+   "allowable": 15.736985370168808,
+   "higher_is_better": false,
+   "ratio": 2.7533429603647344,
+   "unit": "Hz",
+   "note": "",
+   "ok": true
+  }
+ ]
+}

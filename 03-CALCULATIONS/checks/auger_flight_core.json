@@ -1,0 +1,57 @@
+{
+ "script": "auger_flight_core",
+ "section": "J",
+ "title": "Auger flight core",
+ "checks": [
+  {
+   "label": "core in combined bending and torsion, worst corner of the Km/Kt band",
+   "value": 22.912432402387005,
+   "allowable": 42.0,
+   "higher_is_better": false,
+   "ratio": 1.833065964468463,
+   "unit": "MPa",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "core deflection inside span/3000",
+   "value": 0.024530825655848985,
+   "allowable": 0.2175,
+   "higher_is_better": false,
+   "ratio": 8.866395410059937,
+   "unit": "mm",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "tail bearing clears 0.023 C0r or its preload is declared",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "bearing B with the core clears 0.023 C0r or its preload is declared",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "bearing B, with the core, still inside a 6209's static and life duty",
+   "value": 192742.89094489382,
+   "allowable": 20000.0,
+   "higher_is_better": true,
+   "ratio": 9.637144547244691,
+   "unit": "h",
+   "note": "",
+   "ok": true
+  }
+ ]
+}

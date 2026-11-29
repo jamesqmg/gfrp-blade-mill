@@ -1,0 +1,207 @@
+{
+ "script": "key_sizing_drivetrain",
+ "section": "K",
+ "title": "Drivetrain keys",
+ "checks": [
+  {
+   "label": "rotor shaft: driven V-sheave hub exceeds the strength length",
+   "value": 63.0,
+   "allowable": 2.5841269841269843,
+   "higher_is_better": true,
+   "ratio": 24.37960687960688,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "rotor shaft: rotor disc stack hub exceeds the strength length",
+   "value": 147.0,
+   "allowable": 2.5841269841269843,
+   "higher_is_better": true,
+   "ratio": 56.885749385749385,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "countershaft: chain driven sprocket hub exceeds the strength length",
+   "value": 40.0,
+   "allowable": 6.714285714285714,
+   "higher_is_better": true,
+   "ratio": 5.957446808510638,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "countershaft: helical pinion hub exceeds the strength length",
+   "value": 75.0,
+   "allowable": 6.714285714285714,
+   "higher_is_better": true,
+   "ratio": 11.170212765957446,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "countershaft: torque limiter hub hub exceeds the strength length",
+   "value": 45.0,
+   "allowable": 6.714285714285714,
+   "higher_is_better": true,
+   "ratio": 6.702127659574468,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "line shaft: driven feed sheave hub exceeds the strength length",
+   "value": 44.0,
+   "allowable": 3.3119047619047617,
+   "higher_is_better": true,
+   "ratio": 13.285406182602445,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "line shaft: flat belt pulley hub exceeds the strength length",
+   "value": 50.0,
+   "allowable": 3.3119047619047617,
+   "higher_is_better": true,
+   "ratio": 15.097052480230051,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "line shaft: chain driver sprocket hub exceeds the strength length",
+   "value": 40.0,
+   "allowable": 3.3119047619047617,
+   "higher_is_better": true,
+   "ratio": 12.07764198418404,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "motor NDE extension: motor-end feed sheave hub exceeds the strength length",
+   "value": 44.0,
+   "allowable": 3.548469387755102,
+   "higher_is_better": true,
+   "ratio": 12.399712437095614,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "auger shaft: helical wheel hub exceeds the strength length",
+   "value": 75.0,
+   "allowable": 16.984126984126984,
+   "higher_is_better": true,
+   "ratio": 4.41588785046729,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "auger shaft: spur reduction pinion hub exceeds the strength length",
+   "value": 60.0,
+   "allowable": 16.984126984126984,
+   "higher_is_better": true,
+   "ratio": 3.532710280373832,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "feed roll shaft, driven: spur reduction gear hub exceeds the strength length",
+   "value": 60.0,
+   "allowable": 30.88968253968254,
+   "higher_is_better": true,
+   "ratio": 1.942396135762185,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "feed roll shaft, driven: one-to-one gear hub exceeds the strength length",
+   "value": 60.0,
+   "allowable": 30.88968253968254,
+   "higher_is_better": true,
+   "ratio": 1.942396135762185,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "feed roll shaft, driven: feed roll hub exceeds the strength length",
+   "value": 250.0,
+   "allowable": 30.88968253968254,
+   "higher_is_better": true,
+   "ratio": 8.093317232342438,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "feed roll shaft, idler: one-to-one gear hub exceeds the strength length",
+   "value": 60.0,
+   "allowable": 15.68015873015873,
+   "higher_is_better": true,
+   "ratio": 3.8264918762970086,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "feed roll shaft, idler: feed roll hub exceeds the strength length",
+   "value": 250.0,
+   "allowable": 15.68015873015873,
+   "higher_is_better": true,
+   "ratio": 15.943716151237536,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "every joint in the drivetrain now has a key",
+   "value": 16.0,
+   "allowable": 15.0,
+   "higher_is_better": true,
+   "ratio": 1.0666666666666667,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "Moore e is above the flat ASME derate on every shaft",
+   "value": 0.7714285714285715,
+   "allowable": 0.75,
+   "higher_is_better": true,
+   "ratio": 1.0285714285714287,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "Table 13.1 transcribed in full, not in part",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "line shaft band lookup returns a row that exists",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "script": "shaft_fatigue",
+ "section": "I",
+ "title": "Rotor shaft fatigue",
+ "checks": [
+  {
+   "label": "50 C 4 at the selected diameter with 3x impact reaches the target FoS",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "FoS 2.02, subsumed by the brake drum case",
+   "ok": true
+  },
+  {
+   "label": "limiting case, doubled strengths double FoS",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "with the brake drum, running and braking, FoS reaches target",
+   "value": 2.0184053895765195,
+   "allowable": 2.0,
+   "higher_is_better": true,
+   "ratio": 1.0092026947882597,
+   "unit": "",
+   "note": "50 C 4, 3x impact, Soderberg",
+   "ok": true
+  },
+  {
+   "label": "keyway sections with K1's Kf, running and braking, FoS reaches target",
+   "value": 2.2621458223391473,
+   "allowable": 2.0,
+   "higher_is_better": true,
+   "ratio": 1.1310729111695736,
+   "unit": "",
+   "note": "50 C 4, 3x impact, Soderberg, governing: rotor keyway, end nearer A",
+   "ok": true
+  }
+ ]
+}

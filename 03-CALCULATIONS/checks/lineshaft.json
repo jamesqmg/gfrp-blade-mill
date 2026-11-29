@@ -1,0 +1,177 @@
+{
+ "script": "lineshaft",
+ "section": "J",
+ "title": "Line shaft",
+ "checks": [
+  {
+   "label": "line shaft runs at motor speed, so chain.md's input_rpm is unchanged",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "the 1:1 drive leaves flat-belt.md's driver speed unchanged",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "belt capacity clears the design power",
+   "value": 6070.7923029824615,
+   "allowable": 3000.0,
+   "higher_is_better": true,
+   "ratio": 2.023597434327487,
+   "unit": "W",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "belt speed inside the Lecture 3 window, 5 to 25 m/s",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "sheave face fits the motor's second shaft extension",
+   "value": 44.0,
+   "allowable": 80.0,
+   "higher_is_better": false,
+   "ratio": 1.8181818181818181,
+   "unit": "mm",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "chain tension agrees with chain.md at the other sprocket",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "selected diameter clears the worst Km/Kt corner",
+   "value": 30.0,
+   "allowable": 26.766527777684093,
+   "higher_is_better": true,
+   "ratio": 1.1208028269177197,
+   "unit": "mm",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "selected diameter is in Khurmi Art. 14.5's series",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "shaft sized on the STACKED pull, not the flattering perpendicular one",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "deflection inside the Khurmi L/3000 span rule",
+   "value": 0.048150502786813196,
+   "allowable": 0.09333333333333334,
+   "higher_is_better": false,
+   "ratio": 1.938366744508724,
+   "unit": "mm",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "slope at both bearings under 0.001 rad",
+   "value": 0.0006295028164533328,
+   "allowable": 0.001,
+   "higher_is_better": false,
+   "ratio": 1.5885552436986332,
+   "unit": "rad",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "beam solve is in equilibrium: M returns to zero at both supports",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "lighter bearing clears 0.023 C0r (NTN 8.4) or is preloaded",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "bearing life is not the governing criterion",
+   "value": 88842.56370445914,
+   "allowable": 30000.0,
+   "higher_is_better": true,
+   "ratio": 2.961418790148638,
+   "unit": "h",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "every hub is long enough for its key",
+   "value": 30.0,
+   "allowable": 3.312751647818568,
+   "higher_is_better": true,
+   "ratio": 9.055915803333722,
+   "unit": "mm",
+   "note": "shortest hub, the chain sprocket",
+   "ok": true
+  },
+  {
+   "label": "flat belt pulley bore fits: 224 mm PD",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "chain sprocket bore fits: 31T at 1/4 in pitch, PD 62.77 mm",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  }
+ ]
+}

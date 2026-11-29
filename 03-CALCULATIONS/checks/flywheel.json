@@ -1,0 +1,97 @@
+{
+ "script": "flywheel",
+ "section": "P",
+ "title": "Flywheel, rotor as its own flywheel",
+ "checks": [
+  {
+   "label": "both spec figures reproduced from one basis",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "dKE/KE equals 2Cs exactly",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "Cs cited to a named table row, not chosen",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "rotor clears the bounding real cycle",
+   "value": 0.611,
+   "allowable": 0.26803126358820295,
+   "higher_is_better": true,
+   "ratio": 2.2795848208913654,
+   "unit": "kg.m2",
+   "note": "bounding cycle: one feed-roll revolution, 30 rev/min",
+   "ok": true
+  },
+  {
+   "label": "rotor clears the per-revolution cycle",
+   "value": 0.611,
+   "allowable": 0.0022843573601267295,
+   "higher_is_better": true,
+   "ratio": 267.47128565125354,
+   "unit": "kg.m2",
+   "note": "one revolution as the cycle",
+   "ok": true
+  },
+  {
+   "label": "actual Cs is inside the permitted Cs",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "tip speed stays in band at the FULL permitted Cs",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "disc rim stress clears 50 C 4 yield",
+   "value": 27.305628985297695,
+   "allowable": 370.0,
+   "higher_is_better": false,
+   "ratio": 13.55031961355737,
+   "unit": "MPa",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "cast iron ruled out by rim speed",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  }
+ ]
+}

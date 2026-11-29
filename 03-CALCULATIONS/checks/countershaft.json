@@ -1,0 +1,127 @@
+{
+ "script": "countershaft",
+ "section": "J",
+ "title": "Countershaft",
+ "checks": [
+  {
+   "label": "design torque is the limiter setting, not the running torque",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "limiter setting is below the motor breakdown torque",
+   "value": 28200.0,
+   "allowable": 101750.0,
+   "higher_is_better": false,
+   "ratio": 3.608156028368794,
+   "unit": "N.mm",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "selected diameter clears the worst Km/Kt corner",
+   "value": 30.0,
+   "allowable": 24.73827276835095,
+   "higher_is_better": true,
+   "ratio": 1.2126958208004186,
+   "unit": "mm",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "selected diameter is in the preferred series",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "deflection inside the Khurmi L/3000 span rule",
+   "value": 0.019379922563169238,
+   "allowable": 0.08,
+   "higher_is_better": false,
+   "ratio": 4.127983470482838,
+   "unit": "mm",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "slope at both bearings under 0.001 rad",
+   "value": 0.0002775240405274007,
+   "allowable": 0.001,
+   "higher_is_better": false,
+   "ratio": 3.6032914413454837,
+   "unit": "rad",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "thrust bending couple is carried, not dropped",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "beam solve is in equilibrium: M returns to zero at both supports",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "lighter bearing clears 0.023 C0r (NTN 8.4) or is preloaded",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "bearing life is not the governing criterion",
+   "value": 3747838.5617549415,
+   "allowable": 100000.0,
+   "higher_is_better": true,
+   "ratio": 37.478385617549414,
+   "unit": "h",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "sprocket bore fits: 124T at 1/4 in pitch, PD 250.66 mm",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "pinion bore fits: 18T at 6 mm module, PD 108 mm",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  }
+ ]
+}

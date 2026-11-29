@@ -1,0 +1,87 @@
+{
+ "script": "bearing_selection",
+ "section": "L",
+ "title": "Rotor shaft rolling bearings",
+ "checks": [
+  {
+   "label": "round trip C -> life -> C returns the rating",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "reliability factor at R = 0.90 is exactly 1",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "station A clears its static rating C0",
+   "value": 6003.0,
+   "allowable": 44000.0,
+   "higher_is_better": false,
+   "ratio": 7.329668499083791,
+   "unit": "N",
+   "note": "6409",
+   "ok": true
+  },
+  {
+   "label": "station B clears its static rating C0",
+   "value": 1465.25,
+   "allowable": 18300.0,
+   "higher_is_better": false,
+   "ratio": 12.48933629073537,
+   "unit": "N",
+   "note": "6209",
+   "ok": true
+  },
+  {
+   "label": "station A reaches the life target",
+   "value": 15757.483697577685,
+   "allowable": 15000.0,
+   "higher_is_better": true,
+   "ratio": 1.0504989131718456,
+   "unit": "h",
+   "note": "6409",
+   "ok": true
+  },
+  {
+   "label": "station B clears 0.023 C0r (NTN 8.4) or its preload is declared",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "both bearings are 09 sizes, so they share the 45 mm bore and the shaft needs no step at B",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "service factor is applied, not left at unity",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  }
+ ]
+}

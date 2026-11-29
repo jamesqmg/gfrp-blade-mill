@@ -1,0 +1,20 @@
+{
+ "rho_v2_MPa": 2.905816,
+ "rim_hoop_mean_MPa": 2.823772,
+ "rim_hoop_midspan_MPa": 2.80647,
+ "hoop_over_rho_v2": 0.971766,
+ "khurmi_arm_MPa": 6.960732,
+ "fe_arm_belt_MPa": 4.171142,
+ "fe_over_khurmi": 0.599239,
+ "fe_arm_both_MPa": 5.405341,
+ "arm_section_r_mm": 36.0,
+ "arm_mesh_change": 0.005032,
+ "hoop_mesh_change": 0.002603,
+ "tets": 30213.0,
+ "torque_Nm": 12.238705,
+ "allowable_MPa": 15.0,
+ "fe_arm_moment_Nm": 3.02182,
+ "khurmi_moment_at_section_Nm": 4.07512,
+ "moment_over_khurmi": 0.741529,
+ "fos_arm": 2.775033
+}

@@ -1,0 +1,15 @@
+{
+ "rho_v2_MPa": 2.800159,
+ "fe_spin_hoop_MPa": 2.550365,
+ "spin_ratio": 0.910793,
+ "ring_bound_MPa": 2.923673,
+ "fe_shoe_hoop_MPa": 0.358498,
+ "shoe_ratio": 0.122619,
+ "fe_between_MPa": 0.39868,
+ "fe_rim_vm_MPa": 4.236705,
+ "fos_rim": 3.540487,
+ "torque_Nm": 60.995507,
+ "W_N": 381.179909,
+ "mesh_change": 0.021112,
+ "tets": 56678.0
+}

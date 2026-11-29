@@ -1,0 +1,14 @@
+{
+ "T_N": 600.0,
+ "hand_mast_base_Nm": 858.344849,
+ "fe_mast_base_Nm": 858.344849,
+ "hand_boom_root_Nm": 570.569251,
+ "fe_boom_root_Nm": 570.569251,
+ "hand_pin_defl_mm": 1.052922,
+ "fe_pin_defl_mm": 1.08786,
+ "hand_sig_base_MPa": 6.360702,
+ "hand_sig_root_MPa": 3.483416,
+ "fe_sig_max_MPa": 6.355327,
+ "fos_yield": 39.33708,
+ "gearmotor_envelope_kg": 66.1284
+}

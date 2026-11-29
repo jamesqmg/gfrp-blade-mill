@@ -1,0 +1,27 @@
+{
+ "script": "nip_contact",
+ "section": "F",
+ "title": "Feed roll nip contact",
+ "checks": [
+  {
+   "label": "GOVERNING: one 28 mm piece takes the whole nip",
+   "value": 50.378311236434655,
+   "allowable": 103.0,
+   "higher_is_better": false,
+   "ratio": 2.0445306218503854,
+   "unit": "N/mm2",
+   "note": "Hertz line contact",
+   "ok": true
+  },
+  {
+   "label": "spread over the full roll face",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  }
+ ]
+}

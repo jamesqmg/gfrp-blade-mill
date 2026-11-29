@@ -1,0 +1,15 @@
+# Python 3.13. Versions are the ones the paper's numbers were produced with.
+numpy==2.5.2
+scipy==1.18.1
+matplotlib==3.11.1
+pillow==12.3.0
+build123d==0.11.1
+bd_warehouse==0.3.0
+scikit-fem==12.0.2
+gmsh==4.15.2
+meshio==5.3.5
+ross-rotordynamics==2.3.0
+draftwright==0.4.17
+# Optional: 04-MATERIALS/mse/t5_grinding_energy.py only (its output is committed).
+# pymc
+# arviz

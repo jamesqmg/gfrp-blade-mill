@@ -1,0 +1,441 @@
+{
+ "sheet1": {
+  "frame": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "lineshaft": [
+   0,
+   0,
+   904.5614843674723
+  ],
+  "feed_sheave_ls": [
+   0,
+   0,
+   904.5614843674723
+  ],
+  "flat_pulley_driver": [
+   0,
+   0,
+   904.5614843674723
+  ],
+  "driver_sprocket": [
+   0,
+   0,
+   904.5614843674723
+  ],
+  "countershaft": [
+   0,
+   0,
+   904.5614843674723
+  ],
+  "driven_sprocket": [
+   0,
+   0,
+   904.5614843674723
+  ],
+  "torque_limiter": [
+   0,
+   0,
+   904.5614843674723
+  ],
+  "helical_pinion": [
+   0,
+   0,
+   904.5614843674723
+  ],
+  "auger_shaft": [
+   0,
+   0,
+   904.5614843674723
+  ],
+  "helical_wheel": [
+   0,
+   0,
+   904.5614843674723
+  ],
+  "spur_pinion": [
+   0,
+   0,
+   904.5614843674723
+  ],
+  "feed_auger": [
+   0,
+   0,
+   904.5614843674723
+  ],
+  "auger_trough": [
+   0,
+   0,
+   904.5614843674723
+  ],
+  "feed_roll_shaft_driven": [
+   0,
+   0,
+   904.5614843674723
+  ],
+  "feed_roll_shaft_idler": [
+   0,
+   0,
+   904.5614843674723
+  ],
+  "feed_roll_driven": [
+   0,
+   0,
+   904.5614843674723
+  ],
+  "feed_roll_idler": [
+   0,
+   0,
+   904.5614843674723
+  ],
+  "spur_gear": [
+   0,
+   0,
+   904.5614843674723
+  ],
+  "oneone_gear_driven": [
+   0,
+   0,
+   904.5614843674723
+  ],
+  "oneone_gear_idler": [
+   0,
+   0,
+   904.5614843674723
+  ],
+  "guarding": [
+   0,
+   0,
+   904.5614843674723
+  ],
+  "belt_flat": [
+   0,
+   0,
+   904.5614843674723
+  ],
+  "belt_chain": [
+   0,
+   0,
+   904.5614843674723
+  ],
+  "bearing_auger_shaft_A": [
+   0,
+   0,
+   904.5614843674723
+  ],
+  "bearing_auger_shaft_B": [
+   0,
+   0,
+   904.5614843674723
+  ],
+  "bearing_auger_tail": [
+   0,
+   0,
+   904.5614843674723
+  ],
+  "bearing_countershaft_A": [
+   0,
+   0,
+   904.5614843674723
+  ],
+  "bearing_countershaft_B": [
+   0,
+   0,
+   904.5614843674723
+  ],
+  "bearing_feed_roll_driven_A": [
+   0,
+   0,
+   904.5614843674723
+  ],
+  "bearing_feed_roll_driven_B": [
+   0,
+   0,
+   904.5614843674723
+  ],
+  "bearing_feed_roll_idler_A": [
+   0,
+   0,
+   904.5614843674723
+  ],
+  "bearing_feed_roll_idler_B": [
+   0,
+   0,
+   904.5614843674723
+  ],
+  "bearing_lineshaft_A": [
+   0,
+   0,
+   904.5614843674723
+  ],
+  "bearing_lineshaft_B": [
+   0,
+   0,
+   904.5614843674723
+  ],
+  "hopper": [
+   0,
+   0,
+   1210.0310254754725
+  ],
+  "motor": [
+   0,
+   -1060.5,
+   0
+  ],
+  "driver_sheave": [
+   0,
+   -1060.5,
+   0
+  ],
+  "feed_sheave": [
+   0,
+   -1060.5,
+   0
+  ],
+  "belt_main_vbelt": [
+   0,
+   -1060.5,
+   0
+  ],
+  "belt_feed_vbelt": [
+   0,
+   -1060.5,
+   0
+  ],
+  "classifier": [
+   641.464101715115,
+   0,
+   0
+  ],
+  "fan": [
+   641.464101715115,
+   0,
+   0
+  ],
+  "flat_pulley_fan": [
+   641.464101715115,
+   0,
+   0
+  ],
+  "duct_hood": [
+   641.464101715115,
+   0,
+   0
+  ],
+  "duct_pickup": [
+   641.464101715115,
+   0,
+   0
+  ],
+  "duct_fines": [
+   641.464101715115,
+   0,
+   0
+  ],
+  "hoist_jib": [
+   -907.5,
+   0,
+   0
+  ],
+  "hoist_drum": [
+   -907.5,
+   0,
+   0
+  ],
+  "hoist_sheave": [
+   -907.5,
+   0,
+   0
+  ],
+  "hoist_rope": [
+   -907.5,
+   0,
+   0
+  ],
+  "chamber": [
+   0,
+   0,
+   623.0
+  ],
+  "screen": [
+   0,
+   0,
+   -280.0
+  ],
+  "chute": [
+   0,
+   0,
+   -784.0000001
+  ],
+  "rotor_train": [
+   0,
+   829.0,
+   0
+  ],
+  "mount": [
+   0,
+   0,
+   0
+  ]
+ },
+ "sheet2": {
+  "lineshaft": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "countershaft": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "auger_shaft": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "feed_roll_shaft_driven": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "feed_roll_shaft_idler": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "feed_roll_driven": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "feed_roll_idler": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "feed_auger": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "auger_trough": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "bearing_auger_tail": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "feed_sheave_ls": [
+   0.0,
+   -162.0,
+   0.0
+  ],
+  "bearing_lineshaft_A": [
+   0.0,
+   -207.0,
+   0.0
+  ],
+  "flat_pulley_driver": [
+   0.0,
+   251.50000009999997,
+   0.0
+  ],
+  "driver_sprocket": [
+   0.0,
+   282.52500019999997,
+   0.0
+  ],
+  "bearing_lineshaft_B": [
+   0.0,
+   315.0500002,
+   0.0
+  ],
+  "torque_limiter": [
+   0.0,
+   -208.8,
+   0.0
+  ],
+  "driven_sprocket": [
+   0.0,
+   -294.0,
+   0.0
+  ],
+  "bearing_countershaft_A": [
+   0.0,
+   -315.0,
+   0.0
+  ],
+  "helical_pinion": [
+   0.0,
+   182.50000010000002,
+   0.0
+  ],
+  "bearing_countershaft_B": [
+   0.0,
+   238.00000020000002,
+   0.0
+  ],
+  "bearing_auger_shaft_B": [
+   0.0,
+   -787.5,
+   0.0
+  ],
+  "spur_pinion": [
+   0.0,
+   -802.0,
+   0.0
+  ],
+  "helical_wheel": [
+   0.0,
+   -829.5000001000001,
+   0.0
+  ],
+  "bearing_auger_shaft_A": [
+   0.0,
+   -851.5000002000002,
+   0.0
+  ],
+  "bearing_feed_roll_driven_A": [
+   0.0,
+   -201.0,
+   0.0
+  ],
+  "spur_gear": [
+   0.0,
+   -242.00000000000003,
+   0.0
+  ],
+  "bearing_feed_roll_driven_B": [
+   0.0,
+   453.0,
+   0.0
+  ],
+  "oneone_gear_driven": [
+   0.0,
+   494.0,
+   0.0
+  ],
+  "bearing_feed_roll_idler_A": [
+   0.0,
+   -201.0,
+   0.0
+  ],
+  "bearing_feed_roll_idler_B": [
+   0.0,
+   453.0,
+   0.0
+  ],
+  "oneone_gear_idler": [
+   0.0,
+   494.0,
+   0.0
+  ]
+ }
+}
