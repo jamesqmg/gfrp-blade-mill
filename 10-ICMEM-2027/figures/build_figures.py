@@ -105,6 +105,7 @@ def fig_machine():
     wide = Image.new("RGB", (bw + 2 * m, bh), "white")
     wide.paste(b, (m, 0))
     ra, rb = a.width / a.height, wide.width / wide.height
+    RENDER_W = W   # full text width: the renders carry the design (James, 8 Dec)
     h = RENDER_W / (ra + rb)
     fig = plt.figure(figsize=(RENDER_W, h + 0.2))
     tot = h + 0.2
@@ -184,7 +185,7 @@ def fig_material_results():
 # ── Fig. 6: three design results ──────────────────────────────────────────────────────
 def fig_findings():
     fig = row_of_panels([panels.bearing_minimum_load, panels.clutch_capacity,
-                         panels.chain_selection], 1.95, widths=[1.05, 1, 1])
+                         panels.chain_selection], 2.4, widths=[1.05, 1, 1])
     save(fig, "fig6_findings.png")
 
 
@@ -194,11 +195,11 @@ FE = ["S1_rotor_shaft", "S2_hammer_LC2", "R1_rotor_disc_LC2", "G1_spur_tooth",
 
 
 def fig_verification():
-    fig, axes = plt.subplots(2, 3, figsize=(W, 2.5), layout="constrained")
+    fig, axes = plt.subplots(2, 3, figsize=(W, 3.6), layout="constrained")
     for ax, stem, letter in zip(axes.flat, FE, "abcdef"):
         panels.fe_field(fig, ax, stem, letter)
     save(fig, "fig7a_fe_grid.png")
-    fig, ax = plt.subplots(figsize=(4.4, 2.65), layout="constrained")
+    fig, ax = plt.subplots(figsize=(5.4, 2.6), layout="constrained")
     panels.pair_errors(ax)
     save(fig, "fig7b_pairs.png")
 
@@ -215,7 +216,7 @@ NONE = ["Bulk density 320 to 641 kg/m³", "Coefficient of fluctuation 0.1 to 0.3
 
 
 def fig_sensitivity_frame():
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(W, 2.35), gridspec_kw=dict(width_ratios=[1.35, 1]))
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(W, 2.8), gridspec_kw=dict(width_ratios=[1.35, 1]))
     labels, lo, hi = [], [], []
     for name, check, m0, m_lo, m_hi in SENS:
         labels.append(f"{name}\n({check}, {m0:.2f}x)")
@@ -233,7 +234,8 @@ def fig_sensitivity_frame():
             label="high end of band")
     a1.axvline(0, color=INK, lw=0.6)
     a1.axvline(100, color=ACCENT, lw=0.8)
-    a1.text(98, len(labels) - 0.6, "check fails", color=ACCENT, ha="right", fontsize=8)
+    a1.text(97, 0.985, "check\nfails", color=ACCENT, ha="right", va="top", fontsize=8,
+            transform=a1.get_xaxis_transform())
     a1.set_yticks(list(y))
     a1.set_yticklabels(labels, fontsize=8)
     a1.set_xlim(-150, 105)

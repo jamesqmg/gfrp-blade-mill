@@ -141,8 +141,8 @@ def inventory(ax):
     ax.text(pipe / 1.5, 2, f"{pipe:,.0f} t", va="center", ha="right", fontsize=SMALL)
     ax.annotate("", (lo, 0.5), (mill, 0.5), arrowprops=dict(arrowstyle="<->", color=SUB, lw=0.6,
                                                              shrinkA=0, shrinkB=0))
-    ax.text((mill * lo) ** 0.5, 0.36, f"{lo / mill:.0f} to {hi / mill:.0f} mill-years", ha="center",
-            va="top", fontsize=SMALL, color=SUB, style="italic")
+    ax.text(lo * 1.4, 0.5, f"{lo / mill:.0f} to {hi / mill:.0f}\nmill-years", ha="left",
+            va="center", fontsize=SMALL, color=SUB, style="italic", linespacing=1.1)
     ax.set_yticks([0, 1, 2], ["one mill,\none year", "standing\nfleet", "pipeline,\n10% built"],
                   fontsize=SMALL)
     ax.tick_params(axis="y", length=0)
@@ -218,9 +218,9 @@ def bearing_minimum_load(ax):
         ax.barh(i, m, height=0.56, color=STEEL["700"] if chosen else STEEL["300"], lw=0)
         ax.text(max(m, W + 10 if chosen else m) + 25, i, f"{W / m:.2f}x", va="center", fontsize=SMALL, color=INK if chosen else SUB)
     ax.axvline(W, color=ACCENT, lw=1.0)
-    ax.text(W + 25, 2.45, f"running\n{W:.0f} N", color=ACCENT, fontsize=SMALL, va="bottom")
+    ax.text(W + 25, -0.62, f"running {W:.0f} N", color=ACCENT, fontsize=SMALL, va="center")
     ax.set_yticks(range(3), ["6209 light", "6309 medium", "6409 heavy"])
-    ax.set_ylim(2.6, -0.6)
+    ax.set_ylim(2.6, -0.95)
     ax.set_xlim(0, 1400)
     ax.set_xlabel("minimum load needed, N")
     label(ax, "a", x=-0.05)
@@ -269,11 +269,11 @@ def chain_selection(ax):
     ax.legend(loc="upper left", frameon=False, fontsize=SMALL, handlelength=1.4,
               labelspacing=0.25, borderaxespad=0.3)
     ours = ch["OURS"]
-    ax.axvline(ours["rpm"], color=SUB, lw=0.5, ls=(0, (3, 2)))
+    ax.plot([ours["rpm"]] * 2, [ours["hp"], 100], color=SUB, lw=0.5, ls=(0, (3, 2)))
     ax.plot(ours["rpm"], ours["hp"], "o", ms=4, color=ACCENT, zorder=5)
     ax.annotate(f"this design\n{ours['hp']:g} hp, {ch['selects'](ours)}", (ours["rpm"], ours["hp"]),
-                xytext=(-4, -8), textcoords="offset points", ha="right", va="top", fontsize=SMALL,
-                color=ACCENT)
+                xytext=(ours["rpm"], 0.32), textcoords="data", ha="center", va="top", fontsize=SMALL,
+                color=ACCENT, arrowprops=dict(arrowstyle="-", lw=0.5, color=ACCENT, shrinkA=0, shrinkB=3))
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_xlim(10, 10_000)
