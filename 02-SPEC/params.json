@@ -46,8 +46,8 @@
  ],
  "meta": {
   "machine": "Fibre-reinforced polymer recycling mill and air classifier",
-  "revision": 50,
-  "date": "2026-09-16",
+  "revision": 53,
+  "date": "2026-12-02",
   "frozen": false,
   "revision_2_note": "First element file landed. 03-CALCULATIONS/v-belt.md closed the vbelt block and, as a consequence, changed the rotor speed from an assumed 3600 to a computed 3520. The vbelt schema was also split into driver_ and driven_ sheaves. Logged in DECISIONS.md.",
   "units": "SI. Lengths mm, forces N, stresses MPa, power W, speed rev/min.",
@@ -90,9 +90,12 @@
   "revision_45_note": "OPEN-QUESTIONS 69 and 72 DECIDED. (69) The hammer gets a 1.5 mm boss-to-plate fillet (rotor.pivot_boss_fillet_radius_mm, Kt 1.38 from Khurmi Table 6.4) and is specified in Fe E 400 (rotor.hammer_material, Khurmi Table 2.5), giving 1.59x at the filleted boss section under the fold-back bound where plain Fe 410 would give 0.99x. Hammer mass stays 0.364 kg. (72) The 6 mm chamber wall is KEPT and 1.20x is stated as a limitation, not raised: thickening moves chamber mass, the mount load and S4, whose 1.31x margin is mass dominated, to buy a number that the plug model cannot make trustworthy either way. Containment is argued as retention plus inspection plus keep-out, as OPEN-QUESTIONS 18 already directed.",
   "revision_46_note": "MOTOR CITED, OPEN-QUESTIONS 46 CLOSED and 64 part closed. A representative WEG W22 132M 4-pole catalogue was opened and read: DE shaft 38k6 x 80, NDE 28j6 x 60, bearings 6308-ZZ / 6207-ZZ, and a permissible radial thrust table. Two consequences. (1) 03-CALCULATIONS/scripts/motor_shaft_loads.py checks the main V-belt pull on the drive end against that table, with the 50 Hz hours corrected to 1760 rev/min by the lecture 10 life relation. (2) The feed sheave on the second extension was bored 38 mm on the assumption that both ends match; the catalogue says 28 mm, so it is re-bored and keyed for 28. Also OPEN-QUESTIONS 34 closed in shaft_fatigue.py: the brake drum moves the rotor shaft's governing moment by 0.05 percent.",
   "revision_47_note": "OPEN-QUESTIONS 65 CLOSED. auger_shaft.tail_bearing: the flight core is the drive shaft continued on three bearings; tail 6209 carries 49 to 80 N, bearing B rises to 2,539 N, core 1.85x in combined bending and torsion. The tail bearing's light load fails the uncited 0.01C rule, so an axial preload spring is stated as a requirement. OPEN-QUESTIONS 74 RAISED: a catalogue 132M motor is longer than the envelope the feed train is laid out from.",
-  "revision_48_note": "WEG W22 132M performance data added to power.motor.catalogue_reference (breakdown 3.7x, 78 kg). OPEN-QUESTIONS 43 closed on verdicts by 03-CALCULATIONS/sensitivity.py: no calculation verdict flips across seven soft inputs at both ends of their declared bands. OPEN-QUESTIONS 34, 35, 46, 65, 70, 71, 73 closed this session.",
+  "revision_48_note": "WEG W22 132M performance data added to power.motor.catalogue_reference (breakdown 3.7x, 78 kg). OPEN-QUESTIONS 43 closed on verdicts by 03-CALCULATIONS/sensitivity.py: no calculation verdict flips across seven soft inputs at both ends of their declared bands. OPEN-QUESTIONS 34, 35, 46, 65, 70, 71, 73 closed in this revision.",
   "revision_49_note": "OPEN-QUESTIONS 15 CLOSED. The minimum load rule is now NTN CAT. 2203/E section 8.4, 0.023 C0r (bib ntn2203e), replacing the uncited 0.01C: more than twice as severe for a 6209. Boundary dimensions of 6206, 6208, 6209, 6212, 6309 and 6409 read from the same catalogue's section B-17 and agree with bearings.envelopes. Three stations fall short and carry a declared spring preload (bearings.preload_required): rotor B 0.89x, auger B 0.93x with the flight core, auger tail 0.10x. Countershaft 1.07x, line shaft 1.74x, feed rolls 4.62x pass outright.",
-  "revision_50_note": "OPEN-QUESTIONS 74 CLOSED by route (a), taking the real motor, and 17 and 32 decided. The WEG W22 132M mechanical-data row is now in power.motor.catalogue_reference.dimensions_mm and motor_envelope.py builds from it: body 410 x 271 x 266 mm against the 264 x 158 x 132 rough proportion it replaced, plus the second shaft extension, which the feed V-belt sits on and which was not modelled at all. THREE THINGS FOLLOWED AND NONE OF THEM WAS A REDESIGN. (1) The motor shaft reach grew 162 to 285 mm, 73 mm of it the catalogue body and 50 mm a shaft-alignment bug in motor_envelope.py that the station assert caught, so frame.motor_axial_station_mm moved -214 to -337 to keep the driver sheave in the plane the rotor fixes. (2) The feed sheave overran the real 60 mm non-drive-end extension by 9 mm at its old 25 mm standoff, caught by a new gate in _feed_layout.py and fixed by seating it at 12 mm, which also keeps motor_shaft_loads.py conservative. (3) The line shaft, four links downstream, moved out to Y -616 and took frame.footprint_mm.y from 1250 to 1430 with it. S4_frame.py now loads the catalogue mass, 78 kg, where it used to take the envelope brick volume times steel density and get 43.6 kg by accident."
+  "revision_50_note": "OPEN-QUESTIONS 74 CLOSED by route (a), taking the real motor, and 17 and 32 decided. The WEG W22 132M mechanical-data row is now in power.motor.catalogue_reference.dimensions_mm and motor_envelope.py builds from it: body 410 x 271 x 266 mm against the 264 x 158 x 132 rough proportion it replaced, plus the second shaft extension, which the feed V-belt sits on and which was not modelled at all. THREE THINGS FOLLOWED AND NONE OF THEM WAS A REDESIGN. (1) The motor shaft reach grew 162 to 285 mm, 73 mm of it the catalogue body and 50 mm a shaft-alignment bug in motor_envelope.py that the station assert caught, so frame.motor_axial_station_mm moved -214 to -337 to keep the driver sheave in the plane the rotor fixes. (2) The feed sheave overran the real 60 mm non-drive-end extension by 9 mm at its old 25 mm standoff, caught by a new gate in _feed_layout.py and fixed by seating it at 12 mm, which also keeps motor_shaft_loads.py conservative. (3) The line shaft, four links downstream, moved out to Y -616 and took frame.footprint_mm.y from 1250 to 1430 with it. S4_frame.py now loads the catalogue mass, 78 kg, where it used to take the envelope brick volume times steel density and get 43.6 kg by accident.",
+  "revision_51_note": "THE CLASSIFIER. The fibre product is the heavy stream (Palmer 2009). New block classifier.zigzag: 10 stages at 120 deg, 100 x 200 mm channel, 2.0 m/s, 0.040 m3/s, cut 2.05 m/s settling velocity, fan duty 0.425 kW (0.616 at 20 in. w.c.) inside the 1.1 kW allocation. air_flow_m3_s and fan_power_derived_kW updated; cut_size_um, classifying_velocity_m_s and throat_* superseded.",
+  "revision_52_note": ": motor 7.5 kW 132M to 11 kW 160M (power_envelope.py), four B belts, rotor train 49.4 kg, bearing and belt loads re-derived.",
+  "revision_53_note": "CORRECTION to revision 51: the resin powder is now sampled from its MASS distribution (the number draw had under-sampled the coarse tail that carries the mass). Classifier air 2.0 -> 2.5 m/s, Q 0.040 -> 0.050 m3/s, fan duty 0.425 -> 0.533 kW (0.616 -> 0.771 kW at 20 in. w.c.), still inside the 1.1 kW allocation."
  },
  "duty": {
   "_note": "Design point vs operating envelope. Everything is sized to the design point.",
@@ -120,6 +123,11 @@
    "consequence": "The machine is a controlled-reduction mill, not a micronizer. Screen aperture and tip speed are set to liberate, not to pulverise.",
    "status": "assumed",
    "NEEDS_CITATION": "The claim that fibrous fractions are worth more than powder fractions is currently inferred from Hu et al. 2024 rather than directly cited. Find a direct source before this appears in the paper."
+  },
+  "system_boundary": {
+   "value": "From pre-cut flat GFRP pieces no thicker than 27 mm at the feed rolls to the classifier's two outlets and the dust collector. On-site sectioning, pre-shredding to size, and the thick or metal-bearing regions (root with its steel inserts, any laminate over 27 mm such as spar caps) are outside it.",
+   "status": "design input",
+   "source": "2026-12-02"
   }
  },
  "power": {
@@ -179,88 +187,91 @@
    "CAVEAT": "Cheng ran a 400 rpm shredder with cutting blades against our 3,600 rpm impact mill. The duty-cycle shape transfers, the absolute values do not."
   },
   "motor": {
-   "rated_kW": 7.5,
-   "rated_hp": 10,
+   "rated_kW": 11,
+   "rated_hp": 15,
    "poles": 4,
    "speed_rpm": 1760,
    "phase": 3,
-   "source": "4.61 kW grinding + 2.0 kW auxiliaries = 6.61 kW, rounded up to the next standard frame.",
+   "source": "Sized by 03-CALCULATIONS/scripts/power_envelope.py: the still-air demand with no-load losses, rounded up to the next standard rating.",
    "status": "computed",
-   "margin_kW": 0.89,
-   "margin_percent": 11.9,
-   "torque_Nm": 40.7,
+   "margin_kW": 1.1,
+   "margin_percent": 10.0,
+   "torque_Nm": 59.68,
    "catalogue_reference": {
-    "value": "WEG W22, IEC frame 132M, 4 pole, 7.5 kW, ball bearings 6308-ZZ drive end and 6207-ZZ non-drive end",
+    "value": "WEG W22, IEC frame 160M, 4 pole, 11 kW, ball bearings 6309-C3 drive end and 6209-Z-C3 non-drive end",
     "status": "literature",
-    "citation_status": "VERIFIED 2026-09-16: WEG W22 Three-Phase Electric Motor High Efficiency E3 technical catalogue (Australia/New Zealand), PDF read locally with pdftotext: section 16 mechanical data (frame 132M row), shaft dimensions table, and Tables 14.1 and 14.2 of permissible radial thrust. bib key wegW22",
-    "source": "A REPRESENTATIVE catalogue motor, not a purchase. It replaces the uncited IEC 132M envelope values the project carried (frame.MOTOR_FRAME_NOT_CITED) with numbers read off one real manufacturer's table. A different make of 132M must be checked against its own table.",
+    "citation_status": "VERIFIED 2026-12-02: WEG W22 technical catalogue, Australia and New Zealand: sections 15 and 16 (performance, mechanical and shaft data, frame 160) and Tables 14.1 and 14.2. bib key wegW22",
+    "source": "A REPRESENTATIVE catalogue motor, not a purchase (part K30 in the same catalogue as the earlier 132M row).",
     "shaft_de_mm": {
-     "diameter": 38,
+     "diameter": 42,
      "fit": "k6",
-     "length": 80
+     "length": 110
     },
     "shaft_nde_mm": {
-     "diameter": 28,
-     "fit": "j6",
-     "length": 60
+     "diameter": 42,
+     "fit": "k6",
+     "length": 110
     },
-    "bearing_de": "6308-ZZ",
-    "bearing_nde": "6207-ZZ",
+    "bearing_de": "6309-C3",
+    "bearing_nde": "6209-Z-C3",
     "permissible_radial_de_kN_4pole_50Hz": {
      "L10_20000h": {
-      "at_L": 2.2,
-      "at_L_half": 2.4
+      "at_L": 2.6,
+      "at_L_half": 2.9
      },
      "L10_40000h": {
-      "at_L": 1.6,
-      "at_L_half": 1.8
+      "at_L": 1.9,
+      "at_L_half": 2.1
      }
     },
     "NDE_EXTENSION_RADIAL_LOAD_NOT_TABULATED": "The catalogue gives the second (non-drive-end) extension's DIMENSIONS but no permissible radial load for it. The feed V-belt pull on it is therefore a requirement on the motor order, confirmed with the maker, not a checked value.",
-    "FINDING_2026_09_16": "The non-drive-end extension is 28 mm, NOT the 38 mm the feed sheave on it was bored to (05-CAD/scripts/lineshaft.py MOTOR_SHAFT_D). Corrected to read shaft_nde_mm.",
     "performance_50Hz_4pole": {
      "rated_speed_rpm": 1470,
-     "rated_torque_Nm": 48.7,
-     "locked_rotor_torque_ratio": 2.8,
-     "breakdown_torque_ratio": 3.7,
-     "moment_of_inertia_kg_m2": 0.0642,
-     "approx_mass_kg": 78,
-     "source": "WEG W22 section 15, High Efficiency E3 performance data, 4 pole 50 Hz, part K25, 7.5 kW 132M. Read 2026-09-16."
+     "rated_torque_Nm": 71.5,
+     "locked_rotor_torque_ratio": 2.7,
+     "breakdown_torque_ratio": 3.3,
+     "moment_of_inertia_kg_m2": 0.1004,
+     "approx_mass_kg": 123,
+     "source": "WEG W22 performance data, 4 pole 50 Hz, part K30, 11 kW 160M. Read 2026-12-02."
     },
     "dimensions_mm": {
-     "A": 216,
-     "AA": 51,
-     "AB": 248,
-     "AC": 271,
-     "AD": 218,
-     "B": 178,
-     "BA": 55,
-     "BB": 225,
-     "C": 89,
-     "CA": 150,
-     "H": 132,
-     "HA": 20,
-     "HB": 75,
-     "HC": 266,
-     "HD": 319,
-     "HF": 132,
-     "HH": 178,
-     "HK": 79,
-     "LL": 140,
-     "LM": 133,
-     "K": 12,
-     "L": 490,
-     "LC": 557,
-     "body_length_mm": 410,
+     "A": 254,
+     "AA": 64,
+     "AB": 308,
+     "AC": 329,
+     "AD": 264,
+     "B": 210,
+     "BA": 63,
+     "BB": 254,
+     "C": 108,
+     "CA": 174,
+     "H": 160,
+     "HA": 22,
+     "HB": 79,
+     "HC": 327,
+     "HD": 374,
+     "HF": 168,
+     "HH": 213,
+     "HK": 100,
+     "LL": 198,
+     "LM": 188,
+     "K": 14.5,
+     "L": 598,
+     "LC": 712,
+     "body_length_mm": 488,
      "status": "literature",
-     "source": "WEG W22 technical catalogue section 16, 'W22 Mechanical data - frames 63 to 132', row 132M, read 2026-09-16 from the PDF with pdftotext -layout. Letters are the catalogue's own column headings and follow IEC 60072-1. bib key wegW22.",
-     "BODY_LENGTH_IS_DERIVED": "body_length_mm = L - E = 490 - 80 = 410 mm, where L is the catalogue overall length measured from the free end of the drive-end shaft extension and E = 80 mm is that extension's length from the shaft dimensions table of the same section. It is the length of the motor itself, frame plus fan cover, and it is the number 05-CAD/scripts/motor_envelope.py builds the body from and _feed_layout.py and frame.py halve.",
-     "HEIGHT_CROSS_CHECK": "H + AC/2 = 132 + 135.5 = 267.5 mm against the catalogue's own HC = 266 mm, a 1.5 mm difference that is the frame's flats and cooling ribs. The envelope is built to HC, the catalogue value, not to the sum.",
-     "TERMINAL_BOX_NOT_MODELLED": "HD = 319 mm is the overall height over the top-mounted terminal box, 53 mm above the frame at HC = 266. The envelope stops at HC and the terminal box is NOT modelled, so the clash sweep in machine_assembly.py does not see it. It is a declared keep-out on the motor's top face, not a checked clearance.",
-     "WHAT_THIS_REPLACED": "motor_envelope.py previously built rough multiples of the shaft height: a body 2.0H = 264 mm long, 1.2H = 158 mm wide, and only H = 132 mm tall, which modelled the motor from its feet up to the shaft centreline and nothing above it. Every one of those three is now a catalogue dimension and all three grew: 264 to 410 long, 158 to 271 wide, 132 to 266 tall. OPEN-QUESTIONS 74."
-    },
-    "FINDINGS_AGAINST_THE_MODEL": "(1) Breakdown torque is 3.7x rated in this catalogue against the 2.5x IEC 60034-12 design N minimum chain.md declares for the jam check (equation E.24): the jam is 17.1x the chain rating rather than 11.6x, the limiter conclusion only strengthens and its setting, which is set by the running and rated torques, does not move. (2) The catalogue motor weighs about 78 kg against the 43.6 kg envelope S4 loads, and its body is 410 mm long against 264. BOTH CLOSED 2026-09-16 by taking the real motor, OPEN-QUESTIONS 74 route (a): see dimensions_mm above, and S4_frame.py now loads performance_50Hz_4pole.approx_mass_kg rather than the envelope's own volume."
+     "source": "WEG W22 technical catalogue, mechanical data frames 160 to 200, row 160M, read 2026-12-02. body_length_mm = L - E = 598 - 110."
+    }
+   },
+   "protection": {
+    "overload_relay": "thermal or electronic overload relay, trip class 10, set to the nameplate full-load current of the motor as bought; a trip stops the motor and therefore the feed rolls",
+    "status": "specified, not designed"
    }
+  },
+  "design_demand_kW": {
+   "value": 9.9,
+   "status": "computed",
+   "source": "03-CALCULATIONS/scripts/power_envelope.py"
   }
  },
  "rotor": {
@@ -283,7 +294,7 @@
    "status": "computed"
   },
   "torque_Nm": {
-   "value": 20.35,
+   "value": 29.84,
    "source": "T = P x 60 / (2 pi N) on the 7.5 kW motor rating at 3520 rpm. Was 19.9 at 3600 rpm; the same power at lower speed raises torque 2.3 percent.",
    "status": "computed"
   },
@@ -489,6 +500,11 @@
    "value": 28.2,
    "status": "computed",
    "source": "The remedy if the no-sliding argument is ever falsified. Fits the 33 mm gap with 4.8 mm float, so it needs no change to pin, hammer or disc pitch. NOT taken now: it spends 3.2 mm of the float that keeps the hammer from binding, to buy margin against a mode this joint does not have."
+  },
+  "hammer_service_material": {
+   "value": "5% Ni steel, case hardened, core yield certified at 400 MPa or more",
+   "status": "specified",
+   "source": "2026-12-02: face hardness 600 BHN (Khurmi Table 28.3) against 157 for Fe E 400. The structural checks keep Fe E 400's 400 MPa yield as the floor the core must meet (containment.py)."
   }
  },
  "drives": {
@@ -811,7 +827,7 @@
    "status": "computed"
   },
   "n_belts": {
-   "value": 3,
+   "value": 4,
    "source": "11250 W design power / 4319 W per belt = 2.605, rounded up.",
    "status": "computed"
   },
@@ -841,7 +857,7 @@
    "status": "computed"
   },
   "sheave_width_mm": {
-   "value": 63,
+   "value": 82,
    "source": "Face width B = (n-1)e + 2f = (3-1)(19) + 2(12.5), Lec 3 slide 5 pulley table note.",
    "status": "computed"
   },
@@ -861,7 +877,7 @@
    "status": "computed"
   },
   "overhung_pull_N": {
-   "value": 1840.9,
+   "value": 2454.6,
    "source": "FB = (F1 + F2 + 2FC) cos(alpha) per belt, times 3 belts, times the 1.5 overload factor. Lec 3 Sample Problem 2 method.",
    "status": "computed",
    "WHY_THIS_MATTERS": "This is the radial load the drive puts on the overhung end of the rotor shaft, and it is the input shafting.md and bearings.md both wait on. The preliminary R_B = -19 N in fig_moment.py was computed BEFORE any real belt load existed. Open question 6 must be redone from scratch, not adjusted.",
@@ -905,7 +921,7 @@
    "status": "assumed"
   },
   "driven_sheave_mass_kg": {
-   "value": 4.09,
+   "value": 5.22,
    "source": "Measured off the generated STEP, cast iron 7.2 g/cm3. Excludes the keyway, which keys.md has not sized.",
    "status": "computed"
   },
@@ -935,12 +951,12 @@
    "source": "L = (pi/2)d = 59.7, inside Khurmi's [2B/3, B] = [42, 63]."
   },
   "driver_sheave_mass_kg": {
-   "value": 10.95,
+   "value": 13.11,
    "status": "computed",
    "source": "Cup build-up at cast iron 7200 kg/m3. Cup build-up on Khurmi ch19 proportions, cast iron 7200 kg/m3."
   },
   "driver_sheave_inertia_kg_m2": {
-   "value": 0.10671,
+   "value": 0.13448,
    "status": "computed",
    "source": "THE VALUE clutch.referred_inertia_kg_m2 SAID WAS OWED. It EXCEEDS the 0.094 bound clutch.md set, by 14 percent, even though the real sheave is LIGHTER at 10.95 kg than the 12 kg assumed. A disc puts mass at the centre and a cup puts it at the rim, so bounding a rim-heavy part 'as a disc' is not conservative. Clutch verdict unaffected: the sheave is 4.1 percent of the clutch-shaft total against the 3.7 assumed. Parallel axis over the cup build-up, Khurmi ch19 proportions where they apply."
   },
@@ -955,12 +971,12 @@
    "source": "Khurmi's 2d cap again, formula gives 92.5. This nearly eats the sheave: against a 103 mm groove root diameter it leaves 6.5 mm of radius, because 125 mm is the section-B MINIMUM pitch diameter on the largest shaft the rotor needs."
   },
   "driven_sheave_hub_length_mm": {
-   "value": 63,
+   "value": 71,
    "status": "computed",
    "source": "(pi/2)d = 70.7 capped at the face width B."
   },
   "driven_sheave_inertia_kg_m2": {
-   "value": 0.00983,
+   "value": 0.0123,
    "status": "computed",
    "source": "Real build-up. As a DISC, which clutch.py and brake.py both use, it is 0.00799, 23 percent low. Effect on braked inertia is 0.3 percent, which changes nothing. Parallel axis over the Khurmi ch19 proportions, cast iron 7200 kg/m3."
   },
@@ -991,9 +1007,10 @@
    "kind": "computed",
    "owner": "03-CALCULATIONS/flat-belt.md",
    "source": "SPEC 36, CLOSED 2026-09-09. NOT a design decision in the end, which is why it sat open for weeks looking like one. It is the compact resin grain whose Stokes terminal velocity equals the classifying air velocity, and the classifying velocity is itself fixed as the geometric mean of the two bracketing terminal velocities: a 15 x 500 micron E-glass fragment (the smallest piece worth keeping) at 0.0785 m/s, and a 75 micron resin grain (the largest worth rejecting) at 0.2042 m/s. Inverting Stokes at the resulting 0.1266 m/s gives 59.8 micron, published as 60. Re = 0.52 at the cut, so Stokes is valid and the derivation is self consistent rather than assumed to be.",
-   "status": "computed",
+   "status": "superseded",
    "WHY_IT_WAS_NEVER_A_BLOCKER": "SPRINT-PLAN.md carried flat_belt as blocked on this row. The brief names SPEC 35 (screen aperture) as its blocker, not SPEC 36, and SPEC 35 was set 2026-09-05. This row is an OUTPUT of the flat belt element, never an input to it. The element was writable from 5 September and the mis-recorded blocker cost four days.",
-   "THE_MECHANISM": "Glass is 2.1x denser than the resin and the fibre still settles 2.6x SLOWER, because its shape drags harder than its weight falls. That inversion is the entire basis of the separation and it is worth one sentence in the paper."
+   "THE_MECHANISM": "Glass is 2.1x denser than the resin and the fibre still settles 2.6x SLOWER, because its shape drags harder than its weight falls. That inversion is the entire basis of the separation and it is worth one sentence in the paper.",
+   "SUPERSEDED_2026_12_02": "flat_belt.py part A elutriator, replaced by classifier.zigzag (DECISIONS 2026-12-02). Value kept only so the course-record CAD script 05-CAD/scripts/classifier.py still runs; do not quote it."
   },
   "fan_power_kW": {
    "value": 1.1,
@@ -1009,34 +1026,37 @@
    "kind": "computed",
    "owner": "03-CALCULATIONS/flat-belt.md",
    "source": "DERIVED 2026-09-09 by 03-CALCULATIONS/scripts/flat_belt.py, element 14 of 14, the last calculation file to close. Lecture 1 for the belt; the classifier duty is declared outside the course material and every coefficient it uses is listed in 09-BRIEFS/src/flat-belt.md section 05. Geometric mean of the two bracketing terminal velocities, giving equal ratio margin (1.61x) on each side.",
-   "status": "computed"
+   "status": "superseded",
+   "SUPERSEDED_2026_12_02": "flat_belt.py part A elutriator, replaced by classifier.zigzag (DECISIONS 2026-12-02). Value kept only so the course-record CAD script 05-CAD/scripts/classifier.py still runs; do not quote it."
   },
   "throat_diameter_mm": {
    "value": 763,
    "kind": "computed",
    "owner": "03-CALCULATIONS/flat-belt.md",
    "source": "DERIVED 2026-09-09 by 03-CALCULATIONS/scripts/flat_belt.py, element 14 of 14, the last calculation file to close. Lecture 1 for the belt; the classifier duty is declared outside the course material and every coefficient it uses is listed in 09-BRIEFS/src/flat-belt.md section 05. LOADING-GOVERNED, not velocity-governed, by a factor of 15 on area. The brief's 200 mm trial throat would run at 3.0 kg solids per kg air, 15x too dense for an elutriator to classify at all.",
-   "status": "computed"
+   "status": "superseded",
+   "SUPERSEDED_2026_12_02": "flat_belt.py part A elutriator, replaced by classifier.zigzag (DECISIONS 2026-12-02). Value kept only so the course-record CAD script 05-CAD/scripts/classifier.py still runs; do not quote it."
   },
   "throat_area_m2": {
    "value": 0.457,
    "kind": "computed",
    "owner": "03-CALCULATIONS/flat-belt.md",
    "source": "DERIVED 2026-09-09 by 03-CALCULATIONS/scripts/flat_belt.py, element 14 of 14, the last calculation file to close. Lecture 1 for the belt; the classifier duty is declared outside the course material and every coefficient it uses is listed in 09-BRIEFS/src/flat-belt.md section 05. Area that holds solids loading at 0.20 kg/kg on the fine fraction of the 200 kg/h feed, taken at 25 percent fines.",
-   "status": "computed"
+   "status": "superseded",
+   "SUPERSEDED_2026_12_02": "flat_belt.py part A elutriator, replaced by classifier.zigzag (DECISIONS 2026-12-02). Value kept only so the course-record CAD script 05-CAD/scripts/classifier.py still runs; do not quote it."
   },
   "air_flow_m3_s": {
-   "value": 0.0579,
+   "value": 0.05,
    "kind": "computed",
-   "owner": "03-CALCULATIONS/flat-belt.md",
-   "source": "DERIVED 2026-09-09 by 03-CALCULATIONS/scripts/flat_belt.py, element 14 of 14, the last calculation file to close. Lecture 1 for the belt; the classifier duty is declared outside the course material and every coefficient it uses is listed in 09-BRIEFS/src/flat-belt.md section 05. Q = m_air / rho_air at the loading limit.",
+   "owner": "03-CALCULATIONS/scripts/classifier_partition.py",
+   "source": "DERIVED 2026-12-02 by 03-CALCULATIONS/scripts/classifier_partition.py. Drag: Bagheri and Bonadonna 2016, orientation averaged. Cascade: gambler's ruin, stage spread fitted on Kaas et al. 2024 measured zigzag curves (classifier_lineup.py). Particles: Palmer 2009 thesis Table 4.1 bundles, declared powder and filaments. Design rules: Kaas et al. 2022. Q = u A = 2.5 x 0.020. Was 0.0579 from flat_belt.py part A (superseded).",
    "status": "computed"
   },
   "fan_power_derived_kW": {
-   "value": 0.332,
+   "value": 0.533,
    "kind": "computed",
-   "owner": "03-CALCULATIONS/flat-belt.md",
-   "source": "DERIVED 2026-09-09 by 03-CALCULATIONS/scripts/flat_belt.py, element 14 of 14, the last calculation file to close. Lecture 1 for the belt; the classifier duty is declared outside the course material and every coefficient it uses is listed in 09-BRIEFS/src/flat-belt.md section 05. Derived duty. The published fan_power_kW allocation of 1.1 kW is 3.3x this. The belt is sized on the 1.1 kW ALLOCATION, not on this figure, because the derived number rests on a pressure allowance, two efficiencies, a fines fraction and a loading limit that are none of them measured.",
+   "owner": "03-CALCULATIONS/scripts/classifier_partition.py",
+   "source": "DERIVED 2026-12-02 by 03-CALCULATIONS/scripts/classifier_partition.py. Drag: Bagheri and Bonadonna 2016, orientation averaged. Cascade: gambler's ruin, stage spread fitted on Kaas et al. 2024 measured zigzag curves (classifier_lineup.py). Particles: Palmer 2009 thesis Table 4.1 bundles, declared powder and filaments. Design rules: Kaas et al. 2022. Q dp / (0.55 x 0.95) at 5,569 Pa; 0.771 kW at 20 in. w.c. Was 0.332 from flat_belt.py part A (superseded); the 1.1 kW allocation stands.",
    "status": "computed"
   },
   "fan_shaft_dia_mm": {
@@ -1048,21 +1068,172 @@
    "A_PURCHASING_REQUIREMENT": "The fan must be ordered with a 28 mm shaft. If the fan supplied has a different shaft, only the pulley hub bore and its key change; nothing upstream moves."
   },
   "duct_bore_mm": {
-   "value": 60,
+   "value": 55,
    "status": "computed",
    "source": "03-CALCULATIONS/classifier-duct.md, scripts/classifier_duct.py. Transport velocity from HSE HSG258 3rd ed. 2017 Table 12, process and grinding dust, around 20 m/s (bib hsg258). DECLARED_OUTSIDE_COURSE_MATERIAL."
   },
   "duct_velocity_m_s": {
-   "value": 20.48,
+   "value": 21.05,
    "status": "computed",
    "source": "03-CALCULATIONS/classifier-duct.md, scripts/classifier_duct.py. Transport velocity from HSE HSG258 3rd ed. 2017 Table 12, process and grinding dust, around 20 m/s (bib hsg258). DECLARED_OUTSIDE_COURSE_MATERIAL."
   },
   "duct_pressure_drop_Pa": {
-   "value": 2126,
+   "value": 2414,
    "status": "computed",
    "source": "03-CALCULATIONS/classifier-duct.md, scripts/classifier_duct.py. Transport velocity from HSE HSG258 3rd ed. 2017 Table 12, process and grinding dust, around 20 m/s (bib hsg258). DECLARED_OUTSIDE_COURSE_MATERIAL. Air friction over bounding route lengths plus solids acceleration; solids friction NOT modelled, 959 Pa of the 3 kPa fan allowance left for it.",
    "DECLARED_OUTSIDE_COURSE_MATERIAL": "HSG258 Table 12; Swamee-Jain friction factor; galvanised roughness 0.15 mm; fitting K values",
-   "UPDATED_2026_09_16": "2,041 -> 2,126 Pa: solids wall friction (48 Pa) and lift (38 Pa, 2.0 m declared rise) added by classifier_duct.py, Yang (1978) solid friction factor via Gomes et al. COBEM 2009 eq. (7) and (11), swept over solids velocity and particle density. Closes OPEN-QUESTIONS 70."
+   "UPDATED_2026_09_16": "2,041 -> 2,126 Pa: solids wall friction (48 Pa) and lift (38 Pa, 2.0 m declared rise) added by classifier_duct.py, Yang (1978) solid friction factor via Gomes et al. COBEM 2009 eq. (7) and (11), swept over solids velocity and particle density. Closes OPEN-QUESTIONS 70.",
+   "UPDATED_2026_12_02": "2,126 -> 2,414 Pa and bore 60 -> 55 mm: classifier_duct.py rerun at the zigzag's 0.0500 m3/s (revision 53). Its routes still model a pneumatic pickup of the whole discharge; with the zigzag the discharge can fall into the feed, so this is conservative."
+  },
+  "zigzag": {
+   "_note": "ZIGZAG AIR CLASSIFIER, replacing the 0.127 m/s elutriator of revision 26 (DECISIONS 2026-12-02, K2). The fibre BUNDLES are the heavy (falling) product; resin powder and loose filaments are lifted to the cyclone and bag filter. Predicted, not tested: no measured GFRP partition curve with a stated air speed was found. The cascade model places measured zigzag cuts 4 to 24 percent high.",
+   "air_velocity_m_s": {
+    "value": 2.5,
+    "kind": "computed",
+    "owner": "03-CALCULATIONS/scripts/classifier_partition.py",
+    "source": "DERIVED 2026-12-02 by 03-CALCULATIONS/scripts/classifier_partition.py. Drag: Bagheri and Bonadonna 2016, orientation averaged. Cascade: gambler's ruin, stage spread fitted on Kaas et al. 2024 measured zigzag curves (classifier_lineup.py). Particles: Palmer 2009 thesis Table 4.1 bundles, declared powder and filaments. Design rules: Kaas et al. 2022. Best separation efficiency at 2.30 to 2.45 m/s (flat; moves with the Monte Carlo sample), rounded to 2.5 m/s, a damper setting. Above the 2 m/s industrial floor (Kaas 2022).",
+    "status": "computed"
+   },
+   "n_stages": {
+    "value": 10,
+    "kind": "computed",
+    "owner": "03-CALCULATIONS/scripts/classifier_partition.py",
+    "source": "DERIVED 2026-12-02 by 03-CALCULATIONS/scripts/classifier_partition.py. Drag: Bagheri and Bonadonna 2016, orientation averaged. Cascade: gambler's ruin, stage spread fitted on Kaas et al. 2024 measured zigzag curves (classifier_lineup.py). Particles: Palmer 2009 thesis Table 4.1 bundles, declared powder and filaments. Design rules: Kaas et al. 2022. The stage count of the line-up case; every count scores near E = 1, so fewer would extrapolate the fitted spread.",
+    "status": "computed"
+   },
+   "feed_stage_from_bottom": {
+    "value": 6.67,
+    "kind": "computed",
+    "owner": "03-CALCULATIONS/scripts/classifier_partition.py",
+    "source": "DERIVED 2026-12-02 by 03-CALCULATIONS/scripts/classifier_partition.py. Drag: Bagheri and Bonadonna 2016, orientation averaged. Cascade: gambler's ruin, stage spread fitted on Kaas et al. 2024 measured zigzag curves (classifier_lineup.py). Particles: Palmer 2009 thesis Table 4.1 bundles, declared powder and filaments. Design rules: Kaas et al. 2022. Two thirds up the channel, as Palmer's classifier.",
+    "status": "computed"
+   },
+   "stage_angle_deg": {
+    "value": 120,
+    "kind": "design_input",
+    "owner": "design lead",
+    "source": "DESIGN INPUT set 2026-12-02. Kaas et al. 2022: 120 deg is the industrial stage angle and best in most studies.",
+    "status": "assumed"
+   },
+   "channel_depth_mm": {
+    "value": 200,
+    "kind": "design_input",
+    "owner": "design lead",
+    "source": "DESIGN INPUT set 2026-12-02. Sets the width through the area; b/d at most 1 (Kaas 2022).",
+    "status": "assumed"
+   },
+   "channel_width_mm": {
+    "value": 100,
+    "kind": "computed",
+    "owner": "03-CALCULATIONS/scripts/classifier_partition.py",
+    "source": "DERIVED 2026-12-02 by 03-CALCULATIONS/scripts/classifier_partition.py. Drag: Bagheri and Bonadonna 2016, orientation averaged. Cascade: gambler's ruin, stage spread fitted on Kaas et al. 2024 measured zigzag curves (classifier_lineup.py). Particles: Palmer 2009 thesis Table 4.1 bundles, declared powder and filaments. Design rules: Kaas et al. 2022. Area 0.020 m2 at 10 t/(m2 h), mid of the 5 to 15 band (Kaas 2022).",
+    "status": "computed"
+   },
+   "stage_height_mm": {
+    "value": 200,
+    "kind": "computed",
+    "owner": "03-CALCULATIONS/scripts/classifier_partition.py",
+    "source": "DERIVED 2026-12-02 by 03-CALCULATIONS/scripts/classifier_partition.py. Drag: Bagheri and Bonadonna 2016, orientation averaged. Cascade: gambler's ruin, stage spread fitted on Kaas et al. 2024 measured zigzag curves (classifier_lineup.py). Particles: Palmer 2009 thesis Table 4.1 bundles, declared powder and filaments. Design rules: Kaas et al. 2022. 120 deg stages with their edges in line give h = 2 b.",
+    "status": "computed"
+   },
+   "channel_height_mm": {
+    "value": 2000,
+    "kind": "computed",
+    "owner": "03-CALCULATIONS/scripts/classifier_partition.py",
+    "source": "DERIVED 2026-12-02 by 03-CALCULATIONS/scripts/classifier_partition.py. Drag: Bagheri and Bonadonna 2016, orientation averaged. Cascade: gambler's ruin, stage spread fitted on Kaas et al. 2024 measured zigzag curves (classifier_lineup.py). Particles: Palmer 2009 thesis Table 4.1 bundles, declared powder and filaments. Design rules: Kaas et al. 2022.",
+    "status": "computed"
+   },
+   "cut_settling_velocity_m_s": {
+    "value": 2.57,
+    "kind": "computed",
+    "owner": "03-CALCULATIONS/scripts/classifier_partition.py",
+    "source": "DERIVED 2026-12-02 by 03-CALCULATIONS/scripts/classifier_partition.py. Drag: Bagheri and Bonadonna 2016, orientation averaged. Cascade: gambler's ruin, stage spread fitted on Kaas et al. 2024 measured zigzag curves (classifier_lineup.py). Particles: Palmer 2009 thesis Table 4.1 bundles, declared powder and filaments. Design rules: Kaas et al. 2022. Replaces cut_size_um: the cut is a settling velocity, not a grain size.",
+    "status": "computed"
+   },
+   "kappa": {
+    "value": 0.874,
+    "kind": "computed",
+    "owner": "03-CALCULATIONS/scripts/classifier_partition.py",
+    "source": "DERIVED 2026-12-02 by 03-CALCULATIONS/scripts/classifier_partition.py. Drag: Bagheri and Bonadonna 2016, orientation averaged. Cascade: gambler's ruin, stage spread fitted on Kaas et al. 2024 measured zigzag curves (classifier_lineup.py). Particles: Palmer 2009 thesis Table 4.1 bundles, declared powder and filaments. Design rules: Kaas et al. 2022.",
+    "status": "computed"
+   },
+   "recovery_bundles": {
+    "value": 0.9976,
+    "kind": "computed",
+    "owner": "03-CALCULATIONS/scripts/classifier_partition.py",
+    "source": "DERIVED 2026-12-02 by 03-CALCULATIONS/scripts/classifier_partition.py. Drag: Bagheri and Bonadonna 2016, orientation averaged. Cascade: gambler's ruin, stage spread fitted on Kaas et al. 2024 measured zigzag curves (classifier_lineup.py). Particles: Palmer 2009 thesis Table 4.1 bundles, declared powder and filaments. Design rules: Kaas et al. 2022. Mass of bundles to the heavy product. Sensitivity minimum 0.964 (bundles half as wide).",
+    "status": "computed"
+   },
+   "recovery_fines_to_light": {
+    "value": 0.9988,
+    "kind": "computed",
+    "owner": "03-CALCULATIONS/scripts/classifier_partition.py",
+    "source": "DERIVED 2026-12-02 by 03-CALCULATIONS/scripts/classifier_partition.py. Drag: Bagheri and Bonadonna 2016, orientation averaged. Cascade: gambler's ruin, stage spread fitted on Kaas et al. 2024 measured zigzag curves (classifier_lineup.py). Particles: Palmer 2009 thesis Table 4.1 bundles, declared powder and filaments. Design rules: Kaas et al. 2022. Sensitivity minimum 0.988 (powder mass median 150 um).",
+    "status": "computed"
+   },
+   "heavy_purity": {
+    "value": 0.9995,
+    "kind": "computed",
+    "owner": "03-CALCULATIONS/scripts/classifier_partition.py",
+    "source": "DERIVED 2026-12-02 by 03-CALCULATIONS/scripts/classifier_partition.py. Drag: Bagheri and Bonadonna 2016, orientation averaged. Cascade: gambler's ruin, stage spread fitted on Kaas et al. 2024 measured zigzag curves (classifier_lineup.py). Particles: Palmer 2009 thesis Table 4.1 bundles, declared powder and filaments. Design rules: Kaas et al. 2022. FREE fines only: resin bound in bundles and fines stuck to them are not modelled; an upper bound.",
+    "status": "computed"
+   },
+   "stage_spread_sigma": {
+    "value": 0.53,
+    "kind": "computed",
+    "owner": "03-CALCULATIONS/scripts/classifier_lineup.py",
+    "source": "FITTED 2026-12-02 on the five cathode curves of Kaas et al. 2024 (CC BY data); five anode curves held out: cut 13 to 24 percent high, RMS dT 0.20.",
+    "status": "computed"
+   },
+   "solids_loading_kg_m3": {
+    "value": 1.11,
+    "kind": "computed",
+    "owner": "03-CALCULATIONS/scripts/classifier_partition.py",
+    "source": "DERIVED 2026-12-02 by 03-CALCULATIONS/scripts/classifier_partition.py. Drag: Bagheri and Bonadonna 2016, orientation averaged. Cascade: gambler's ruin, stage spread fitted on Kaas et al. 2024 measured zigzag curves (classifier_lineup.py). Particles: Palmer 2009 thesis Table 4.1 bundles, declared powder and filaments. Design rules: Kaas et al. 2022. The whole 200 kg/h discharge; limit 2 kg/m3 (Kaas 2022).",
+    "status": "computed"
+   },
+   "fan_static_pressure_Pa": {
+    "value": 5569,
+    "kind": "computed",
+    "owner": "03-CALCULATIONS/scripts/classifier_partition.py",
+    "source": "DERIVED 2026-12-02 by 03-CALCULATIONS/scripts/classifier_partition.py. Drag: Bagheri and Bonadonna 2016, orientation averaged. Cascade: gambler's ruin, stage spread fitted on Kaas et al. 2024 measured zigzag curves (classifier_lineup.py). Particles: Palmer 2009 thesis Table 4.1 bundles, declared powder and filaments. Design rules: Kaas et al. 2022. Stages 56 + suspended solids 22 + duct allowance 3000 + dust system 10 in. w.c. (EPA Cost Manual, 5 to 20 in.).",
+    "status": "computed"
+   },
+   "fan_power_at_20in_kW": {
+    "value": 0.771,
+    "kind": "computed",
+    "owner": "03-CALCULATIONS/scripts/classifier_partition.py",
+    "source": "DERIVED 2026-12-02 by 03-CALCULATIONS/scripts/classifier_partition.py. Drag: Bagheri and Bonadonna 2016, orientation averaged. Cascade: gambler's ruin, stage spread fitted on Kaas et al. 2024 measured zigzag curves (classifier_lineup.py). Particles: Palmer 2009 thesis Table 4.1 bundles, declared powder and filaments. Design rules: Kaas et al. 2022.",
+    "status": "computed"
+   },
+   "trajectory_recovery_bundles": {
+    "value": 0.997,
+    "kind": "computed",
+    "owner": "05-CAD/studies/C1_classifier_trajectories.py",
+    "source": "DERIVED 2026-12-02 by 05-CAD/studies/C1_classifier_trajectories.py: particle trajectories through the 2D channel with tumbling drag (Bagheri and Bonadonna 2016), eddy-interaction turbulence at 1.3 u_tau (Laufer 1954), wall impacts and a declared recirculation band. Validated first on Kaas et al. 2024: simulated cut 1.09 u against 0.83 to 0.98 u measured, kappa 0.91 against 0.76 to 0.89. Cascade 0.9976. Hovering particles (2 percent) counted half each way; 0.9948 if all go to the air.",
+    "status": "computed"
+   },
+   "trajectory_recovery_fines_to_light": {
+    "value": 1.0,
+    "kind": "computed",
+    "owner": "05-CAD/studies/C1_classifier_trajectories.py",
+    "source": "DERIVED 2026-12-02 by 05-CAD/studies/C1_classifier_trajectories.py: particle trajectories through the 2D channel with tumbling drag (Bagheri and Bonadonna 2016), eddy-interaction turbulence at 1.3 u_tau (Laufer 1954), wall impacts and a declared recirculation band. Validated first on Kaas et al. 2024: simulated cut 1.09 u against 0.83 to 0.98 u measured, kappa 0.91 against 0.76 to 0.89.",
+    "status": "computed"
+   },
+   "trajectory_lineup_cut_over_u": {
+    "value": 1.09,
+    "kind": "computed",
+    "owner": "05-CAD/studies/C1_classifier_trajectories.py",
+    "source": "DERIVED 2026-12-02 by 05-CAD/studies/C1_classifier_trajectories.py: particle trajectories through the 2D channel with tumbling drag (Bagheri and Bonadonna 2016), eddy-interaction turbulence at 1.3 u_tau (Laufer 1954), wall impacts and a declared recirculation band. Validated first on Kaas et al. 2024: simulated cut 1.09 u against 0.83 to 0.98 u measured, kappa 0.91 against 0.76 to 0.89.",
+    "status": "computed"
+   },
+   "trajectory_lineup_kappa": {
+    "value": 0.909,
+    "kind": "computed",
+    "owner": "05-CAD/studies/C1_classifier_trajectories.py",
+    "source": "DERIVED 2026-12-02 by 05-CAD/studies/C1_classifier_trajectories.py: particle trajectories through the 2D channel with tumbling drag (Bagheri and Bonadonna 2016), eddy-interaction turbulence at 1.3 u_tau (Laufer 1954), wall impacts and a declared recirculation band. Validated first on Kaas et al. 2024: simulated cut 1.09 u against 0.83 to 0.98 u measured, kappa 0.91 against 0.76 to 0.89.",
+    "status": "computed"
+   }
   }
  },
  "chamber": {
@@ -1076,12 +1247,12 @@
    "source": "DESIGN INPUT. Radial gap from the 250 mm hammer swing radius to the screen inner surface. Already used, as prose, in the vertical stack that derived frame.rotor_centreline_height_mm on 2026-09-06; promoted to a key here. Sized against the screen aperture rather than chosen: at 30 mm the gap is 3.75 x the 8 mm aperture, so a particle small enough to pass can travel around the periphery to find an open hole instead of being pinned against solid plate, while the annulus stays too thin to become a conveying path in which material circulates without being struck. Too tight and the mill chokes on its own throughput; too open and the chamber grinds by attrition against the screen, which shortens fibre. Attrition is the one mechanism this design exists to avoid."
   },
   "wall_thickness_mm": {
-   "value": 6,
+   "value": 12,
    "kind": "design_input",
    "owner": "design lead",
    "status": "assumed",
-   "source": "DESIGN INPUT. Shell and end plate thickness. Also promoted from the centreline stack derivation. The shell is a product and dust enclosure, not a pressure boundary and not a burst shield, so it is sized as welded plate for a machine of this footprint rather than by a stress case.",
-   "NOT_A_CONTAINMENT_CASE": "This 6 mm shell does NOT contain a liberated hammer. One hammer is 0.364 kg at a 92.15 m/s tip speed, which is 1.55 kJ, and mild plate of this thickness will not stop it. That is a HAZARD to be controlled by hammer and pin retention, inspection interval and a keep-out during running, not a thickness to be solved by adding plate: containing it outright needs an order of magnitude more steel and would still be the wrong answer. Recorded in hazards.hammer_liberation and raised in OPEN-QUESTIONS so it reaches the paper's safety section as a stated limitation rather than an unexamined assumption. CORRECTED 2026-09-09: the energy was quoted at 1.31 kJ on the SUPERSEDED 0.309 kg bare-plate hammer. rotor.hammer_mass_kg moved to 0.364 kg on 2026-09-06 when the bossed eye landed, and this figure was never re-run. One hammer is 0.364 kg at a 92.15 m/s tip speed, so a hammer or pin that lets go carries 1.55 kJ, 18 percent MORE than recorded. The conclusion is unchanged and is made worse, not better: 6 mm mild plate does not contain it. Control is retention, inspection interval and a keep-out while running, written as a stated limitation. See OPEN-QUESTIONS 18 and TRACEABILITY C11.",
+   "source": "Shoulder shell thickness, raised from 6 mm on 2026-12-02 for hammer containment (containment.py): 12 mm exceeds the 1,545 J bound on all five models. The 6 mm end plates are not in a released hammer's path (it leaves in the rotor plane).",
+   "NOT_A_CONTAINMENT_CASE": "SUPERSEDED 2026-12-02 by containment.py. The screen window (lower 180 deg) and the crown throat are NOT covered by this wall: see containment.py.",
    "END_PLATES_ARE_NOT_CHECKED": "The end plates are flat 572 mm discs at this same 6 mm and no structural check owns them. Same posture as the frame member section: geometry now, verified later or declared. They are unpressurised closures carrying only their own weight and the screen reaction."
   },
   "internal_width_mm": {
@@ -1128,6 +1299,13 @@
    "value": 200,
    "status": "computed",
    "source": "DERIVED: set equal to feed_auger.diameter_mm so the auger trough discharges straight down into the chamber with no step or ledge for wet or fibrous feed to bridge on. The slot runs the FULL internal width in Y for the same reason internal_width_mm was set from the feed rolls: feed spread across the rotor pack rather than funnelled onto its centre."
+  },
+  "end_plate_thickness_mm": {
+   "value": 6,
+   "status": "assumed",
+   "kind": "design_input",
+   "owner": "design lead",
+   "source": "As the original 6 mm chamber; carries the mount brackets."
   }
  },
  "chute": {
@@ -1263,7 +1441,7 @@
    "source": "DESIGN INPUT. Fillet leg, post to rail and arm to post. Runs at 5.5 percent of Khurmi Table 10.5's FATIGUE allowable of 35 N/mm2. The fatigue row is held rather than the 98 N/mm2 steady row, because a mill housing is not a steady load case."
   },
   "supported_mass_kg": {
-   "value": 59.8,
+   "value": 69.7,
    "kind": "design_input",
    "owner": "design lead",
    "status": "computed",
@@ -1271,7 +1449,7 @@
    "WHY_THE_DESIGN_CASE_IS_HEAVIER": "Running, the chute is a transport chute and not a bin: 200 kg/h is 0.056 kg/s in free fall and the holdup weighs nothing. The case that matters is a PLUGGED chute, which is the arching failure its outlet is already sized against. The bulk density that would settle it is the ANSI/CEMA 350 figure spur-gear.md and helical-gear.md still owe, so it is BOUNDED rather than assumed, exactly as chute.py bounded the outlet: 1,000 kg/m3 is the density of water and milled GFRP at preserved aspect ratio is nowhere near it."
   },
   "mount_frequency_Hz": {
-   "value": 590,
+   "value": 568,
    "kind": "design_input",
    "owner": "design lead",
    "status": "computed",
@@ -1293,23 +1471,23 @@
   "footprint_mm": {
    "value": {
     "x": 1200,
-    "y": 1430
+    "y": 1510
    },
    "REVISED_2026_09_16": "Y 1250 to 1430 mm, OPEN-QUESTIONS 74 route (a). Y_MAX is still the anchor at 710 mm, set by the rotor shaft, and all 180 mm of growth is at -Y, taking Y_MIN from -540 to -720. THE MOTOR IS NOT WHAT SETS IT, which is the difference from the 2026-09-10 revision: the real motor's far face lands at Y = -542, which the old 1250 nearly carried. What sets it is the LINE SHAFT, whose outboard bearing follows the feed sheave off the motor's non-drive end and lands at Y = -631 with the shaft end at -646, about 106 mm outside the old end rail. The end rail's inner face is at -682.5, clearing the shaft end by 36.5 mm, the same clearance the 2026-09-10 revision left the motor. The cascade is the point: a catalogue body length moved a bearing four links downstream and the frame followed.",
    "kind": "design_input",
    "owner": "design lead",
    "status": "assumed",
-   "source": "X: DESIGN INPUT set 2026-09-06, set by the drive layout rather than by preference. The chamber reaches 286 mm each side of the rotor axis and the motor sits 485 mm to one side at the V-belt centre distance, so the frame has to span from roughly -350 to +750 mm. UNCHANGED. Y: REVISED 2026-09-10 from 800 to 1250 mm, OPEN-QUESTIONS 52. The 800 mm carried the rotor shaft (611.5 mm plus pedestals and working clearance) and nothing else, because when it was set on 2026-09-06 no drivetrain part existed to check it against. It does not carry the motor. Measured off the built motor_envelope.step as machine_assembly.py places it, the motor's far face is at Y = -465 mm and the frame ended at Y = -127.5 mm, so the motor stood on nothing. The +Y end is untouched at Y_MAX = 710 mm, which is what the rotor shaft sets; the growth is entirely at -Y, to Y_MIN = -540 mm, which puts the end rail's inner face 37.5 mm clear of the motor. frame.py asserts that clearance rather than assuming it.",
+   "source": "X: DESIGN INPUT set 2026-09-06, set by the drive layout rather than by preference. The chamber reaches 286 mm each side of the rotor axis and the motor sits 485 mm to one side at the V-belt centre distance, so the frame has to span from roughly -350 to +750 mm. UNCHANGED. Y: REVISED 2026-09-10 from 800 to 1250 mm, OPEN-QUESTIONS 52. The 800 mm carried the rotor shaft (611.5 mm plus pedestals and working clearance) and nothing else, because when it was set on 2026-09-06 no drivetrain part existed to check it against. It does not carry the motor. Measured off the built motor_envelope.step as machine_assembly.py places it, the motor's far face is at Y = -465 mm and the frame ended at Y = -127.5 mm, so the motor stood on nothing. The +Y end is untouched at Y_MAX = 710 mm, which is what the rotor shaft sets; the growth is entirely at -Y, to Y_MIN = -540 mm, which puts the end rail's inner face 37.5 mm clear of the motor. frame.py asserts that clearance rather than assuming it. LENGTHENED 2026-12-03 from 1430 at the motor end: the 160M motor carries the feed sheave 80 mm further out.",
    "THE_MOTOR_BESIDE_CONSTRAINT": "This footprint is WIDE and asymmetric, and that is the direct physical consequence of closing open question 6. Mounting the motor underneath would give a narrower, squarer frame, and it would also walk bearing B toward the near-zero load band where its elements skid. The frame pays for the bearing. That trade is worth one sentence in the paper because it is a case of a machine-level layout decision falling out of a component-level calculation, which is the kind of link a design paper is supposed to show.",
    "THE_800_WAS_NEVER_WRONG_FOR_WHAT_IT_CHECKED": "Worth one line in the paper because it is a clean example of a design input being right against everything that existed to test it and wrong against the machine. The 800 mm was derived, not guessed, and its derivation is still correct: the rotor shaft really is 611.5 mm and really does need pedestals and clearance. It failed because it was never re-tested when the drivetrain arrived, and no file was responsible for re-testing it. The interference sweep in machine_assembly.py is what caught it, four days later, and only because the drivetrain was finally placed."
   },
   "motor_axial_station_mm": {
-   "value": -337,
+   "value": -415.5,
    "REVISED_2026_09_16": "-214 to -337, OPEN-QUESTIONS 74 route (a), taking the real motor. The station is the driver sheave's hub tip, Y = -52, less the motor's own SHAFT REACH, and the reach is the body half-length plus the drive-end extension. It was 162 mm and it is now 285. TWO SEPARATE THINGS MOVED IT AND ONLY ONE OF THEM WAS THE CATALOGUE. Reading the WEG W22 row took the body from a 264 mm proportion to a 410 mm dimension, worth 73 mm. The other 50 mm is a MODELLING BUG the assert caught: motor_envelope.py aligned both shaft stubs across their own axis instead of along it, so a 60 mm stub projected 30 mm and sat two radii below the shaft centreline, and a 40 mm error had been in the reach since the file was written. Nothing could see it, because the sheave is placed from its own station rather than from the shaft it sits on, so the two were never required to meet. Same family as OPEN-QUESTIONS 55. machine_assembly.py recomputes this from the built STEPs and still asserts it within 1 mm.",
    "kind": "design_input",
    "owner": "design lead",
    "status": "assumed",
-   "source": "DECLARED 2026-09-10 and REVISED the same day, -333 to -214, when OPEN-QUESTIONS 55 took the chain sprocket off the motor shaft. The Y station of the motor envelope's own origin, which is where machine_assembly.py places motor_envelope.step. The stack that produces it is now short: the sheave hub seats directly on the shaft stub, with no clearance gap and no sprocket in between, so the station is the hub tip less the motor's own shaft reach. THE 119 mm THE MOTOR MOVED INBOARD IS EXACTLY THE ROOM THE FEED SHEAVE NEEDED at the other end of the motor, which is a coincidence worth not relying on and worth noticing: taking a part off a shaft freed the space to put a different part on its far end. It is recorded here rather than left inside machine_assembly.py because frame.py needs the same number to put its motor mount rails under the motor, and two files silently computing the same station separately is the exact failure rotor_shaft.stations_mm was centralised to prevent.",
+   "source": "DECLARED 2026-09-10 and REVISED the same day, -333 to -214, when OPEN-QUESTIONS 55 took the chain sprocket off the motor shaft. The Y station of the motor envelope's own origin, which is where machine_assembly.py places motor_envelope.step. The stack that produces it is now short: the sheave hub seats directly on the shaft stub, with no clearance gap and no sprocket in between, so the station is the hub tip less the motor's own shaft reach. THE 119 mm THE MOTOR MOVED INBOARD IS EXACTLY THE ROOM THE FEED SHEAVE NEEDED at the other end of the motor, which is a coincidence worth not relying on and worth noticing: taking a part off a shaft freed the space to put a different part on its far end. It is recorded here rather than left inside machine_assembly.py because frame.py needs the same number to put its motor mount rails under the motor, and two files silently computing the same station separately is the exact failure rotor_shaft.stations_mm was centralised to prevent. MOVED 2026-12-02 from -337: 160M motor (488 mm body, longer extension).",
    "MACHINE_ASSEMBLY_ASSERTS_THIS": "machine_assembly.py recomputes the station from the built sheave and sprocket STEPs and asserts it lands within 1 mm of this value. If a sheave hub length or a sprocket thickness changes upstream, that assert fires rather than the motor quietly sliding off its rails. The value is a declared layout call that is CHECKED, not a magic number."
   },
   "main_member": {
@@ -1589,9 +1767,9 @@
    "VERIFIED": "Throughput condition run 2026-09-09: 591.6 kg/h capacity against 200 kg/h required, 2.96x. Was an unchecked design_input since 2026-09-05."
   },
   "max_feed_piece_mm": {
-   "value": 28,
+   "value": 27,
    "status": "computed",
-   "source": "spur-gear.md section 4.1, angle-of-nip condition at a knurled roll, mu=0.35. Upstream requirement on however sacks are pre-cut before hoisting."
+   "source": "Maximum laminate THICKNESS at the knurled rolls (mu 0.35), flat-piece nip t = g + D(1 - cos(arctan mu)) = 27.2 mm; plain rolls (0.25) 22.0 mm. spur_gear.py. Was 28 from the round-piece formula until 2026-12-02. Upstream cutting requirement."
   },
   "roll_surface": {
    "value": "knurled or rubber-lined",
@@ -1750,7 +1928,7 @@
    "PUBLISHES_TO_PULLEYS": "That 14 mm is a CONSTRAINT this element publishes to pulleys.md, not a number it waits on. pulleys.md designs the sheave body and already carries the callout that the driver sheave houses this clutch. The functional requirement belongs to the clutch; the body accommodates it."
   },
   "shoe_mass_kg": {
-   "value": 0.283,
+   "value": 0.414,
    "status": "computed",
    "source": "SOLVED rather than assumed. T = n f (Fc - Fs) R with Fc - Fs = (7/16) m omega^2 r fixes the mass the torque asks for, but r is where the shoe's own geometry puts its centre of gravity, so the two close on each other. Solved by bisection in the script. r is the true centroid of an annular sector, (2/3)(sin a / a)(R^3 - Ri^3)/(R^2 - Ri^2) = 90.8 mm; the mid-depth would read 95.0 mm and be 4.6 percent optimistic. Lecture Sample Problem 4 never closes this loop and happens to pass it."
   },
@@ -1770,7 +1948,7 @@
    "source": "l = R theta with theta = 60 deg, lecture."
   },
   "shoe_width_mm": {
-   "value": 36.4,
+   "value": 53.4,
    "status": "computed",
    "source": "b = T / (n f R^2 theta p). The shoe MASS CANCELS out of this, which the lecture does not point out: substituting Fc - Fs = l b p into T = n f (Fc - Fs) R and l = R theta removes m entirely. So the footprint is fixed before the mass is known. Fits the 63 mm sheave with 13.3 mm each side."
   },
@@ -1795,7 +1973,7 @@
    "source": "At the 0.1 N/mm2 the lecture says to use 'in order to ensure reasonable life', by construction, since it is what sets the shoe width. The material allows 0.3, so there is 3.0x of headroom. That headroom is the answer to the one awkward result here: a 9.9 mm deep shoe is thin once a lining is bonded to it, and a deeper heavier shoe raises torque and pressure together with a factor of three in hand. Shoe DEPTH is therefore a manufacturing choice inside a verified envelope."
   },
   "spring_force_per_shoe_N": {
-   "value": 491,
+   "value": 719,
    "status": "computed",
    "source": "Fs = (9/16) m omega^2 r, the lecture's step 3. Four springs."
   },
@@ -1805,12 +1983,12 @@
    "source": "0.75 x 1,760, the lecture's own engagement fraction. Below it the motor runs UNLOADED, which is the entire reason this clutch is in the machine."
   },
   "design_torque_Nm": {
-   "value": 61.05,
+   "value": 89.52,
    "status": "computed",
    "source": "Motor rated torque 40.7 N.m x the SAME 1.5 overload factor v-belt.md declared and holds. The clutch is in SERIES with that belt: sizing it on rated torque while the belt beside it carries 1.5 x rated would put the weakest link in the drivetrain at the one component whose purpose is to survive every start the machine ever makes."
   },
   "torque_capacity_Nm": {
-   "value": 61.05,
+   "value": 89.52,
    "status": "computed",
    "source": "T = n f (Fc - Fs) R, met exactly by construction."
   },
@@ -1821,7 +1999,7 @@
    "THE_INERTIA_WAS_NEVER_MISSING": "The returned file left everything downstream of this symbolic because the brief told it I was pending flywheel.md and journal-bearing.md. True on 29 August, false by 2 September: the flywheel is INTEGRAL WITH THE ROTOR so there is no second inertia to add, and flywheel.inertia_kg_m2 has been computed since revision 3. It stopped honestly at a missing input and the input was not missing."
   },
   "slip_time_s": {
-   "value": 7.47,
+   "value": 5.1,
    "status": "computed",
    "source": "ts = I_eq omega / T, which is the returned file's own Tf = I omega / ts read the other way round: a plate clutch's capacity is chosen so he solved for torque, a centrifugal clutch's capacity is fixed by geometry so the slip time is the output. LOWER BOUND, honestly so: the shoes begin to grip at 0.75 omega and reach full force only at omega, so the real engagement is longer and softer. The clutch passes 1.50x motor rated torque for those 7.5 s, which a TEFC motor at full speed carries as a short thermal overload rather than a stall, and being at full speed already is exactly what the centrifugal clutch buys."
   },
@@ -1847,17 +2025,17 @@
    "SAFETY_CRITICAL": "Yes. The rotor stores 41.5 kJ on the modelled rotor and coasts a long time unbraked, so this is what makes the machine safe to open. The 68 to 143 kJ figure this file quoted until revision 14 came from an inertia range the model does not support. See flywheel.STORED_ENERGY_DISCREPANCY."
   },
   "target_stopping_time_s": {
-   "value": 10,
+   "value": 8,
    "kind": "design_input",
    "owner": "design lead",
    "status": "assumed",
-   "source": "DESIGN INPUT set 2026-09-05, SPEC 45. Chosen on a clean engineering anchor rather than on a round number: at the modelled rotor inertia of 0.575 kg.m2 and 3,520 rev/min, stopping in 10 s needs T = I x omega / t = 21.2 N.m, against 20.35 N.m running. The brake is therefore about as strong as the drive, which is a proportion that can be defended in one sentence. Five seconds needs 42.4 N.m, roughly twice the drive, and buys nothing unless the guard opens sooner.",
+   "source": "DESIGN INPUT, revised 2026-12-02 (was 10 s). With the 11 kW motor the rotor torque is 29.8 N.m; stopping in 8 s needs about the same, keeping the anchor \"the brake is about as strong as the drive\". A shorter stop also cuts the run-on after a hammer-loss trip.",
    "braking_torque_Nm": 22.5,
    "GUARD_INTERLOCK_DEPENDENCY": "10 s is only defensible with a LOCKING guard interlock per ISO 14119, already cited in references.bib, rather than a plain position switch. A plain switch lets the guard open the moment it is released, and the rotor is still turning at 92 m/s tip speed for most of those 10 s. brake.md must state this dependency, because the brake time and the interlock type are one decision, not two.",
    "UNBLOCKS": "03-CALCULATIONS/brake.md, which the ELEMENTS tab lists as needing SPEC 45."
   },
   "braking_torque_Nm": {
-   "value": 23.24,
+   "value": 29.14,
    "MOVED_2026_09_06": "21.2 to 22.5 N.m, following flywheel.inertia_kg_m2 from 0.575 to 0.611. The anchor behind SPEC 45 SURVIVES: 22.5 against 20.35 N.m running is a ratio of 1.11, so the brake is still about as strong as the drive and the sentence that justifies the 10 s stop does not change. Worth stating explicitly because the whole point of that anchor was that it is defensible in one sentence, and a number that moves 6 percent could have broken it.",
    "source": "T = I x omega / t on the values this file now fixes: I = 0.611 kg.m2 (flywheel.inertia_kg_m2, from the model), omega = 368.6 rad/s at 3,520 rev/min, t = 10 s (SPEC 45). Published as a row of its own because brake.md is blocked on SPEC 45 and needs the torque that follows from it, not only the time.",
    "status": "computed",
@@ -1868,7 +2046,7 @@
    "SUPERSEDED_2026_09_26": "Was 23.10 N.m. The drum's inertia had counted the rim's mass only; with the web and hub it is 0.00794 kg.m2 and the braked inertia 0.63037. 23.24 against 20.35 N.m running is still 1.14x, so the SPEC 45 sentence is unchanged."
   },
   "braked_inertia_kg_m2": {
-   "value": 0.63037,
+   "value": 0.63236,
    "status": "computed",
    "source": "Everything turning on the rotor shaft, not the rotor alone: rotor 0.611 + driven sheave 0.00799 + shaft 0.00193 + 3 spacer sleeves 0.00152 + the 1.75 kg brake drum this element adds 0.00794 (rim at its mean radius plus web and hub as an annulus from the 40 mm bolt circle; was 0.00432, the rim's mass alone, less than a solid disc of 1.75 kg, found by study T1, OPEN-QUESTIONS 85). flywheel.inertia_kg_m2.CAVEAT asked brake.md to do exactly this and said 0.611 is the UNCONSERVATIVE direction for a braking torque. Derived by parallel axis from values each cited in their own right; the rule that a brake stops the whole shaft is Lec 8 slide 9, Hg = EK."
   },
@@ -1878,7 +2056,7 @@
    "source": "Selected in brake.md pass 4 by the p.v algebra, not assumed and checked. p.v = TB omega/(f theta w r) so it FALLS as the drum grows, and 160 mm sits just above the 133.4 mm driven sheave OD so the drum adds no new radial envelope to the drive end."
   },
   "band_width_mm": {
-   "value": 32,
+   "value": 40,
    "status": "computed",
    "source": "w r >= TB omega/(f theta pv) = 2342 mm2 requires w >= 29.3 mm at 160 mm. Against the lecture's 100 mm ceiling for drums under 1 m."
   },
@@ -1903,17 +2081,17 @@
    "source": "Khurmi Table 24.1, powder metal on cast iron or steel, dry."
   },
   "tension_tight_N": {
-   "value": 342,
+   "value": 429,
    "status": "computed",
    "source": "T1 = e^(f theta) T2, ratio 6.5861."
   },
   "tension_slack_N": {
-   "value": 52,
+   "value": 65,
    "status": "computed",
    "source": "T2 = (TB/r)/(ratio - 1)."
   },
   "lining_pressure_N_per_mm2": {
-   "value": 0.0602,
+   "value": 0.0604,
    "status": "computed",
    "source": "RN/A = 726/12064. Against Table 24.1's 0.3, so 5.0x."
   },
@@ -1923,12 +2101,12 @@
    "source": "omega r at the 160 mm drum. v = omega r, the v in Lec 8 slide 13's p.v criterion."
   },
   "pv_N_m_per_m2_s": {
-   "value": 1775000.0,
+   "value": 1781000,
    "status": "computed",
    "source": "Against lec 8 slide 13 row 2, intermittent load with long rests and poor heat dissipation, 1.93e6. TIGHTEST MARGIN IN THE ELEMENT at 1.09x, and conservative: v is taken at FULL rotor speed, while the rim decelerates linearly to rest, so the MEAN p.v over a stop is 8.82e5, which is 2.2x under."
   },
   "actuating_force_N": {
-   "value": 6.5,
+   "value": 8.2,
    "status": "computed",
    "source": "P = T2 b/l with the SLACK end on the lever, the self-energising arrangement of slide 46. The tight end would need 43 N, 6.6x more. That factor IS the self-energising and it is why a band was chosen over a block."
   },
@@ -1943,17 +2121,17 @@
    "source": "Fulcrum to hand force. Lever geometry for Lec 8 slide 46, P.l = T2.b. A DESIGN INPUT, as for lever_b_mm."
   },
   "heat_per_stop_kJ": {
-   "value": 42.8,
+   "value": 43,
    "status": "computed",
    "source": "Hg = 0.5 I omega^2 on the braked inertia. No EP term, the rotor is horizontal. Cross-checks flywheel.stored_energy_kJ 41.5, the same quantity on the rotor alone."
   },
   "drum_temp_rise_C": {
-   "value": 49,
+   "value": 39,
    "status": "computed",
    "source": "Hg/(mc) with ALL heat into the 1.75 kg drum, c = 500 J/kg.K. Slide 12's 25 percent immediate shed gives 37. Against the lining's 550 deg C ceiling, 11.2x. It would take 11 consecutive stops with no cooling to reach it."
   },
   "drum_mass_kg": {
-   "value": 1.75,
+   "value": 2.19,
    "status": "computed",
    "source": "Rim plus web and hub allowance, 6 mm wall. Geometry chosen in brake.md pass 4 against Lec 8 slide 13's p.v recommendation; mass is steel at 7850 kg/m3 by arithmetic."
   },
@@ -1995,20 +2173,20 @@
    "status": "assumed"
   },
   "bearing_A_radial_load_N": {
-   "value": 2401.2,
-   "running_N": 1607.5,
+   "value": 3200.1,
+   "running_N": 2141.0,
    "source": "Resultant at theta=90. Design value carries the 1.5 overload; running does not.",
    "status": "computed"
   },
   "bearing_B_radial_load_N": {
-   "value": 586.1,
-   "running_N": 417.2,
+   "value": 775.2,
+   "running_N": 547.5,
    "source": "Resultant at theta=90. REVERSED in the vertical sense, which is why the pillow block must be bolted down rather than merely seated.",
    "status": "computed",
    "MINIMUM_LOAD_RULE": "Bearing B is NOT the same bearing as A. At 417 N running it sits exactly on the 0.01C minimum load of a bearing sized for A (41.9 kN), a margin of 1.00x, which is no margin. Bearing B drops a series. bearings.md owns the selection. The 0.01C ball and 0.02C roller minimum-load fractions are manufacturer catalogue rules of thumb, OUTSIDE the lectures and Khurmi, and must be declared as such and given a named catalogue citation before they reach the paper."
   },
   "bending_moment_at_A_Nm": {
-   "value": 220.9,
+   "value": 294.5,
    "source": "F_b x a. Only the sheave load acts outboard of bearing A. This is the governing bending moment and it is what shafting.md sizes against.",
    "status": "computed"
   },
@@ -2029,7 +2207,7 @@
    "GOVERNING_LOAD": "Bending, by a factor of 10.9 over torque. M/T = 220.9 / 20.35."
   },
   "first_critical_Hz": {
-   "value": 135.3,
+   "value": 150.2,
    "source": "Dunkerley, uniform 45 mm shaft, 40 kg rotor at mid-span plus the 4.09 kg overhung sheave MEASURED off the generated model (05-CAD/scripts/driven_sheave.py) rather than estimated. Operating is 58.7 Hz at 3,520 rev/min, so the margin is 2.31x against a 1.3x rule of thumb. The pre-model estimate of 6.3 kg gave 133.8 Hz.",
    "status": "computed",
    "CAVEAT": "First-pass hand estimate on a uniform shaft. It ignores bearing stiffness, the stepped diameter, gyroscopic effects and the hammer masses. Study M1 in 05-CAD/SIMULATION.md owes the real modal, and SIMULATION.md correctly calls M1 non-optional because 3,520 rev/min sits at 58.7 Hz.",
@@ -2069,11 +2247,11 @@
   },
   "rigidity": {
    "_note": "CLOSES THE TWO ITEMS shafting.md LISTED AS OUTSTANDING, 2026-09-05. Analysis in 03-CALCULATIONS/scripts/shaft_rigidity.py.",
-   "torsional_deflection_deg": 0.01159,
-   "slope_at_A_mrad": 0.737,
-   "slope_at_B_mrad": 0.3764,
-   "sheave_tip_deflection_mm": 0.1141,
-   "rotor_deflection_mm": 0.0118,
+   "torsional_deflection_deg": 0.01699,
+   "slope_at_A_mrad": 0.983,
+   "slope_at_B_mrad": 0.5024,
+   "sheave_tip_deflection_mm": 0.1522,
+   "rotor_deflection_mm": 0.0161,
    "status": "computed",
    "source": "Khurmi Art. 14.14. Torsional deflection theta = T L / (J G) over the sheave-to-rotor torque path of 320 mm. Lateral deflection and slope by standard simply supported beam results superposed: an overhung load FB at a beyond support A, plus a central load W on the span. The two are combined in QUADRATURE rather than added, because the motor sits beside the rotor so the belt pull is horizontal and rotor weight vertical. Rotor weight taken as the 36.43 kg column measured off the assembly, not the 40 kg provisional.",
    "TORSIONAL_LIMIT_IS_KHURMI_S": "1 degree in a length equal to twenty times the diameter, which Art. 14.14 calls the widely used figure. Gives 0.3556 deg allowable against 0.01159 actual, a 31x margin. Also passes his 2.5 to 3 deg/m transmission shafting figure at 0.036 deg/m. This check is entirely inside course material, limit included.",
@@ -2083,8 +2261,8 @@
    "STILL_OPEN": "Axial location of the bearings, which is a fastening decision rather than a stress one. If it is done with a circlip groove, that groove is a sharper stress raiser than a generous shoulder fillet would have been, and this check comes back."
   },
   "material": {
-   "value": "50 C 4",
-   "source": "Khurmi Table 14.1, mechanical properties of steels used for shafts. sigma_u 640 MPa (low end of the 640 to 760 range), sigma_y 370 MPa. Selected as the first grade reaching FoS 2.0 at 45 mm while carrying a 3x impact allowance on the reversed bending, by the Soderberg route in 03-CALCULATIONS/scripts/shaft_fatigue.py. 40 C 8 gives 1.77 and 45 C 8 gives 1.92, both short of the bar.",
+   "value": "42CrMo4 QT",
+   "source": "EN 10083-3, 42CrMo4 quenched and tempered, 40 < d <= 100 mm: Rm 900 to 1100 MPa, Re 650 MPa (AISI 4140 class). Declared outside the course material: no Khurmi Table 14.1 grade reaches FoS 2.0 at 45 mm on the 11 kW belt pull. shaft_fatigue.py.",
    "status": "computed",
    "fatigue_FoS": {
     "belt_pull_only": 6.05,

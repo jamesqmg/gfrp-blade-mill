@@ -60,6 +60,43 @@ INPUTS = [
     ("flywheel.coefficient_of_fluctuation_Cs", 0.10, 0.30, "halved and one and a half times Khurmi's value"),
     ("rotor.hammer_mass_kg", 0.346, 0.382, "plus or minus 5 percent, hardfacing and wear"),
 ]
+COMBINED = [
+    ("energy and throughput high", {"power.specific_grinding_energy_kWh_per_t": 27.7, "duty.throughput_kg_per_h": 250}),
+    ("energy high, hammers heavy", {"power.specific_grinding_energy_kWh_per_t": 27.7, "rotor.hammer_mass_kg": 0.382}),
+]
+# Energy and throughput move the LOADS only through the drive that has to be bought
+# for them, so the chain is republished before the scripts run (v_belt.py values).
+PULL_PER_BELT, KW_PER_BELT, KS_BELT = 409.095, 4.3195, 1.5
+RATINGS = (7.5, 11, 15, 18.5, 22)
+CHAIN_KEYS = ("power.specific_grinding_energy_kWh_per_t", "duty.throughput_kg_per_h")
+
+
+def republish_drive(data, base_demand_kw):
+    """Demand, motor, belts, torque, belt pull, shaft moment and bearing loads."""
+    import math
+    e = data["power"]["specific_grinding_energy_kWh_per_t"]["value"]
+    m = data["duty"]["throughput_kg_per_h"]["value"]
+    grind = e * m / 1000
+    demand = base_demand_kw + (grind - data["power"]["grinding_power_kW"]["value"]) / 0.95
+    rating = min(r for r in RATINGS if r >= demand)
+    n = math.ceil(KS_BELT * rating / KW_PER_BELT)
+    pull = PULL_PER_BELT * n * KS_BELT
+    mot = data["power"]["motor"]
+    mot["rated_kW"], mot["torque_Nm"] = rating, round(rating * 60000 / (2 * math.pi * mot["speed_rpm"]), 2)
+    data["power"]["design_demand_kW"]["value"] = round(demand, 1)
+    set_value(data, "power.grinding_power_kW", round(grind, 2))
+    set_value(data, "vbelt.n_belts", n)
+    set_value(data, "vbelt.overhung_pull_N", round(pull, 1))
+    set_value(data, "rotor.torque_Nm", round(mot["torque_Nm"] / 2, 2))
+    set_value(data, "rotor_shaft.bending_moment_at_A_Nm", round(pull * 0.12, 1))
+    w = 49.4 * 9.81 / 2
+    for key, k in (("bearing_A_radial_load_N", 1.3), ("bearing_B_radial_load_N", 0.3)):
+        node = data["rotor_shaft"][key]
+        node["value"] = round(math.hypot(pull * k, w), 1)
+        node["running_N"] = round(math.hypot(pull / 1.5 * k, w), 1)
+    return f"demand {demand:.1f} kW, motor {rating} kW, {n} belts, pull {pull:.0f} N"
+
+
 MARGIN = re.compile(r"PASS.*?([0-9]+\.[0-9]+)x\s*$")
 GATE_FAIL = re.compile(r"^\s{2,4}FAIL\s+(.*)$")
 # A REPRODUCTION GATE checks that a script reproduces a value already published
@@ -107,10 +144,17 @@ def main() -> int:
         failing = [n for n, r in base.items() if r[0]]
         if failing:
             raise SystemExit(f"baseline is not green, fix first: {failing}")
-        for key, lo, hi, why in INPUTS:
-            for tag, v in (("low", lo), ("high", hi)):
+        cases = [(key, tag, {key: v}, why) for key, lo, hi, why in INPUTS
+                 for tag, v in (("low", lo), ("high", hi))]
+        cases += [(name, "both", moves, "combined worst case") for name, moves in COMBINED]
+        base_demand = original["power"]["design_demand_kW"]["value"]
+        for key, tag, moves_in, why in cases:
                 data = json.loads(json.dumps(original))
-                set_value(data, key, v)
+                for k, val_ in moves_in.items():
+                    set_value(data, k, val_)
+                v = ", ".join(str(x) for x in moves_in.values())
+                if any(k in CHAIN_KEYS for k in moves_in):
+                    why = f"{why}. Drive republished: {republish_drive(data, base_demand)}"
                 PARAMS.write_text(json.dumps(data, indent=1))
                 print(f"  {key} = {v} ...", flush=True)
                 res = run_all_scripts()

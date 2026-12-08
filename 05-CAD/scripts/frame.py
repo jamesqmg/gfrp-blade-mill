@@ -144,7 +144,18 @@ members: list = []
 skeleton: list = []
 
 
+# HEAVIER WALLS ABOVE THE BASE, 2026-12-03, study S4. The 160M motor moved the
+# feed train 118 mm away from the bearing-line columns and mode 1 fell to 68.65 Hz,
+# 1.17x running. Cross braces would pass through the feed rolls, so the upper
+# structure keeps its outer sizes and takes thicker walls: 9 mm on the 75 mm
+# sections, 6 mm on the 50 mm ones. With four side diagonals: 1.31x.
+HEAVY_TAGS = ("hopper_bracket", "super_post", "super_brace", "super_knee", "super_arm", "super_stringer")
+HEAVY_MAIN_W, HEAVY_BRACE_W = 9.0, 6.0
+
+
 def add(p0, p1, outer=M_O, wall=M_W, tag="main"):
+    if tag in HEAVY_TAGS:
+        wall = HEAVY_MAIN_W if outer >= M_O else HEAVY_BRACE_W
     members.append((tag, tube(p0, p1, outer, wall)))
     skeleton.append({"tag": tag, "p0": list(p0), "p1": list(p1),
                      "outer_mm": outer, "wall_mm": wall})
@@ -258,7 +269,7 @@ MOTOR_Y0, MOTOR_Y1 = MOTOR_STATION - MOTOR_RAIL_HALF, MOTOR_STATION + MOTOR_RAIL
 # by proportion. It reads the block now anyway, so a different frame moves it.
 MOTOR_CAT = spec_block("power.motor.catalogue_reference")
 MOTOR_FOOT_HALF = float(MOTOR_CAT["dimensions_mm"]["A"]) / 2
-MOTOR_SHAFT_HEIGHT_MM = 132.0   # IEC 132M, definitional, matches motor_envelope.py
+MOTOR_SHAFT_HEIGHT_MM = float(MOTOR_CAT["dimensions_mm"]["H"])   # frame 160M
 MOTOR_BODY_HALF_MM = FL.MOTOR_BODY_HALF   # CATALOGUE 2026-09-16, WEG W22 132M
 # body 410 mm, so 205 about its own origin. It was the literal 132.0, a rough
 # multiple of the shaft height, and _feed_layout owns the number now so this
@@ -448,7 +459,7 @@ for b in bracing_members(skeleton, B_O, B_W):
 #     two stay brace section: at 75 mm one cuts the chain guard and the other
 #     reaches into the feed V-belt's plane.
 X_SIDE = {"-": X_MIN, "+": X_MAX}
-INNER_X = 320.0         # FREE: clears the mount brackets (260) and lets a sway diagonal clear the chute (289)
+INNER_X = 326.0         # FREE: clears the mount brackets (260) and the chute (295); 320 until the 12 mm shell
 Y_COLUMNS = (Y_MIN, STATIONS["bearing_A"], STATIONS["bearing_B"], Y_MAX)
 Y_ROLL_A, Y_ROLL_B = FL.BEARING_Y["feed_roll_driven"]
 
@@ -561,7 +572,7 @@ for xi in (-INNER_X, INNER_X):
 # KNEE, brace section, from its root column at KNEE_Z out to the post. KNEE_Z is
 # set high enough that the strut passes over the motor, whose body top is
 # CL + 132 mm, where it crosses the motor's shaft line.
-KNEE_Z = 1000.0         # FREE, bounded below by the motor top check that follows
+KNEE_Z = 1050.0         # FREE, bounded below by the motor top check that follows (1000 until the 160M motor)
 _cs_x = FL.STATIONS["countershaft"][0]
 # THE CHECK COMPARED A HEIGHT AGAINST A HEIGHT AND THE MOTOR IS ROUND,
 # corrected 2026-09-16. It measured the knee where it crosses the motor's SHAFT
@@ -741,6 +752,10 @@ for xi in (-INNER_X, INNER_X):
     add((xi, HOPPER_POST_Y[1], Z_LOW), (xi, HOPPER_POST_Y[1], Z_HIGH), tag="hopper_bracket")
     add((xi, STATIONS["bearing_B"], Z_HIGH), (xi, HOPPER_POST_Y[1], HOPPER_BRACKET_Z),
         outer=B_O, wall=B_W, tag="hopper_bracket")
+# FOUR SIDE DIAGONALS in the inner column planes, 2026-12-03, study S4 (see HEAVY_TAGS).
+for xi in (-INNER_X, INNER_X):
+    add((xi, Y_ROLL_B, Z_LOW), (xi, STATIONS["bearing_A"], Z_HIGH), tag="super_brace")
+    add((xi, FL.BEARING_Y["auger_shaft"][1], Z_LOW), (xi, Y_ROLL_B, Z_HIGH), tag="super_brace")
 # ITERATIONS 5 AND 6, BOTH WRONG, AND BOTH TAKEN BACK OUT. At 70.9 Hz a strut to
 # the Y 77 post top and then a plan diagonal under it changed the mode by 0.2 Hz
 # between them, because they were aimed at what the family ranking named. A
@@ -842,7 +857,7 @@ _CROWN_Z = (CL + SWING_R + spec("chamber.tip_clearance_mm")
 # limit has to be the centreline PLUS the member's own half width, and the check
 # now says so. At 170 the inner face is 132.5, which is 19.5 mm clear of the
 # trough and, at the upper end, 34.6 mm clear of the feed roll above it.
-_TROUGH_HALF = 170.0    # FREE, bounded below by the trough plus half a member
+_TROUGH_HALF = 175.0    # FREE, bounded below by the trough plus half a member; 170 until the 12 mm shell
 _trough_half_real = FL.FLIGHT_R + FL.FLIGHT_CLEAR + FL.TROUGH_WALL
 if _TROUGH_HALF - M_O / 2 <= _trough_half_real:
     raise ValueError(

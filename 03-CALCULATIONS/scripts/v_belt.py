@@ -102,8 +102,10 @@ print("-" * 78)
 # allowable, so figure 37 can plot the distribution instead of scraping prose.
 # The ones that genuinely have no scale, band membership and standard-size
 # existence, stay yes/no rather than being given an invented 1.0.
-check_true("design power inside section B's 2 to 15 kW row", 2 <= P_d <= 15,
-           f"{P_d:.2f} kW in 2 to 15")
+# The section is chosen on the power TRANSMITTED (Khurmi Table 20.1 rates a drive by
+# the power it transmits); Ks then sets the belt count. DECISIONS 2026-12-02.
+check_true("transmitted power inside section B's 2 to 15 kW row", 2 <= P_MOTOR <= 15,
+           f"{P_MOTOR:.2f} kW in 2 to 15")
 check("rotor sheave at or above section B minimum pitch dia", D2, D_MIN, unit="mm")
 check_true("both sheaves give one belt speed", abs(v - v_check) < 1e-9,
            f"{v:.3f} against {v_check:.3f} m/s")

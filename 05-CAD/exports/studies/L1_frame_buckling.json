@@ -1,10 +1,10 @@
 {
- "lambda_fe": 1800.161085,
- "lambda_hand_pinned": 1523.449235,
- "lambda_hand_fixed": 6093.796939,
+ "lambda_fe": 2660.575824,
+ "lambda_hand_pinned": 1415.076724,
+ "lambda_hand_fixed": 5660.306896,
  "weakest_tag": "super_brace",
  "weakest_L_mm": 834.599455,
- "weakest_P_N": 486.473654,
+ "weakest_P_N": 695.045344,
  "mode_member_tag": "super_post",
  "validation_ok": true,
  "leg_lambda_pinned": null

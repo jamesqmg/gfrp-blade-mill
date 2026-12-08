@@ -35,9 +35,14 @@ M = RS["bending_moment_at_A_Nm"]["value"] * 1000.0        # N.mm
 T = P["rotor"]["torque_Nm"]["value"] * 1000.0             # N.mm
 N_RPM = P["rotor"]["speed_rpm"]["value"]
 
-# Khurmi Art. 14.7, ASME code, WITH keyway allowance.
-TAU_ALLOW = 42.0      # MPa
-SIGMA_ALLOW = 84.0    # MPa
+# ASME code allowables. The shaft is a steel of DEFINITE specification
+# (rotor_shaft.material, 42CrMo4 QT: elastic limit 650, ultimate 900 MPa), so the
+# rule for such steel applies instead of the 42 and 84 MPa blanket pair for
+# unspecified commercial steel: shear 0.30 x elastic or 0.18 x ultimate, bending
+# 0.60 x elastic or 0.36 x ultimate, the smaller of each, less 25 percent for keyways.
+SEL_MPA, SU_MPA = 650.0, 900.0
+TAU_ALLOW = 0.75 * min(0.30 * SEL_MPA, 0.18 * SU_MPA)
+SIGMA_ALLOW = 0.75 * min(0.60 * SEL_MPA, 0.36 * SU_MPA)
 
 # Khurmi Table 14.2, rotating shaft, suddenly applied load with heavy shocks.
 KM_BAND = (2.0, 3.0)
@@ -111,7 +116,10 @@ d_sel_mild = next(d for d in PREFERRED_MM if d >= d_req)
 d_sel_worst = next(d for d in PREFERRED_MM if d >= worst)
 print(f"  at Km = 2.0, Kt = 1.5   required {d_req:6.2f} mm  -> select {d_sel_mild} mm")
 print(f"  at Km = 3.0, Kt = 3.0   required {worst:6.2f} mm  -> select {d_sel_worst} mm")
-D = d_sel_worst
+D = int(spec_d := P["rotor_shaft"]["diameter_mm"]["value"])   # held: hubs and bearings are 45 mm
+_d42 = (16 * np.hypot(3.0 * M, 3.0 * T) / (np.pi * 42.0)) ** (1 / 3)
+print(f"  HELD at {D} mm. On the 42 MPa blanket allowance for unspecified steel the worst corner")
+print(f"  would need {_d42:.1f} mm; the named steel is what carries 45 mm (DECISIONS 2026-12-02).")
 print(f"\n  SELECT {D} mm. Taking the worst corner is the defensible reading for a")
 print("  hammer mill: the load is genuinely a series of impacts, and the cost of")
 print(f"  the extra {D - d_sel_mild} mm is a few hundred grams of steel.")
@@ -151,8 +159,8 @@ print(f"    formula returns {db_check:.2f} mm  -> "
 rule("7. FIRST BENDING CRITICAL SPEED, FEEDS STUDY M1")
 a_mm = RS["overhang_mm"]["value"]
 L_mm = RS["span_mm"]["value"]
-m_rotor = 40.0            # kg, provisional, flywheel.md owns it
-m_sheave = 4.09           # kg, MEASURED off the generated model,
+m_rotor = 49.4            # kg, the modelled rotor train, taken at mid-span
+m_sheave = 5.22           # kg, MEASURED off the generated model,
                           # 05-CAD/scripts/driven_sheave.py, cast iron 7.2 g/cm3.
                           # Was estimated at 6.3 kg before the part existed.
 I_area = np.pi * D ** 4 / 64                      # mm4
@@ -175,8 +183,8 @@ if f_crit / f_op < 1.3:
     print("  through it on run-up. This must be resolved before M1 is meshed.")
 else:
     print("  Clears the 1.3x rule of thumb for a stiff rotor. M1 must confirm")
-    print("  this with a real modal, since Dunkerley is a lower-bound estimate")
-    print("  and ignores gyroscopic and bearing stiffness effects.")
+    print("  this with a real modal: Dunkerley here assumes rigid supports and")
+    print("  ignores gyroscopic and bearing stiffness effects.")
 print("\n  NOTE: this is a first-pass hand estimate on a uniform shaft. The")
 print("  proper job is a rotordynamic model with real bearing stiffness, which")
 print("  is what study M1 is for.")
@@ -216,6 +224,8 @@ check_true("first critical clears the 1.3x separation rule", f_crit / f_op >= 1.
            f"Dunkerley {f_crit:.1f} Hz, {f_crit / f_op:.2f}x; margin recorded by modal_M1")
 check_true("operating frequency matches the published rotor speed",
            abs(f_op - N_RPM / 60) < 1e-6)
-check_true("allowables are the KEYED Art. 14.7 pair, not the solid-shaft pair",
-           (TAU_ALLOW, SIGMA_ALLOW) == (42.0, 84.0))
+check_true("allowables carry the 25 percent keyway reduction",
+           abs(TAU_ALLOW - 0.75 * 162.0) < 1e-9, f"{TAU_ALLOW:.1f} / {SIGMA_ALLOW:.1f} MPa")
+check_true("rotor material is the steel these allowables are for",
+           P["rotor_shaft"]["material"]["value"] == "42CrMo4 QT")
 gate("shaft_sizing", section="I", title="Rotor shaft diameter, ASME code")

@@ -17,7 +17,7 @@ drift. Horizontal-plane loads act along -x and vertical-plane loads along -y,
 the same sense the scripts stack them in (a design envelope, not one physical
 instant). Each load is spread over its hub seat as a surface traction.
 
-THE THRUST COUPLE IS NOT TAKEN FROM THE SCRIPTS' PLANE ASSIGNMENT. It is built
+THE THRUST COUPLE IS NOT TAKEN FROM THE SCRIPTS' PSSIGNMENT. It is built
 as r x F: the axial tooth force at the pitch point, which lies on the line of
 the radial tooth force. Until 2026-09-26 both scripts carried it with W_T; if
 they still did, the diagrams would disagree here.
@@ -303,7 +303,7 @@ def stations(case):
 
 bar = "=" * 78
 print(bar)
-print("  B1.  TRANSMISSION SHAFTS, BENDING MOMENT AGAINST THE TWO-PLANE BEAM   quadratic tets")
+print("  B1.  TRANSMISSION SHAFTS, BENDING MOMENT AGAINST THE TWO-PEAM   quadratic tets")
 print(bar)
 cases = shaft_cases()
 summary, checks, plots = {}, [], []

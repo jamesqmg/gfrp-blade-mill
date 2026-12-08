@@ -76,7 +76,7 @@ from _checks import check, check_true, gate                      # noqa: E402
 
 # ── the design inputs this file is here to justify ──────────────────────────
 D_DRUM = 160.0     # mm, selected in pass 4
-W_BAND = 32.0      # mm, selected in pass 4
+W_BAND = 40.0      # mm, selected in pass 4; 32 until the 8 s stop of 2026-12-02
 T_BAND = 2.0       # mm, band thickness, pass 5
 THETA_DEG = 270.0  # wrap, lecture's own 3/4 of the circumference
 F_LINING = 0.4     # powder metal on cast iron or steel, dry, Table 24.1

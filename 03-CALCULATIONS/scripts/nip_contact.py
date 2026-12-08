@@ -1,6 +1,6 @@
 """Feed roll nip: does the GFRP crush before the rolls grip it?  OPEN-QUESTIONS 38.
 
-WRITTEN 2026-09-15 BECAUSE THIS CHECK HAD NO SCRIPT. It was done in session on
+WRITTEN 2026-09-15 BECAUSE THIS CHECK HAD NO SCRIPT. It was done by hand on
 2026-09-11 and published straight into params.json feedstock as 71.25 N/mm2 and
 a 1.45x margin. Re-derived here it gives 50.38 N/mm2 and 2.04x. The published
 figure is reproduced EXACTLY by R = 50 mm, half the 100 mm roll RADIUS, so the
@@ -43,7 +43,7 @@ E_STEEL, NU = 200_000.0, 0.3          # declared, both materials at nu 0.3
 e_star = 1 / ((1 - NU ** 2) / E_STEEL + (1 - NU ** 2) / E_CW)
 print(f"  1/E* = (1 - {NU}^2)/{E_STEEL:.0f} + (1 - {NU}^2)/{E_CW:.0f}  ->  E* = {e_star:.0f} N/mm2")
 fails = 0
-for label, length in (("GOVERNING: one 28 mm piece takes the whole nip", PIECE),
+for label, length in (("GOVERNING: one 27 mm piece takes the whole nip", PIECE),
                       ("spread over the full roll face", FACE)):
     w = F_N / length
     a = math.sqrt(4 * w * R / (math.pi * e_star))

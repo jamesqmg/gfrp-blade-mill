@@ -1,0 +1,27 @@
+{
+ "script": "power_envelope",
+ "section": "A",
+ "title": "Design energy envelope and motor sizing case",
+ "checks": [
+  {
+   "label": "motor rating covers the still-air demand",
+   "value": 11.0,
+   "allowable": 9.873714798559977,
+   "higher_is_better": true,
+   "ratio": 1.1140690433558285,
+   "unit": "kW",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "design demand published",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  }
+ ]
+}

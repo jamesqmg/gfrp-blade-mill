@@ -5,10 +5,10 @@
  "checks": [
   {
    "label": "rotor shaft: driven V-sheave hub exceeds the strength length",
-   "value": 63.0,
-   "allowable": 2.5841269841269843,
+   "value": 82.0,
+   "allowable": 3.7892063492063492,
    "higher_is_better": true,
-   "ratio": 24.37960687960688,
+   "ratio": 21.640415549597854,
    "unit": "",
    "note": "",
    "ok": true
@@ -16,9 +16,9 @@
   {
    "label": "rotor shaft: rotor disc stack hub exceeds the strength length",
    "value": 147.0,
-   "allowable": 2.5841269841269843,
+   "allowable": 3.7892063492063492,
    "higher_is_better": true,
-   "ratio": 56.885749385749385,
+   "ratio": 38.79440348525469,
    "unit": "",
    "note": "",
    "ok": true
@@ -86,9 +86,9 @@
   {
    "label": "motor NDE extension: motor-end feed sheave hub exceeds the strength length",
    "value": 44.0,
-   "allowable": 3.548469387755102,
+   "allowable": 2.1027966742252455,
    "higher_is_better": true,
-   "ratio": 12.399712437095614,
+   "ratio": 20.92451473759885,
    "unit": "",
    "note": "",
    "ok": true
@@ -175,10 +175,10 @@
   },
   {
    "label": "Moore e is above the flat ASME derate on every shaft",
-   "value": 0.7714285714285715,
+   "value": 0.7866666666666666,
    "allowable": 0.75,
    "higher_is_better": true,
-   "ratio": 1.0285714285714287,
+   "ratio": 1.0488888888888888,
    "unit": "",
    "note": "",
    "ok": true

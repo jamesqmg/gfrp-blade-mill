@@ -15,10 +15,10 @@
   },
   {
    "label": "first bending mode clears 1.3x running speed at every bearing stiffness",
-   "value": 84.4537,
+   "value": 84.1122,
    "allowable": 76.26666666666667,
    "higher_is_better": true,
-   "ratio": 1.107347465034965,
+   "ratio": 1.1028697552447553,
    "unit": "Hz",
    "note": "ROSS, k swept 1e+07 to 1e+10 N/m",
    "ok": true

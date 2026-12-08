@@ -69,9 +69,15 @@ STEELS = {
     "45 C 8":  {"su": 610, "sy": 350, "note": "Khurmi's own worked-example grade"},
     "50 C 4":  {"su": 640, "sy": 370, "note": ""},
     "50 C 12": {"su": 700, "sy": 390, "note": "700 MPa is a minimum, not a range"},
+    # DECLARED OUTSIDE THE COURSE MATERIAL, 2026-12-02: the 11 kW belt pull takes
+    # every Table 14.1 grade below FoS 2.0 at 45 mm. EN 10083-3, 42CrMo4 +QT,
+    # 40 < d <= 100 mm: Rm 900 to 1100, Re 650 (AISI 4140 class).
+    "42CrMo4 QT": {"su": 900, "sy": 650, "note": "EN 10083-3"},
 }
 
 TARGET_FS = 2.0
+MAT = P["rotor_shaft"]["material"]["value"]
+SU, SY = STEELS[MAT]["su"], STEELS[MAT]["sy"]
 
 
 def rule(t: str) -> None:
@@ -178,42 +184,13 @@ print(f"  term is negligible and sigma_ne is linear in the moment.")
 print(f"    ratio = {half:.3f}  -> {'PASS' if abs(half - 2.0) < 0.02 else 'FAIL'}")
 
 # ── 6. Recommendation ───────────────────────────────────────────────────────
-rule("6. RECOMMENDATION")
-# Which grades actually meet the bar at the selected diameter and worst corner.
-passing = [(n, fos(D_SEL, s["su"], s["sy"], 3.0)) for n, s in STEELS.items()
-           if fos(D_SEL, s["su"], s["sy"], 3.0) >= TARGET_FS]
-rec = passing[0][0] if passing else None
-print(f"""  {rec}, at the already-selected {D_SEL} mm.
-
-  State the bar first: FoS >= {TARGET_FS} at the WORST corner of Khurmi's
-  heavy-shock band, meaning a 3x impact allowance on the reversed bending.
-  Against that bar, at {D_SEL} mm:
-
-    40 C 8   {fos(D_SEL, 560, 320, 3.0):.2f}   short
-    45 C 8   {fos(D_SEL, 610, 350, 3.0):.2f}   short by 4 percent
-    50 C 4   {fos(D_SEL, 640, 370, 3.0):.2f}   FIRST GRADE THAT MEETS IT
-    50 C 12  {fos(D_SEL, 700, 390, 3.0):.2f}   meets it with room
-
-  So {rec} is the recommendation, and it is chosen on arithmetic rather than
-  on preference. 45 C 8 would be the softer pick, since it is the grade
-  Khurmi's own shaft examples use, but it lands at {fos(D_SEL, 610, 350, 3.0):.2f} and does not
-  reach the bar. Two honest alternatives if 50 C 4 is hard to source: keep
-  45 C 8 and go to a 50 mm shaft, or keep 45 C 8 at 45 mm and argue the
-  impact allowance down from 3x to 2x, where it gives {fos(D_SEL, 610, 350, 2.0):.2f}. The second is a
-  judgement about the duty, not a calculation, and it should be argued in
-  the open rather than absorbed into a rounding.
-
-  A 3x allowance on top of a Soderberg check that already carries Kfb = 1.6
-  is arguably double-conservative. It is kept because this is a hammer mill
-  and the whole point of the machine is repeated impact.
-
-  NOT SETTLED HERE. 04-MATERIALS owns the final choice (TRACEABILITY G1,
-  Velasco) and should weigh machinability, heat treatment and above all
-  local availability. Khurmi Table 14.1 is INDIAN STANDARD notation, and a
-  Philippine supplier stocks AISI or JIS. The BOM needs a real equivalent
-  and a real price (TRACEABILITY D5, D6), and that equivalence must be
-  cited, not asserted from memory.""")
-
+rule("6. SELECTION")
+print(f"  Bar: FoS >= {TARGET_FS} with a 3x impact allowance on the reversed bending.")
+for name in STEELS:
+    print(f"    {name:<11} {fos(D_SEL, STEELS[name]['su'], STEELS[name]['sy'], 3.0):.2f}")
+print(f"  SELECTED (rotor_shaft.material): {MAT} at {D_SEL} mm. No Table 14.1 grade reaches")
+print("  the bar at 45 mm on the 11 kW belt pull; the diameter, bearings, discs and")
+print("  sheave bores are held and the grade is raised instead (DECISIONS 2026-12-02).")
 print(f"\n  PUBLISHES: rotor_shaft.material, rotor_shaft.fatigue_FoS")
 
 # ── OPEN-QUESTIONS 34, 2026-09-16: the brake drum in the overhang ───────────
@@ -239,9 +216,9 @@ print(f"  running, + sheave and drum weight  {M_RUN:8.2f} N.m   ({(M_RUN * 1000 
 print(f"  braking, band T1 + T2 = {BAND:.0f} N     {M_BRAKE:8.2f} N.m")
 _M_SAVED = M
 M = M_GOV * 1000
-_fs_drum = fos(D_SEL, 640, 370, 3.0)
+_fs_drum = fos(D_SEL, SU, SY, 3.0)
 M = _M_SAVED
-print(f"  50 C 4 at {D_SEL} mm, 3x impact, on the governing {M_GOV:.2f} N.m: FoS {_fs_drum:.2f}")
+print(f"  {MAT} at {D_SEL} mm, 3x impact, on the governing {M_GOV:.2f} N.m: FoS {_fs_drum:.2f}")
 print(f"  CLOSES OPEN-QUESTIONS 34: the drum moves the governing moment by under 0.1 percent")
 
 # ── KEYWAY SECTIONS, 2026-09-26: Kf from study K1, at the moment each keyway sees ──
@@ -288,7 +265,7 @@ def fos_at(m_nmm: float, kfb: float, km: float = 3.0) -> float:
     saved = (M, KFB)
     M, KFB = m_nmm, kfb
     try:
-        return fos(D_SEL, 640, 370, km)
+        return fos(D_SEL, SU, SY, km)
     finally:
         M, KFB = saved
 
@@ -315,11 +292,11 @@ print(f"  (Kfb {KFB_K1:.2f} applied at bearing A's moment would give {fos_at(M_G
       f" no keyway is there)")
 
 # ── GATE, added 2026-09-15 so run_all.py can fail on this file ─────────────
-_fs = fos(D_SEL, 640, 370, 3.0)
+_fs = fos(D_SEL, SU, SY, 3.0)
 _ok_fs = _fs >= TARGET_FS
 _ok_lim = abs(ratio_mat - 2.0) < 0.01
 print()
-print(f"  {'PASS' if _ok_fs else 'FAIL'}  50 C 4 at {D_SEL} mm with 3x impact reaches FoS {TARGET_FS}   {_fs:.2f}")
+print(f"  {'PASS' if _ok_fs else 'FAIL'}  {MAT} at {D_SEL} mm with 3x impact reaches FoS {TARGET_FS}   {_fs:.2f}")
 print(f"  {'PASS' if _ok_lim else 'FAIL'}  limiting case, doubled strengths double FoS")
 _ok_drum = _fs_drum >= TARGET_FS
 print(f"  {'PASS' if _ok_drum else 'FAIL'}  with the brake drum, running and braking, FoS {TARGET_FS}   {_fs_drum:.2f}")
@@ -331,9 +308,9 @@ fact("50 C 4 at the selected diameter with 3x impact reaches the target FoS", _o
      note=f"FoS {_fs:.2f}, subsumed by the brake drum case")
 fact("limiting case, doubled strengths double FoS", _ok_lim)
 margin("with the brake drum, running and braking, FoS reaches target", _fs_drum, TARGET_FS,
-       higher_is_better=True, note="50 C 4, 3x impact, Soderberg")
+       higher_is_better=True, note=f"{MAT}, 3x impact, Soderberg")
 print(f"  {'PASS' if _worst_fs >= TARGET_FS else 'FAIL'}  every keyway section with K1's Kf, 3x impact, "
       f"FoS {TARGET_FS}   {_worst_fs:.2f}")
 margin("keyway sections with K1's Kf, running and braking, FoS reaches target", _worst_fs, TARGET_FS,
-       higher_is_better=True, note=f"50 C 4, 3x impact, Soderberg, governing: {_worst_name}")
+       higher_is_better=True, note=f"{MAT}, 3x impact, Soderberg, governing: {_worst_name}")
 gate("shaft_fatigue", section="I", title="Rotor shaft fatigue")

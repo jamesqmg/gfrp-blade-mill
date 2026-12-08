@@ -46,9 +46,9 @@
   {
    "label": "sheave face fits the motor's second shaft extension",
    "value": 44.0,
-   "allowable": 80.0,
+   "allowable": 110.0,
    "higher_is_better": false,
-   "ratio": 1.8181818181818181,
+   "ratio": 2.5,
    "unit": "mm",
    "note": "",
    "ok": true

@@ -1,0 +1,47 @@
+{
+ "script": "classifier_lineup",
+ "section": "C",
+ "title": "Classifier line-up against measured zigzag data",
+ "checks": [
+  {
+   "label": "ten measured curves read from the CC BY data set",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "fitted spread lies inside its grid, not on a bound",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "held-out anode curves scored with sigma fixed",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "line-up reported, not tuned to pass",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "anode x50 error +12.9 to +23.8 %",
+   "ok": true
+  }
+ ]
+}

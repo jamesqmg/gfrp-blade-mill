@@ -1,14 +1,14 @@
 {
- "lineshaft_fe_Hz": 268.568944,
- "lineshaft_dunkerley_Hz": 261.292465,
+ "lineshaft_fe_Hz": 269.67997,
+ "lineshaft_dunkerley_Hz": 262.642167,
  "lineshaft_run_Hz": 29.333333,
- "lineshaft_ratio_to_run": 9.155759,
- "countershaft_fe_Hz": 353.439003,
- "countershaft_dunkerley_Hz": 335.176741,
+ "lineshaft_ratio_to_run": 9.193635,
+ "countershaft_fe_Hz": 353.838103,
+ "countershaft_dunkerley_Hz": 335.557452,
  "countershaft_run_Hz": 7.333333,
- "countershaft_ratio_to_run": 48.196228,
- "auger_shaft_fe_Hz": 188.758204,
+ "countershaft_ratio_to_run": 48.25065,
+ "auger_shaft_fe_Hz": 188.758429,
  "auger_shaft_dunkerley_Hz": 187.348547,
  "auger_shaft_run_Hz": 1.5,
- "auger_shaft_ratio_to_run": 125.838802
+ "auger_shaft_ratio_to_run": 125.838953
 }

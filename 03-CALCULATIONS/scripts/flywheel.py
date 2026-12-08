@@ -138,7 +138,7 @@ print(f"    {1.09 / 0.0037:.0f} = 1.09 / 0.0037     against     "
       f"{5.0 / t_rev:.0f} = 5 s / {t_rev * 1000:.2f} ms")
 print(f"  and both already assume Cs = {CS}. So Cs is NOT the lever and adopting")
 print(f"  Khurmi's 0.200 changes NOTHING. `SPRINT-PLAN.md` section 2.2 supposed")
-print(f"  the 1.09 was built on about 0.04 and told this session to verify that")
+print(f"  the 1.09 was built on about 0.04 and said to verify that")
 print(f"  rather than assume it. Verified, and it is false.")
 print()
 print(f"  THE LEVER IS THE EXCURSION DURATION, and pass 3 sets it.")

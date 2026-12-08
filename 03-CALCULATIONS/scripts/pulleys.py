@@ -76,7 +76,7 @@ BOUND = 0.094                                    # clutch.md's disc bound
 T_MOTOR = P["power"]["motor"]["torque_Nm"]       # 40.7
 N_MOTOR = P["power"]["motor"]["speed_rpm"]       # 1760
 N_ROTOR = spec("rotor.speed_rpm")                # 3520
-D_MOTOR_SHAFT = 38.0                             # IEC 60072-1 132M, per chain.md
+D_MOTOR_SHAFT = float(P["power"]["motor"]["catalogue_reference"]["shaft_de_mm"]["diameter"])
 D_ROTOR_SHAFT = spec("rotor_shaft.diameter_mm")  # 45
 M_DN_MEASURED = spec("vbelt.driven_sheave_mass_kg")        # 4.09
 

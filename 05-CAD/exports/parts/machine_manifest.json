@@ -1,18 +1,18 @@
 {
- "revision": 50,
- "total_kg": 2612.9748,
+ "revision": 53,
+ "total_kg": 3498.9997,
  "parts": {
   "frame": {
-   "mass_kg": 1202.9261,
+   "mass_kg": 1708.1648,
    "solids": 1,
    "bbox_mm": [
     1275,
-    1505,
-    1689
+    1585,
+    1695
    ]
   },
   "rotor_train": {
-   "mass_kg": 52.1878,
+   "mass_kg": 53.466,
    "solids": 29,
    "bbox_mm": [
     500,
@@ -21,12 +21,12 @@
    ]
   },
   "chamber": {
-   "mass_kg": 31.902,
+   "mass_kg": 41.2143,
    "solids": 1,
    "bbox_mm": [
-    572,
+    584,
     262,
-    572
+    584
    ]
   },
   "screen": {
@@ -39,12 +39,12 @@
    ]
   },
   "chute": {
-   "mass_kg": 24.1784,
+   "mass_kg": 25.0382,
    "solids": 1,
    "bbox_mm": [
-    579,
+    591,
     268,
-    671
+    688
    ]
   },
   "mount": {
@@ -57,21 +57,21 @@
    ]
   },
   "driver_sheave": {
-   "mass_kg": 13.4289,
+   "mass_kg": 15.2879,
    "solids": 1,
    "bbox_mm": [
     258,
-    135,
+    154,
     258
    ]
   },
   "motor": {
-   "mass_kg": 78.0,
+   "mass_kg": 123.0,
    "solids": 1,
    "bbox_mm": [
-    268,
-    550,
-    266
+    334,
+    708,
+    327
    ]
   },
   "lineshaft": {
@@ -84,7 +84,7 @@
    ]
   },
   "feed_sheave": {
-   "mass_kg": 4.6148,
+   "mass_kg": 4.349,
    "solids": 1,
    "bbox_mm": [
     133,
@@ -183,20 +183,20 @@
    ]
   },
   "feed_auger": {
-   "mass_kg": 135.7489,
+   "mass_kg": 164.7261,
    "solids": 1,
    "bbox_mm": [
     200,
-    662,
+    780,
     200
    ]
   },
   "auger_trough": {
-   "mass_kg": 7.4186,
+   "mass_kg": 8.6585,
    "solids": 1,
    "bbox_mm": [
     226,
-    570,
+    688,
     199
    ]
   },
@@ -366,9 +366,9 @@
    "mass_kg": 5.3317,
    "solids": 1,
    "bbox_mm": [
-    551,
+    556,
     43,
-    564
+    560
    ]
   },
   "hopper": {
@@ -381,21 +381,30 @@
    ]
   },
   "classifier": {
-   "mass_kg": 71.1184,
+   "mass_kg": 133.8679,
    "solids": 1,
    "bbox_mm": [
-    813,
-    773,
-    1000
+    425,
+    360,
+    2630
+   ]
+  },
+  "dust_collector": {
+   "mass_kg": 215.1423,
+   "solids": 2,
+   "bbox_mm": [
+    1274,
+    907,
+    2395
    ]
   },
   "fan": {
-   "mass_kg": 271.0181,
+   "mass_kg": 273.1263,
    "solids": 1,
    "bbox_mm": [
     500,
     548,
-    2044
+    2071
    ]
   },
   "flat_pulley_fan": {
@@ -412,7 +421,7 @@
    "solids": 1,
    "bbox_mm": [
     600,
-    1184,
+    1301,
     3680
    ]
   },
@@ -444,7 +453,7 @@
    ]
   },
   "duct_hood": {
-   "mass_kg": 1.1844,
+   "mass_kg": 1.1648,
    "solids": 1,
    "bbox_mm": [
     154,
@@ -453,29 +462,38 @@
    ]
   },
   "duct_pickup": {
-   "mass_kg": 5.0598,
+   "mass_kg": 8.5936,
    "solids": 1,
    "bbox_mm": [
-    1049,
-    200,
-    509
+    1124,
+    250,
+    1788
    ]
   },
   "duct_fines": {
-   "mass_kg": 4.0999,
+   "mass_kg": 6.1817,
    "solids": 1,
    "bbox_mm": [
-    213,
-    519,
-    746
+    525,
+    59,
+    1694
+   ]
+  },
+  "duct_clean": {
+   "mass_kg": 4.5397,
+   "solids": 1,
+   "bbox_mm": [
+    1290,
+    136,
+    318
    ]
   },
   "belt_main_vbelt": {
-   "mass_kg": 7.1697,
-   "solids": 3,
+   "mass_kg": 9.5596,
+   "solids": 4,
    "bbox_mm": [
     703,
-    55,
+    74,
     280
    ]
   },
@@ -483,7 +501,7 @@
    "mass_kg": 5.0017,
    "solids": 2,
    "bbox_mm": [
-    177,
+    184,
     36,
     780
    ]
@@ -492,18 +510,18 @@
    "mass_kg": 3.4378,
    "solids": 1,
    "bbox_mm": [
-    980,
+    975,
     40,
-    331
+    358
    ]
   },
   "belt_chain": {
    "mass_kg": 0.4096,
    "solids": 1,
    "bbox_mm": [
-    352,
+    358,
     8,
-    371
+    365
    ]
   }
  }

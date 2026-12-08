@@ -5,10 +5,10 @@
  "checks": [
   {
    "label": "selected key length meets the strength requirement",
-   "value": 63.0,
-   "allowable": 2.5841269841269843,
+   "value": 82.0,
+   "allowable": 3.7892063492063492,
    "higher_is_better": true,
-   "ratio": 24.37960687960688,
+   "ratio": 21.640415549597854,
    "unit": "mm",
    "note": "shear and crushing, Khurmi Art. 13.10",
    "ok": true

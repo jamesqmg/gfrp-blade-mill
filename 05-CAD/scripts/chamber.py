@@ -83,7 +83,8 @@ from _spec import EXPORTS, banner, spec
 CL = spec("frame.rotor_centreline_height_mm")
 SWING_R = spec("rotor.diameter_mm") / 2
 TIP = spec("chamber.tip_clearance_mm")
-WALL = spec("chamber.wall_thickness_mm")
+WALL = spec("chamber.wall_thickness_mm")        # shoulder shell
+END = spec("chamber.end_plate_thickness_mm")
 W_IN = spec("chamber.internal_width_mm")
 WRAP = spec("chamber.screen_wrap_angle_deg")
 BORE = spec("chamber.shaft_penetration_bore_mm")
@@ -108,7 +109,7 @@ R_I = SWING_R + TIP
 R_O = R_I + WALL
 Y_C = STATIONS["rotor_centre"]
 Y0, Y1 = Y_C - W_IN / 2, Y_C + W_IN / 2          # inner faces of the end plates
-Y_OUT0, Y_OUT1 = Y0 - WALL, Y1 + WALL            # outer faces
+Y_OUT0, Y_OUT1 = Y0 - END, Y1 + END               # outer faces
 CROWN = CL + R_O
 INVERT = CL - R_O
 PACK = (spec("rotor.disc_count") - 1) * spec("rotor.disc_spacing_mm") \
@@ -131,11 +132,11 @@ if not (STATIONS["bearing_A"] < Y_OUT0 and Y_OUT1 < STATIONS["bearing_B"]):
         f"at {STATIONS['bearing_A']} and {STATIONS['bearing_B']}")
 
 # The two cross-checks against work that was published before this file existed.
-if abs(CROWN - 1236) > 0.5:
+if abs(CROWN - 1242) > 0.5:
     raise ValueError(
         f"crown at {CROWN:.1f} mm against the 1,236 mm that "
         f"frame.rotor_centreline_height_mm carried forward to confirm SPEC 39")
-if abs(R_O - 286) > 0.5:
+if abs(R_O - 292) > 0.5:
     raise ValueError(
         f"outer radius {R_O:.1f} mm against the 286 mm frame.py checks its "
         f"footprint against")
@@ -160,15 +161,15 @@ def sector(radius: float, y_from: float, y_to: float,
 with BuildPart() as ch:
     # shell ring, full circle for now, spanning the end plates
     with Locations((0, Y_C, CL)):
-        Cylinder(R_O, W_IN + 2 * WALL, rotation=(-90, 0, 0))
-        Cylinder(R_I, (W_IN + 2 * WALL) * 2, rotation=(-90, 0, 0), mode=Mode.SUBTRACT)
+        Cylinder(R_O, W_IN + 2 * END, rotation=(-90, 0, 0))
+        Cylinder(R_I, (W_IN + 2 * END) * 2, rotation=(-90, 0, 0), mode=Mode.SUBTRACT)
     # end plates, full discs, overlapping the ring rather than butting it
-    for y in (Y_OUT0 + WALL / 2, Y_OUT1 - WALL / 2):
+    for y in (Y_OUT0 + END / 2, Y_OUT1 - END / 2):
         with Locations((0, y, CL)):
-            Cylinder(R_O, WALL, rotation=(-90, 0, 0))
+            Cylinder(R_O, END, rotation=(-90, 0, 0))
     # shaft penetrations, through both plates in one cut
     with Locations((0, Y_C, CL)):
-        Cylinder(BORE / 2, (W_IN + 2 * WALL) * 2, rotation=(-90, 0, 0),
+        Cylinder(BORE / 2, (W_IN + 2 * END) * 2, rotation=(-90, 0, 0),
                  mode=Mode.SUBTRACT)
 
 solid = ch.part
@@ -197,7 +198,7 @@ for _y in (Y_OUT0, Y_OUT1):
         for _sx in (-1, 1):
             for _sg in (-1, 1):
                 solid = solid - Cylinder(
-                    MNT_HOLE_D / 2, 4 * WALL, rotation=(-90, 0, 0)).located(
+                    MNT_HOLE_D / 2, 4 * END, rotation=(-90, 0, 0)).located(
                     Location((_sx * MNT_X + _sg * MNT_GAUGE / 2, _y, _z)))
 n_holes = 2 * len(_bolt_z) * 4
 if solid.volume >= before_bolts:

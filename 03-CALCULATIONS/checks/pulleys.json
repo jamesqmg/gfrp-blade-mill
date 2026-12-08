@@ -45,10 +45,10 @@
   },
   {
    "label": "driver web clears the cast iron bending allowable",
-   "value": 0.37382307155125466,
+   "value": 0.4487134827912091,
    "allowable": 15.0,
    "higher_is_better": false,
-   "ratio": 40.12593427621911,
+   "ratio": 33.42890413431069,
    "unit": "MPa",
    "note": "Khurmi Example 19.1",
    "ok": true

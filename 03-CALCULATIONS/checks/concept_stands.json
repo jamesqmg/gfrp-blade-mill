@@ -5,30 +5,30 @@
  "checks": [
   {
    "label": "hoist jib mast stress below yield",
-   "value": 5.901268762004873,
+   "value": 6.908817937382654,
    "allowable": 250.0,
    "higher_is_better": false,
-   "ratio": 42.36377126383683,
+   "ratio": 36.18564018705497,
    "unit": "MPa",
    "note": "",
    "ok": true
   },
   {
    "label": "fan stand keeps the flat belt centre distance within 0.1 percent",
-   "value": 0.565947198601584,
+   "value": 0.5935055896204213,
    "allowable": 0.8,
    "higher_is_better": false,
-   "ratio": 1.4135594309446962,
+   "ratio": 1.3479232782148571,
    "unit": "mm",
    "note": "0.1 percent is DECLARED",
    "ok": true
   },
   {
    "label": "fan stand legs below yield",
-   "value": 2.9334804306037316,
+   "value": 2.980213406195763,
    "allowable": 250.0,
    "higher_is_better": false,
-   "ratio": 85.22299906686209,
+   "ratio": 83.88661009317603,
    "unit": "MPa",
    "note": "",
    "ok": true

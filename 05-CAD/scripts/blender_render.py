@@ -88,6 +88,8 @@ def load(a):
         if label in offsets:
             ob.location = Vector(offsets[label]) * 0.001
         ob.data.materials.append(material(key))
+        if label == "frame":
+            separate_coincident(ob)
         bpy.context.view_layer.objects.active = ob
         bpy.ops.object.mode_set(mode="EDIT")
         bpy.ops.mesh.select_all(action="SELECT")
@@ -99,6 +101,33 @@ def load(a):
             bpy.ops.object.shade_flat()
         objs.append(ob)
     return objs
+
+
+def separate_coincident(ob):
+    """The frame is one mesh of members that touch face to face; coincident faces render as black
+    patches. Each member is inflated by its own few tenths of a millimetre (picture only)."""
+    import bmesh
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    bm.normal_update()
+    mm = 1.0 if max(abs(c) for v in bm.verts for c in v.co) > 20 else 0.001  # mesh units per mm
+    left, k = set(bm.verts), 0
+    while left:
+        stack, island = [left.pop()], []
+        while stack:
+            v = stack.pop()
+            island.append(v)
+            for e in v.link_edges:
+                other = e.other_vert(v)
+                if other in left:
+                    left.remove(other)
+                    stack.append(other)
+        for v in island:
+            v.co += v.normal * (0.08 * (k % 7) * mm)
+        k += 1
+    print(f"frame: {k} separate pieces")
+    bm.to_mesh(ob.data)
+    bm.free()
 
 
 def bounds(objs):
@@ -197,15 +226,30 @@ def main():
 
 
 def part_anchors(objs):
-    """Pixel position (x right, y down, full frame) of each part's bounding-box centre."""
+    """Pixel position (x right, y down, full frame) of a point of each part that the camera SEES:
+    the visible face centre nearest the middle of the visible ones, so a callout leader ends on the
+    part it names. A part with nothing visible is left out."""
     from bpy_extras.object_utils import world_to_camera_view
     scene = bpy.context.scene
     w, h = scene.render.resolution_x, scene.render.resolution_y
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    toward = scene.camera.matrix_world.to_quaternion() @ Vector((0, 0, 1))
     out = {}
     for ob in objs:
-        c = sum((ob.matrix_world @ Vector(v) for v in ob.bound_box), Vector()) / 8
-        u = world_to_camera_view(scene, scene.camera, c)
-        out[ob.name] = (u.x * w, (1 - u.y) * h)
+        faces = ob.data.polygons
+        seen = []
+        for face in (faces[n] for n in range(0, len(faces), max(1, len(faces) // 3000))):
+            p = ob.matrix_world @ face.center
+            hit = scene.ray_cast(depsgraph, p + toward * 20.0, -toward)
+            if hit[0] and hit[4].name == ob.name and (hit[1] - p).length < 0.002:
+                u = world_to_camera_view(scene, scene.camera, p)
+                seen.append((u.x * w, (1 - u.y) * h))
+        if not seen:
+            print(f"no visible point: {ob.name}")
+            continue
+        mx = sorted(x for x, _ in seen)[len(seen) // 2]
+        my = sorted(y for _, y in seen)[len(seen) // 2]
+        out[ob.name] = min(seen, key=lambda q: (q[0] - mx) ** 2 + (q[1] - my) ** 2)
     return out
 
 

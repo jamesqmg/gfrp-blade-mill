@@ -159,7 +159,7 @@ JOINTS = [
     ]),
     # The motor's second extension, added 2026-09-16 when the WEG W22 catalogue
     # showed it is 28 mm, not the drive end's 38 (motor_shaft_loads.py, OQ46).
-    ("motor NDE extension", 28.0, spec("lineshaft.design_torque_Nm"), [
+    ("motor NDE extension", float(P["power"]["motor"]["catalogue_reference"]["shaft_nde_mm"]["diameter"]), spec("lineshaft.design_torque_Nm"), [
         ("motor-end feed sheave", spec("lineshaft.feed_vbelt_face_mm"), "lineshaft.feed_vbelt_face_mm"),
     ]),
     ("auger shaft", spec("auger_shaft.diameter_mm"),

@@ -58,7 +58,7 @@ T = spec("rotor.torque_Nm") * 1000.0         # N.mm
 KEY_L = spec("keys.rotor_key_length_mm")
 
 # Rotor column mass, measured off the assembly rather than estimated.
-M_ROTOR = 36.43
+M_ROTOR = 49.4      # kg, modelled rotor train, as rotor_shaft_reactions.py
 G_ACC = 9.81
 W = M_ROTOR * G_ACC                          # N, vertical
 

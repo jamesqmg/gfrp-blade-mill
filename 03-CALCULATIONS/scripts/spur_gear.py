@@ -135,17 +135,17 @@ print(f"  feed_rolls.roll_diameter_mm = {D_ROLL_MM:.0f} mm (Rr = {Rr:.0f} mm), d
 print(f"  since 2026-09-05, matched to feed_auger.diameter_mm. Never checked")
 print(f"  against the angle-of-nip condition Part A of the brief specifies.")
 print()
-print(f"  cos(theta) = (Rr + s/2)/(Rr + d/2), self-feed needs theta <= arctan(mu)")
+print(f"  FLAT PIECE (laminate is a plate, not a sphere): t = s + D (1 - cos(theta)),")
+print(f"  and self-feed needs theta <= arctan(mu)")
 print(f"  Gap s = {GAP_MM:.0f} mm (declared, > an assumed 8-10 mm laminate thickness)")
 d_max = {}
 for mu in MU_GRIP:
     theta_max = math.atan(mu)
-    cos_theta_max = math.cos(theta_max)
-    d = 2 * ((Rr + GAP_MM / 2) / cos_theta_max - Rr)
+    d = GAP_MM + 2 * Rr * (1 - math.cos(theta_max))
     d_max[mu] = d
     tag = "unmodified roll" if mu == MU_GRIP[0] else "knurled roll"
     print(f"    mu = {mu:.2f} ({tag}): max self-feeding piece d = "
-          f"2[(Rr+s/2)/cos(arctan(mu)) - Rr] = {d:.1f} mm")
+          f"s + D (1 - cos(arctan(mu))) = {d:.1f} mm")
 print()
 print(f"  SPECIFICATION following from this: pre-cut GFRP sections must be")
 print(f"  sized under about {d_max[MU_GRIP[0]]:.0f} to {d_max[MU_GRIP[1]]:.0f} mm to self-feed at the fixed")

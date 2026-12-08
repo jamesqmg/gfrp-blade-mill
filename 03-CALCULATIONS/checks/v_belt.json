@@ -4,7 +4,7 @@
  "title": "V-belt drive, motor to rotor",
  "checks": [
   {
-   "label": "design power inside section B's 2 to 15 kW row",
+   "label": "transmitted power inside section B's 2 to 15 kW row",
    "value": null,
    "allowable": null,
    "higher_is_better": null,
@@ -55,10 +55,10 @@
   },
   {
    "label": "belts selected cover design power",
-   "value": 12958.474272990574,
-   "allowable": 11250.0,
+   "value": 17277.965697320764,
+   "allowable": 16500.0,
    "higher_is_better": true,
-   "ratio": 1.1518643798213843,
+   "ratio": 1.0471494362012583,
    "unit": "W",
    "note": "",
    "ok": true

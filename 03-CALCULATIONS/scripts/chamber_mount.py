@@ -81,7 +81,8 @@ def spec(dotted):
 CL = spec("frame.rotor_centreline_height_mm")
 SWING_R = spec("rotor.diameter_mm") / 2
 TIP = spec("chamber.tip_clearance_mm")
-C_WALL = spec("chamber.wall_thickness_mm")
+C_WALL = spec("chamber.end_plate_thickness_mm")
+SHELL = spec("chamber.wall_thickness_mm")
 W_IN = spec("chamber.internal_width_mm")
 STATIONS = spec("rotor_shaft.stations_mm")
 M_O = float(spec("frame.main_member.outer_mm"))
@@ -94,7 +95,7 @@ RPM = spec("rotor.speed_rpm")
 N_PINS = spec("rotor.pin_count")
 
 R_I = SWING_R + TIP                                   # 280 mm
-R_O = R_I + C_WALL                                    # 286 mm
+R_O = R_I + SHELL                                     # 292 mm
 Y_C = STATIONS["rotor_centre"]
 Y_PLATE_A = Y_C - W_IN / 2 - C_WALL                   # end plate outer face
 RAIL_A, RAIL_B = STATIONS["bearing_A"], STATIONS["bearing_B"]
@@ -106,7 +107,7 @@ TOP_RAIL_Z = PEDESTAL_TOP - M_O / 2
 RAIL_TOP_FACE = TOP_RAIL_Z + M_O / 2
 
 # Masses measured off the models, not estimated. Same posture as shaft_rigidity.py.
-M_CHAMBER, M_SCREEN, M_CHUTE = 31.9, 4.3, 23.6
+M_CHAMBER, M_SCREEN, M_CHUTE = 41.2, 4.3, 24.2      # 12 mm shoulders, 2026-12-02
 G_ACC = 9.81
 E_STEEL = 200_000.0
 G_STEEL = 80_000.0

@@ -35,7 +35,7 @@ ROTOR_RPM = P["rotor"]["speed_rpm"]["value"]
 
 # PROVISIONAL geometry. shafting.md owns these. Edit here only.
 PROV = {
-    "rotor_mass_kg": 40.0,
+    "rotor_mass_kg": 49.4,        # modelled rotor train, rotor_mass_properties.json
     "overhang_mm": 120.0,
     "span_mm": 400.0,
     "rotor_from_A_mm": 200.0,     # mid-span

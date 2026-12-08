@@ -172,8 +172,9 @@ print()
 print("1. THE MOTOR EXTENSION, AND WHY THREE DRIVES DO NOT FIT ON IT")
 print("-" * 74)
 HUB_SHEAVE = spec("vbelt.driver_sheave_hub_length_mm")
-EXT_D, EXT_L = 38.0, 80.0
-print(f"  IEC 132M shaft extension                   {EXT_D:.0f} mm dia x "
+_DE = P["power"]["motor"]["catalogue_reference"]["shaft_de_mm"]
+EXT_D, EXT_L = float(_DE["diameter"]), float(_DE["length"])
+print(f"  IEC 160M shaft extension                   {EXT_D:.0f} mm dia x "
       f"{EXT_L:.0f} mm long")
 print(f"  driver sheave hub alone, vbelt.md          {HUB_SHEAVE:.0f} mm")
 print(f"  left for a second and third hub            {EXT_L - HUB_SHEAVE:.0f} mm")

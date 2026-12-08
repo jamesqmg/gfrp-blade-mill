@@ -16,9 +16,9 @@
   {
    "label": "selected diameter clears the WORST Km/Kt corner",
    "value": 45.0,
-   "allowable": 43.21398238060902,
+   "allowable": 33.38920883718093,
    "higher_is_better": true,
-   "ratio": 1.0413296234459615,
+   "ratio": 1.3477408290636028,
    "unit": "mm",
    "note": "Khurmi Art. 14.11, Table 14.2",
    "ok": true
@@ -84,7 +84,17 @@
    "ok": true
   },
   {
-   "label": "allowables are the KEYED Art. 14.7 pair, not the solid-shaft pair",
+   "label": "allowables carry the 25 percent keyway reduction",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "rotor material is the steel these allowables are for",
    "value": null,
    "allowable": null,
    "higher_is_better": null,

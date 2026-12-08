@@ -1,27 +1,27 @@
 {
- "first_yield_kN": 18.110444,
- "elastic_J": 6.124427,
- "share": 0.007436,
+ "first_yield_kN": 52.678981,
+ "elastic_J": 15.343052,
+ "share": 0.018628,
  "ke_J": 823.644283,
  "ke_spin_J": 45.661444,
- "plug_J": 991.9,
- "margin": 1.204282,
- "margin_with_spin": 1.141025,
+ "plug_J": 3967.488,
+ "margin": 4.816992,
+ "margin_with_spin": 4.563973,
  "passed": true,
  "mesh": [
   {
    "cl_mm": 10.0,
-   "elems": 67988,
-   "sigma_MPa": 14.20875672441024,
-   "first_yield_kN": 17.594783614706213,
-   "elastic_J": 5.851996087764689
+   "elems": 70736,
+   "sigma_MPa": 4.339247592995206,
+   "first_yield_kN": 57.613674869249664,
+   "elastic_J": 18.4054249370206
   },
   {
    "cl_mm": 7.0,
-   "elems": 113046,
-   "sigma_MPa": 13.804189828705791,
-   "first_yield_kN": 18.11044350318375,
-   "elastic_J": 6.124426645618529
+   "elems": 128303,
+   "sigma_MPa": 4.745725852886026,
+   "first_yield_kN": 52.67898057111055,
+   "elastic_J": 15.343051512318835
   }
  ]
 }

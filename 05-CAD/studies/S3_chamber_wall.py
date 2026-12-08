@@ -51,7 +51,7 @@ W_IN = spec("chamber.internal_width_mm")
 HAM_W, HAM_T = spec("rotor.hammer_width_mm"), spec("rotor.hammer_thickness_mm")
 KE = 0.5 * spec("rotor.hammer_mass_kg") * (2 * math.pi * spec("rotor.speed_rpm") / 60
                                             * spec("rotor.pivot_cg_radius_mm") / 1000) ** 2
-PLUG_J = 991.9
+PLUG_J = 2 * (HAM_W + HAM_T) * T_WALL ** 2 * 0.6 * 410 / 1000     # shear plug, full force
 # A released hammer also keeps its SPIN about its own centroid, which the plug
 # model in SIMULATION.md ignores. Measured off hammer.step, axis normal to the plate.
 from build123d import import_step                                 # noqa: E402
@@ -158,11 +158,9 @@ print(f"  At first yield the wall carries {fine['P_y'] / 1000:.2f} kN over the h
 print(f"  {fine['U']:.3f} J elastically, {share * 100:.2f} percent of the {KE:.1f} J a released hammer brings")
 print(f"  ({change * 100:.0f} percent between meshes, and the conclusion does not depend on it).")
 print(f"  CONTAINMENT IS DECIDED IN THE PLASTIC RANGE. A linear study cannot improve on the")
-print(f"  shear plug model there, so the {PLUG_J / KE:.2f}x plug margin stands as the verdict and is")
-print(f"  the thinnest margin in the machine that rests on a hand model alone. Counting the")
-print(f"  hammer's spin it is {PLUG_J / (KE + KE_SPIN):.2f}x. DECIDED 2026-09-16 (OPEN-QUESTIONS 72): the 6 mm")
-print(f"  wall is kept and this margin is stated as a limitation, with containment argued by")
-print(f"  pin retention, inspection interval and keep-out while running (OPEN-QUESTIONS 18).")
+print(f"  shear plug model there: {PLUG_J / KE:.2f}x on the released hammer's translational energy.")
+print(f"  The wall is {T_WALL:.0f} mm since 2026-12-02; containment.py holds it against the 1,546 J bound")
+print(f"  on five penetration models. The screen window and throat are not covered.")
 checks = [
     ("elastic capacity is a small fraction of the hammer energy, so the plug model governs", share < 0.05),
     ("plug shear capacity exceeds the released hammer energy", PLUG_J > KE),

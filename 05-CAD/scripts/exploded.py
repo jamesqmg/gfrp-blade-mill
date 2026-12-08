@@ -85,7 +85,7 @@ CATALOGUE = [
     (13, "FEED ROLLS, COUNTER-ROTATING", ["feed_roll_driven", "feed_roll_idler"], 2, "steel", None, None,
      "MD2-014"),
     (14, "HOPPER (CONCEPT)", ["hopper"], 1, "steel", None, None, "MD2-016"),
-    (15, "AIR CLASSIFIER (CONCEPT BODY)", ["classifier"], 1, "steel", None, None, "MD2-019"),
+    (15, "AIR CLASSIFIER, 10-STAGE ZIGZAG, STAND AND PRODUCT BIN", ["classifier"], 1, "steel", None, None, "MD2-019"),
     (16, "LINE SHAFT", ["lineshaft"], 1, str(spec("lineshaft.material")), None, None, "MD2-021"),
     (17, "FEED SHEAVES, MOTOR END AND LINE SHAFT", ["feed_sheave", "feed_sheave_ls"], 2, "cast iron",
      None, None, "MD2-022"),
@@ -108,7 +108,7 @@ CATALOGUE = [
      None, None, "MD2-031, MD2-032"),
     (27, "CLASSIFIER FAN (ENVELOPE, FLOOR STANDING)", ["fan"], 1, "bought out, envelope", None, None,
      "none, bought out"),
-    (28, "CLASSIFIER DUCTING, HOOD AND TWO 60 MM RUNS", ["duct_hood", "duct_pickup", "duct_fines"], 3,
+    (28, "CLASSIFIER DUCTING, HOOD AND THREE 55 MM RUNS", ["duct_hood", "duct_pickup", "duct_fines", "duct_clean"], 4,
      "steel tube and sheet", None, None, "none yet"),
     (29, "V-BELTS, MAIN AND FEED DRIVES", ["belt_main_vbelt", "belt_feed_vbelt"], "solids",
      "bought out, representational band", None, None, "none, bought out"),
@@ -122,6 +122,8 @@ CATALOGUE = [
     (35, "WIRE ROPE AND HOOK, ROPE ANCHOR: THIMBLE WITH CLIPS, 85 PERCENT (REQUIRED)", ["hoist_rope"], 1,
      str(spec("hoist.rope_designation")), None, None,
      "none, bought out"),
+    (36, "DUST COLLECTOR, CYCLONE AND BAG FILTER (ENVELOPE, SPECIFIED NOT DESIGNED)", ["dust_collector"], 1,
+     "bought out, envelope", None, None, "none, bought out"),
 ]
 claimed = [n for row in CATALOGUE for n in row[2]]
 missing = sorted(set(M) - set(claimed))
@@ -183,7 +185,8 @@ MODULES = {
     "feed train": FEED_TRAIN,
     "hopper": ["hopper"],
     "motor drive": ["motor", "driver_sheave", "feed_sheave", "belt_main_vbelt", "belt_feed_vbelt"],
-    "classifier": ["classifier", "fan", "flat_pulley_fan", "duct_hood", "duct_pickup", "duct_fines"],
+    "classifier": ["classifier", "dust_collector", "fan", "flat_pulley_fan", "duct_hood", "duct_pickup",
+                   "duct_fines", "duct_clean"],
     "hoist": ["hoist_jib", "hoist_drum", "hoist_sheave", "hoist_rope"],
     "chamber": ["chamber"], "screen": ["screen"], "chute": ["chute"],
     "rotor": ["rotor_train"], "mount": ["mount"],

@@ -25,30 +25,30 @@
   },
   {
    "label": "station A clears its static rating C0",
-   "value": 6003.0,
-   "allowable": 44000.0,
+   "value": 8000.25,
+   "allowable": 45000.0,
    "higher_is_better": false,
-   "ratio": 7.329668499083791,
+   "ratio": 5.624824224242992,
    "unit": "N",
    "note": "6409",
    "ok": true
   },
   {
    "label": "station B clears its static rating C0",
-   "value": 1465.25,
-   "allowable": 18300.0,
+   "value": 1938.0,
+   "allowable": 20400.0,
    "higher_is_better": false,
-   "ratio": 12.48933629073537,
+   "ratio": 10.526315789473685,
    "unit": "N",
    "note": "6209",
    "ok": true
   },
   {
    "label": "station A reaches the life target",
-   "value": 15757.483697577685,
+   "value": 19298.98206069935,
    "allowable": 15000.0,
    "higher_is_better": true,
-   "ratio": 1.0504989131718456,
+   "ratio": 1.2865988040466232,
    "unit": "h",
    "note": "6409",
    "ok": true
@@ -81,6 +81,16 @@
    "ratio": null,
    "unit": "",
    "note": "",
+   "ok": true
+  },
+  {
+   "label": "preloaded bearings reach the life target",
+   "value": 47730.681408913595,
+   "allowable": 15000.0,
+   "higher_is_better": true,
+   "ratio": 3.1820454272609062,
+   "unit": "h",
+   "note": "6209, NTN rating",
    "ok": true
   }
  ]

@@ -30,7 +30,7 @@ from build123d import (Align, Axis, BuildLine, BuildPart, BuildSketch, Cylinder,
                        Hole, Locations, Mode, Plane, Polyline, Unit, export_step,
                        make_face, revolve)
 
-from _spec import EXPORTS, banner, spec
+from _spec import EXPORTS, banner, spec, spec_block
 
 OD = spec("vbelt.driver_sheave_od_mm")
 FACE = spec("vbelt.sheave_width_mm")
@@ -47,7 +47,7 @@ RIM_T = spec("clutch.sheave_rim_thickness_required_mm")
 WEB_T = spec("vbelt.driver_sheave_web_thickness_mm")
 HUB_OD = spec("vbelt.driver_sheave_hub_od_mm")
 HUB_L = spec("vbelt.driver_sheave_hub_length_mm")
-BORE = 38.0   # motor shaft, IEC 60072-1 frame 132M, drives.roller_chain cites it
+BORE = float(spec_block("power.motor.catalogue_reference")["shaft_de_mm"]["diameter"])   # motor shaft
 
 banner("driver_sheave")
 

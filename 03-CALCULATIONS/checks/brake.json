@@ -25,40 +25,40 @@
   },
   {
    "label": "band width inside the lecture's 100 mm ceiling",
-   "value": 32.0,
+   "value": 40.0,
    "allowable": 100.0,
    "higher_is_better": false,
-   "ratio": 3.125,
+   "ratio": 2.5,
    "unit": "mm",
    "note": "lec 8 slide 48, drums under 1 m",
    "ok": true
   },
   {
    "label": "lining pressure under Table 24.1 maximum",
-   "value": 0.060192056109961756,
+   "value": 0.06059222242142619,
    "allowable": 0.3,
    "higher_is_better": false,
-   "ratio": 4.984046390639082,
+   "ratio": 4.951130491855274,
    "unit": "N/mm2",
    "note": "Khurmi Table 24.1, powder metal dry",
    "ok": true
   },
   {
    "label": "p.v under the slide 13 row 2 recommendation",
-   "value": 1775008.541077099,
+   "value": 1786809.078666363,
    "allowable": 1930000.0,
    "higher_is_better": false,
-   "ratio": 1.087318711620875,
+   "ratio": 1.0801377847489513,
    "unit": "N.m/m2.s",
    "note": "tightest in this element; v at full rotor speed, mean over a stop is half",
    "ok": true
   },
   {
    "label": "band tensile stress under 50 MPa",
-   "value": 5.350820184707852,
+   "value": 5.386393283801066,
    "allowable": 50.0,
    "higher_is_better": false,
-   "ratio": 9.344361849963743,
+   "ratio": 9.282649328701828,
    "unit": "MPa",
    "note": "lec 8 Sample Problem 6",
    "ok": true
@@ -75,10 +75,10 @@
   },
   {
    "label": "drum temperature rise clears the lining ceiling",
-   "value": 48.94280037160776,
+   "value": 39.41454388102381,
    "allowable": 550.0,
    "higher_is_better": false,
-   "ratio": 11.23760789787298,
+   "ratio": 13.954239878056747,
    "unit": "deg C",
    "note": "all heat into the drum, nothing shed",
    "ok": true
@@ -95,10 +95,10 @@
   },
   {
    "label": "actuating force is a hand force",
-   "value": 6.499568591994884,
+   "value": 8.178473440291159,
    "allowable": 200.0,
    "higher_is_better": false,
-   "ratio": 30.77127307285096,
+   "ratio": 24.45444146271873,
    "unit": "N",
    "note": "",
    "ok": true

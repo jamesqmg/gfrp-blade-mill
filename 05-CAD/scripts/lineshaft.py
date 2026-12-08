@@ -95,7 +95,7 @@ export_step(part, str(out), unit=Unit.MM)
 # sprockets.py already sets the precedent of one script owning a matched pair.
 # Exported on its OWN datum, centred on its bore axis, so machine_assembly.py
 # does not have to correct for a layout offset the way it had to for
-# sprockets.step. That bug cost a session; not repeating its shape here.
+# sprockets.step. That bug cost a day; not repeating its shape here.
 #
 # BORED, 2026-09-15. It was a solid disc, which was harmless while it sat on a
 # motor extension nobody modelled and became a 31.10 cm3 clash the moment it

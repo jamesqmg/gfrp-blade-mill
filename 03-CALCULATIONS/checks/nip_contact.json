@@ -4,11 +4,11 @@
  "title": "Feed roll nip contact",
  "checks": [
   {
-   "label": "GOVERNING: one 28 mm piece takes the whole nip",
-   "value": 50.378311236434655,
+   "label": "GOVERNING: one 27 mm piece takes the whole nip",
+   "value": 51.30276102777914,
    "allowable": 103.0,
    "higher_is_better": false,
-   "ratio": 2.0445306218503854,
+   "ratio": 2.0076892147038268,
    "unit": "N/mm2",
    "note": "Hertz line contact",
    "ok": true

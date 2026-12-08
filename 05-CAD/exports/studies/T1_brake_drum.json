@@ -1,14 +1,14 @@
 {
- "H_J": 42800.0,
- "lumped_C": 48.914286,
- "fe_mean_ts_C": 48.914286,
- "fe_peak_C": 73.75924,
- "t_peak_s": 6.45,
- "peak_over_mean": 1.507928,
+ "H_J": 43000.0,
+ "lumped_C": 39.269406,
+ "fe_mean_ts_C": 39.269406,
+ "fe_peak_C": 65.370269,
+ "t_peak_s": 5.075,
+ "peak_over_mean": 1.664661,
  "rim_mm": 8.0,
- "web_mm": 6.227903,
- "drum_kg": 1.75,
- "peak_mesh_change": 0.017676,
- "energy_J": 42800.0,
- "margin_to_ceiling": 5.569099
+ "web_mm": 8.491734,
+ "drum_kg": 2.19,
+ "peak_mesh_change": 0.01772,
+ "energy_J": 43000.0,
+ "margin_to_ceiling": 6.086072
 }

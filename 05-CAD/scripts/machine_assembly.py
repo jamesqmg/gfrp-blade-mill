@@ -212,7 +212,7 @@ parts["driver_sheave"] = place_shaft_part(
 # machine Y directly (local Z, vertical, is unchanged by a Z-axis rotation).
 _motor_local_bb = import_step(str(EXPORTS / "motor_envelope.step")).bounding_box()
 MOTOR_SHAFT_REACH = _motor_local_bb.max.X   # local +X extent: body half plus shaft stub
-MOTOR_ENVELOPE_H = 132.0   # IEC 132M, definitional, see motor_envelope.py
+MOTOR_ENVELOPE_H = float(spec_block("power.motor.catalogue_reference")["dimensions_mm"]["H"])
 
 # THE MOTOR STATION IS A SHARED NUMBER NOW, not a local one (2026-09-10,
 # OPEN-QUESTIONS 52). frame.py has to put its motor mount rails under the
@@ -411,14 +411,23 @@ Y_FEED = (_chamber_bb.min.Y + _chamber_bb.max.Y) / 2
 DUCT_R = spec("classifier.duct_bore_mm") / 2
 DUCT_WALL = 2.0          # FREE, sheet
 RISER_GAP = 50.0         # FREE, riser to frame and to the classifier inlet
-FAN_TO_CLASSIFIER = 100.0
+FAN_TO_CLASSIFIER = 480.0   # FREE: room for the clean-air duct to pass between fan and classifier
+CLASSIFIER_TO_COLLECTOR = 250.0   # FREE
+# THE ZIGZAG, 2026-12-08: classifier.py builds it in its final orientation, feed inlet
+# facing -X, and writes the duct connection points to classifier_ports.json.
+PORTS = json.loads((EXPORTS / "classifier_ports.json").read_text())
 _fbb_all = parts["frame"].bounding_box()
-_cls_local = step("classifier").rotate(Axis.Z, -90)        # inlet from -Y to -X
+_cls_local = step("classifier")
 _cb = _cls_local.bounding_box()
 X_RISER = _fbb_all.max.X + RISER_GAP + DUCT_R
 X_CLASSIFIER = X_RISER + RISER_GAP - _cb.min.X
 Y_CLASSIFIER = step("fan_envelope").bounding_box().max.Y + FAN_TO_CLASSIFIER + _cb.max.Y
 parts["classifier"] = _cls_local.moved(Location((X_CLASSIFIER, Y_CLASSIFIER, 0)))
+_dc_local = step("dust_collector")
+_dcb = _dc_local.bounding_box()
+X_COLLECTOR = X_CLASSIFIER + _cb.max.X + CLASSIFIER_TO_COLLECTOR - _dcb.min.X
+Y_COLLECTOR = Y_CLASSIFIER - PORTS["dust_collector"]["inlet"][1]
+parts["dust_collector"] = _dc_local.moved(Location((X_COLLECTOR, Y_COLLECTOR, 0)))
 
 # ── THE CLASSIFIER FAN, SPRINT-PLAN B2, 2026-09-15 ─────────────────────────
 # fan_envelope.py builds it in machine coordinates at _feed_layout's solve, so
@@ -471,16 +480,29 @@ def _hood(grow):
     return hb.part.moved(Location((_outlet[0], _outlet[1], 0)))
 parts["duct_hood"] = _hood(DUCT_WALL).cut(_hood(0.0).moved(Location((0, 0, 0.01))))
 _ci = parts["classifier"].bounding_box()
-_inlet = (_ci.min.X, Y_CLASSIFIER, 500.0)                  # classifier.py INLET_Z
+_fp = PORTS["classifier"]["feed_inlet"]
+_inlet = (X_CLASSIFIER + _fp[0], Y_CLASSIFIER + _fp[1], _fp[2])
 PICKUP = [(_outlet[0], _outlet[1], _outlet[2] - HOOD_DROP), (_outlet[0], _outlet[1], Z_UNDER),
           (X_RISER, _outlet[1], Z_UNDER), (X_RISER, _inlet[1], Z_UNDER),
           (X_RISER, _inlet[1], _inlet[2]), _inlet]
 parts["duct_pickup"] = pipe(PICKUP)
 _fb = parts["fan"].bounding_box()
 _fan_inlet = (FAN_X, _fb.max.Y, FAN_Z)
-_cls_top = (X_CLASSIFIER, Y_CLASSIFIER, _ci.max.Z)
-FINES = [_cls_top, (X_CLASSIFIER, Y_CLASSIFIER, FAN_Z), (FAN_X, Y_CLASSIFIER, FAN_Z), _fan_inlet]
+def _at(part_xy, port):
+    return (part_xy[0] + port[0], part_xy[1] + port[1], port[2])
+
+
+_cls_top = _at((X_CLASSIFIER, Y_CLASSIFIER), PORTS["classifier"]["air_outlet"])
+_cyc_in = _at((X_COLLECTOR, Y_COLLECTOR), PORTS["dust_collector"]["inlet"])
+Z_OVER = _cls_top[2] + 80.0                                  # FREE
+FINES = [_cls_top, (_cls_top[0], _cls_top[1], Z_OVER), (_cyc_in[0] - 80.0, _cls_top[1], Z_OVER),
+         (_cyc_in[0] - 80.0, _cyc_in[1], _cyc_in[2]), _cyc_in]
 parts["duct_fines"] = pipe(FINES)
+_clean_out = _at((X_COLLECTOR, Y_COLLECTOR), PORTS["dust_collector"]["clean_outlet"])
+Y_RUN = _fb.max.Y + 60.0 + DUCT_R                            # FREE, between fan and classifier
+CLEAN = [_clean_out, (_clean_out[0], Y_RUN, _clean_out[2]), (_clean_out[0], Y_RUN, FAN_Z),
+         (FAN_X, Y_RUN, FAN_Z), _fan_inlet]
+parts["duct_clean"] = pipe(CLEAN)
 
 
 
@@ -563,8 +585,8 @@ checks.append(("chamber sits between the bearings",
 # 8. The crown has to land where the centreline derivation said it would, which
 #    is the number that confirmed the 3.0 m lift height of SPEC 39.
 checks.append(("chamber crown confirms the SPEC 39 stack",
-               abs(cbb.max.Z - 1236) < 0.5,
-               f"crown {cbb.max.Z:.0f} mm against the 1,236 mm carried forward"))
+               abs(cbb.max.Z - 1242) < 0.5,
+               f"crown {cbb.max.Z:.0f} mm against 1,236 plus the 6 mm thicker shell"))
 
 # 9. The chute has to WRAP the chamber in Y, not butt between its end plates.
 #    Getting this wrong is not a near miss, it puts the chute's side walls
@@ -724,7 +746,8 @@ EXPECTED_CONTACT.add(frozenset(("fan", "flat_pulley_fan")))     # pulley bore on
 EXPECTED_CONTACT.add(frozenset(("torque_limiter", "countershaft")))      # limiter bore on the shaft
 EXPECTED_CONTACT |= {frozenset(p) for p in (("duct_hood", "chute"), ("duct_hood", "duct_pickup"),
                                             ("duct_pickup", "classifier"), ("duct_fines", "classifier"),
-                                            ("duct_fines", "fan"))}
+                                            ("duct_fines", "dust_collector"), ("duct_clean", "dust_collector"),
+                                            ("duct_clean", "fan"))}
 EXPECTED_CONTACT |= {frozenset(p) for p in (("hoist_rope", "hoist_drum"), ("hoist_rope", "hoist_sheave"),
                                             ("hoist_drum", "hoist_jib"), ("hoist_sheave", "hoist_jib"))}
 EXPECTED_CONTACT.add(frozenset(("torque_limiter", "driven_sprocket")))   # facings clamp the sprocket
@@ -869,10 +892,13 @@ for a_, b_, label in (("duct_hood", "chute", "pickup hood seats on the chute out
                       ("duct_hood", "duct_pickup", "pickup duct leaves the hood"),
                       ("duct_pickup", "classifier", "pickup duct reaches the classifier inlet"),
                       ("duct_fines", "classifier", "fines duct leaves the classifier top"),
-                      ("duct_fines", "fan", "fines duct reaches the fan inlet")):
+                      ("duct_fines", "dust_collector", "fines duct reaches the cyclone inlet"),
+                      ("duct_clean", "dust_collector", "clean-air duct leaves the filter"),
+                      ("duct_clean", "fan", "clean-air duct reaches the fan inlet")):
     d = parts[a_].distance_to(parts[b_])
     checks.append((label, d < 0.5, f"{d:.3f} mm"))
-for label, pts, bound in (("pickup duct route", PICKUP, 4.0), ("fines duct route", FINES, 2.5)):
+for label, pts, bound in (("pickup duct route", PICKUP, 4.0), ("fines duct route", FINES, 2.5),
+                          ("clean-air duct route", CLEAN, 6.0)):
     Lr = route_length(pts)
     checks.append((f"{label} inside its pressure drop bound", Lr <= bound, f"{Lr:.2f} m against {bound} m"))
 

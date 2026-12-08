@@ -1,0 +1,37 @@
+{
+ "script": "C1_classifier_trajectories",
+ "section": "R",
+ "title": "Zigzag classifier particle trajectories",
+ "checks": [
+  {
+   "label": "validation case run before the design, as planned",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "simulated cut within 0.2 of u of the measured band",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "design: bundle recovery above 0.9 however hovering is counted",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  }
+ ]
+}

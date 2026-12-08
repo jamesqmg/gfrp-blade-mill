@@ -5,10 +5,10 @@
  "checks": [
   {
    "label": "motor is the smallest standard rating above demand",
-   "value": 7.5,
-   "allowable": 6.611111111111111,
+   "value": 11.0,
+   "allowable": 9.9,
    "higher_is_better": true,
-   "ratio": 1.134453781512605,
+   "ratio": 1.1111111111111112,
    "unit": "kW",
    "note": "",
    "ok": true

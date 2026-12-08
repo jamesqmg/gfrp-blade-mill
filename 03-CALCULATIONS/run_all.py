@@ -38,9 +38,9 @@ P = json.loads((ROOT / "02-SPEC" / "params.json").read_text())
 
 # (paper section, title, [scripts]). Order is the paper's, which is the power flow.
 STAGES = [
-    ("A", "Design Inputs and Power Budget", ["design_inputs"]),
+    ("A", "Design Inputs and Power Budget", ["design_inputs", "power_envelope"]),
     ("B", "V-Belt Drive, Motor to Rotor", ["v_belt"]),
-    ("C", "Flat Belt Drive, Line Shaft to Classifier Fan", ["flat_belt", "classifier_duct"]),
+    ("C", "Flat Belt Drive, Line Shaft to Classifier Fan", ["classifier_lineup", "classifier_partition", "flat_belt", "classifier_duct"]),
     ("D", "Pulley and Sheave Bodies", ["pulleys", "flat_pulleys"]),
     ("E", "Roller Chain Drive, Line Shaft to Countershaft", ["chain"]),
     ("F", "Spur Gear Drive, Auger Shaft to Feed Rolls", ["spur_gear", "nip_contact"]),
@@ -57,7 +57,7 @@ STAGES = [
     ("N", "Centrifugal Clutch", ["clutch"]),
     ("O", "Band Brake", ["brake"]),
     ("P", "Flywheel", ["flywheel"]),
-    ("Q", "Chamber Mounting", ["chamber_mount"]),
+    ("Q", "Chamber Mounting and Containment", ["chamber_mount", "containment"]),
 ]
 # H1, R1, G1 and M2 added 2026-09-26 when the five-study cap was lifted. R1 and
 # G1 are the slow ones, about 15 and 20 minutes on this machine.
@@ -65,8 +65,10 @@ STUDY_STAGE = ("R", "Studies: solver validation, then S1 to S4, H1, R1, G1, M2, 
                ["S0_validation", "S0b_frame_validation", "S1_rotor_shaft", "S2_hammer",
                 "S3_chamber_wall", "S4_frame", "H1_frame_response", "R1_rotor_disc",
                 "G1_spur_tooth", "M2_shaft_critical_speeds", "K1_keyway", "K1_zoom", "P1_flat_pulley", "B1_transmission_shafts",
-                "J1_hoist_jib", "T1_brake_drum", "L1_frame_buckling"])
-MODULES = {"_gear_blank", "_min_load", "_checks"}   # imported by other scripts, print nothing on their own
+                "J1_hoist_jib", "T1_brake_drum", "L1_frame_buckling",
+                "C1_classifier_trajectories"])
+MODULES = {"_gear_blank", "_min_load", "_checks", "_classifier_model", "_classifier_population",
+           "_classifier_trajectory"}   # imported by other scripts, print nothing on their own
 
 GATE = re.compile(r"^ {2,4}(PASS|FAIL)\b|->\s*(PASS|FAIL)\b")
 

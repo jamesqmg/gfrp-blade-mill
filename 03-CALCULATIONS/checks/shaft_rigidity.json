@@ -5,30 +5,30 @@
  "checks": [
   {
    "label": "torsion within 1 deg per 20d",
-   "value": 0.011585028001165934,
+   "value": 0.0169875791427416,
    "allowable": 0.35555555555555557,
    "higher_is_better": false,
-   "ratio": 30.69095348925975,
+   "ratio": 20.930325184532034,
    "unit": "deg",
    "note": "Khurmi, sheave to rotor length",
    "ok": true
   },
   {
    "label": "bearing slopes within 1.75 mrad",
-   "value": 0.7370105261652726,
+   "value": 0.9829516675734901,
    "allowable": 1.75,
    "higher_is_better": false,
-   "ratio": 2.374457267395347,
+   "ratio": 1.7803520332999097,
    "unit": "mrad",
    "note": "limit outside lecture and Khurmi",
    "ok": true
   },
   {
    "label": "mid-span deflection within L/3000",
-   "value": 0.011836327297820247,
+   "value": 0.01605035872940764,
    "allowable": 0.13333333333333333,
    "higher_is_better": false,
-   "ratio": 11.264755525802984,
+   "ratio": 8.307187121558758,
    "unit": "mm",
    "note": "machinery rule of thumb, declared",
    "ok": true

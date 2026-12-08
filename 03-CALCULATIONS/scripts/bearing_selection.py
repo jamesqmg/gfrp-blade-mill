@@ -53,13 +53,21 @@ CATALOGUE = {
     "6409": {"C0_kN": 44.0, "C_kN": 60.0, "series": "heavy (400)"},
 }
 
+# RATINGS, 2026-12-02. The lecture table's C for these sizes is an older, lower
+# figure; the selection and the life use the maker's current rating, NTN CAT.
+# 2203/E (_min_load.py), the same source already used for the minimum load. The
+# life on the lecture's C is printed beside it.
+
 # Necessary minimum load, OUTSIDE the lecture and Khurmi, now CITED: NTN CAT.
 # 2203/E section 8.4, 0.023 C0r on NTN's own C0r (_min_load.py). Replaced the
 # uncited 0.01C on 2026-09-16, OPEN-QUESTIONS 15. It is more than twice as severe.
 import sys as _sys, pathlib as _pl
 _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
-from _min_load import min_load_N, preloaded  # noqa: E402
+from _min_load import NTN, min_load_N, preloaded  # noqa: E402
 from _checks import check, check_true, gate                      # noqa: E402
+LECTURE_C = {k: v["C_kN"] for k, v in CATALOGUE.items()}
+for _k, _b in CATALOGUE.items():
+    _b["C_kN"], _b["C0_kN"] = NTN[_k][3], NTN[_k][4]
 
 
 def rule(t: str) -> None:
@@ -184,6 +192,8 @@ rule("6. CHECKS")
 c_a = CATALOGUE[pick_a]["C_kN"] * 1000
 lh_a = life_hours(c_a, w_a)
 back = C_required(w_a, lh_a)
+print(f"  On the lecture table's C = {LECTURE_C[pick_a]} kN the same bearing gives "
+      f"{life_hours(LECTURE_C[pick_a] * 1000, w_a):,.0f} h.")
 print(f"  Round trip: C -> life -> C must return the rating.")
 print(f"    {c_a / 1000:.1f} kN -> {lh_a:,.0f} h -> {back / 1000:.1f} kN  "
       f"-> {'PASS' if abs(back - c_a) < 1.0 else 'FAIL'}")
@@ -231,6 +241,27 @@ checks = [
 ]
 for label, ok in checks:
     check_true(label, ok)
+
+# ── 6c. Preloads, specified 2026-12-02 ───────────────────────────
+rule("6c. PRELOAD METHOD AND L10 WITH IT")
+print("  A wave spring washer against the FLOATING bearing's outer ring (NTN 8.3.1).")
+print("  Force F = k d (SKF, Rolling bearings in electric motors and generators, PUB 54/P7")
+print("  13459, 2013, pp. 49-50; F kN, d mm; k 0.005 to 0.01 quiet running, 0.02 against false")
+print("  brinelling). k = 0.01 is taken. An axial spring load keeps the balls loaded; it is")
+print("  compared with the radial minimum load, not claimed equal to it.")
+K_PRE, E_AX, X_AX, Y_AX = 0.01, 0.21, 0.56, 2.0      # X, Y: deep groove ball, Fa/C0r about 0.02
+F_PRE = K_PRE * BORE * 1000
+print(f"  F = {K_PRE} x {BORE} = {F_PRE:.0f} N; minimum load 0.023 C0r (6209) = {min_load_N('6209'):.0f} N\n")
+print(f"    {'bearing':<18}{'Fr N':>7}{'Fa N':>6}{'P N':>7}{'rev/min':>8}{'L10 h':>12}")
+life_pre = {}
+for name, fr, rpm in (("rotor B", W_B_RUN, N_RPM), ("auger shaft B", 437.0, 90), ("auger tail", 49.0, 90)):
+    w = fr * KS
+    p_eq = X_AX * w + Y_AX * F_PRE if F_PRE / w > E_AX else w
+    p_eq = max(p_eq, w)
+    life_pre[name] = (NTN["6209"][3] * 1000 / p_eq) ** K_BALL * 1e6 / (60 * rpm)
+    print(f"    {name:<18}{fr:>7.0f}{F_PRE:>6.0f}{p_eq:>7.0f}{rpm:>8}{life_pre[name]:>12,.0f}")
+check("preloaded bearings reach the life target", min(life_pre.values()), LH_TARGET,
+      higher_is_better=True, unit="h", note="6209, NTN rating")
 
 # ── 7. Publishes ────────────────────────────────────────────────────────────
 rule("7. PUBLISHES TO params.json")

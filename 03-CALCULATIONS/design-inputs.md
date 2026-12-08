@@ -112,7 +112,7 @@ Both unblock `spur-gear.md`.
 | Pivot pin diameter | 16 mm | Machine-level, shared by discs, hammers and bushing |
 
 **The length is not a free choice, and getting it wrong was the one real error
-this session caught.** The hammer hangs from a 130 mm pin circle and its tip must
+this check caught.** The hammer hangs from a 130 mm pin circle and its tip must
 reach the 250 mm swing radius, so with the pivot hole 15 mm in from the end the
 bar is `250 - 130 + 15 = 135` mm.
 

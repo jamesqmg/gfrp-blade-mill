@@ -62,8 +62,9 @@ print("=" * 78)
 e_s = E_SPEC_KJ_PER_KG / 3.6                                         # A.1, kWh/t
 P_g = THROUGHPUT_T_PER_H * e_s                                       # A.2
 P_total = P_g + P_AUX                                                # A.3
-P_motor = min(k for k in STANDARD_MOTORS_KW if k >= P_total)
-margin = (P_motor - P_total) / P_motor                               # A.4
+P_demand = spec("power.design_demand_kW")      # with no-load losses, power_envelope.py
+P_motor = min(k for k in STANDARD_MOTORS_KW if k >= P_demand)
+margin = (P_motor - P_demand) / P_motor                              # A.4
 T_m = P_motor * 1000 * 60 / (2 * math.pi * N_MOTOR)                  # A.5
 peak_idle = P_PEAK_VA / P_IDLE_VA                                    # A.6
 mean_lo = ETA_LOW / (1 - ETA_LOW) * P_BASIC_VA                       # A.7, A.8
@@ -88,8 +89,8 @@ print()
 
 print("CHECKS")
 print("-" * 78)
-check("motor is the smallest standard rating above demand", P_motor >= P_total, f"{P_motor}", f"{P_total:.2f}")
-record_margin("motor is the smallest standard rating above demand", P_motor, P_total, True, "kW")
+check("motor is the smallest standard rating above demand", P_motor >= P_demand, f"{P_motor}", f"{P_demand:.2f}")
+record_margin("motor is the smallest standard rating above demand", P_motor, P_demand, True, "kW")
 check("tip speed inside the 76 to 117 m/s hammer mill band", 76 <= v_tip <= 117, f"{v_tip:.2f}", "117")
 check("peak to mean is below peak to idle, as it must be", peak_mean < peak_idle, f"{peak_mean:.2f}", f"{peak_idle:.2f}")
 

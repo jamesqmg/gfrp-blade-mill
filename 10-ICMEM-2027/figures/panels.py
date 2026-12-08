@@ -30,7 +30,7 @@ for p in (PROJ / "_assets", PROJ / "03-CALCULATIONS" / "scripts", PROJ / "05-CAD
 INK, SUB, ACCENT = "#1f2328", "#57606a", "#a8452a"
 STEEL = {"300": "#b7cde0", "500": "#5f8fb4", "700": "#2c6e8f", "900": "#173b52"}
 OCHRE, OCHRE_PALE = "#a8741f", "#e9d6b4"
-SMALL = 6.5   # pt, the smallest text any panel prints
+SMALL = 8     # pt, the smallest text any panel prints (James, 8 Dec: 8 pt or more)
 
 
 def harvest(path, stop):
@@ -61,12 +61,11 @@ def length_efficiency(ax):
     t3 = harvest(MSE / "t3_liberation.py", "# ── figure T3a")
     L, eta = np.logspace(-2.3, 1.3, 400), t3["eta_len"]
     lo, mid, hi = t3["lc_lo"], t3["lc_mid"], t3["lc_hi"]
-    cut, screen = t3["CUT_UM"] / 1000, t3["SCREEN_MM"]
+    screen = t3["SCREEN_MM"]
     ax.fill_between(L, eta(L, hi), eta(L, lo), color=STEEL["300"], lw=0)
     ax.plot(L, eta(L, mid), color=STEEL["900"], lw=1.1)
     # labels sit LEFT of their line, where the curve is clear of them
-    for x, y, style, colour, text in ((cut, 0.16, "-", OCHRE, f"cut {cut * 1000:.0f} µm"),
-                                      (mid, 0.60, ":", ACCENT, f"$l_c$ {mid:.2f} mm"),
+    for x, y, style, colour, text in ((mid, 0.60, ":", ACCENT, f"$l_c$ {mid:.2f} mm"),
                                       (screen, 0.06, "--", STEEL["700"], f"screen {screen:.0f} mm")):
         ax.axvline(x, color=colour, lw=0.9, ls=style)
         ax.text(x / 1.12, y, text, rotation=90, fontsize=SMALL, color=colour, va="bottom",
@@ -102,7 +101,7 @@ def hammer_life(ax):
         colour = OCHRE if r[0] == best[0] else (STEEL["500"] if r[4] else STEEL["300"])
         ax.barh(n, r[5], color=colour, height=0.66, lw=0)
         ax.text(r[5] + 0.06, n, f"{r[5]:.1f}", va="center", fontsize=SMALL)
-    ax.set_yticks(range(len(rows)), [r[0] for r in sorted(rows, key=lambda r: r[5])],
+    ax.set_yticks(range(len(rows)), [r[0].replace("(now)", "(checks)") for r in sorted(rows, key=lambda r: r[5])],
                   fontsize=SMALL)
     ax.tick_params(axis="y", length=0)
     ax.axvline(1, color=INK, lw=0.6)
@@ -142,15 +141,15 @@ def inventory(ax):
     ax.text(pipe / 1.5, 2, f"{pipe:,.0f} t", va="center", ha="right", fontsize=SMALL)
     ax.annotate("", (lo, 0.5), (mill, 0.5), arrowprops=dict(arrowstyle="<->", color=SUB, lw=0.6,
                                                              shrinkA=0, shrinkB=0))
-    ax.text((mill * lo) ** 0.5, 0.58, f"{lo / mill:.0f} to {hi / mill:.0f} mill-years", ha="center",
-            va="bottom", fontsize=SMALL, color=SUB, style="italic")
+    ax.text((mill * lo) ** 0.5, 0.36, f"{lo / mill:.0f} to {hi / mill:.0f} mill-years", ha="center",
+            va="top", fontsize=SMALL, color=SUB, style="italic")
     ax.set_yticks([0, 1, 2], ["one mill,\none year", "standing\nfleet", "pipeline,\n10% built"],
                   fontsize=SMALL)
     ax.tick_params(axis="y", length=0)
     ax.set_ylim(-0.6, 2.6)
     ax.set_xscale("log")
     ax.set_xlim(150, 2e6)
-    ax.set_xlabel("blade composite, t")
+    ax.set_xlabel("blade mass, t")
     label(ax, "b", x=-0.05)
 
 
@@ -178,81 +177,65 @@ def blade_flow(ax):
     ax.set_ylim(10, 1e5)
     ax.set_xlim(2020, 2075)
     ax.set_xlabel("year")
-    ax.set_ylabel("blade composite, t/yr")
+    ax.set_ylabel("blade mass, t/yr")
     sec = ax.secondary_yaxis("right", functions=(lambda t: t / per_mill, lambda m: m * per_mill))
     sec.set_ylabel("mills needed")
-    label(ax, "c")
-
-
-def _t5():
-    """Samples saved by t5_grinding_energy.py (it needs pymc; the figure does not)."""
-    return np.load(MSE / "out" / "T5_samples.npz")
+    label(ax, "c", x=-0.12)
 
 
 def grinding_energy(ax):
-    s = _t5()
-    bins = np.linspace(20, 140, 121)
-    for key, colour, alpha, text in (("boot", STEEL["900"], 0.25, "bootstrap, mean of 8 runs"),
-                                     ("mean_cell", STEEL["500"], 0.25, "Bayesian, cell mean"),
-                                     ("new_fab", OCHRE, 0.2, "Bayesian, a new fabric")):
-        h, _ = np.histogram(s[key], bins, density=True)
-        ax.fill_between(bins[:-1], h, step="post", color=colour, alpha=alpha, lw=0)
-        ax.step(bins[:-1], h, where="post", color=colour, lw=0.9, label=text)
-    ax.axvline(float(s["e_design"]), color=SUB, lw=0.9, ls="--")
-    ax.axvline(float(s["e_motor"]), color=ACCENT, lw=1.0)
-    top = ax.get_ylim()[1]
-    ax.text(float(s["e_design"]) + 1.5, top * 0.55, f"design\n{float(s['e_design']):.0f}", fontsize=SMALL,
-            color=SUB, va="bottom")
-    ax.text(float(s["e_motor"]) + 1.5, top * 0.55, f"motor\n{float(s['e_motor']):.0f}", fontsize=SMALL,
-            color=ACCENT, va="bottom")
-    ax.set_xlim(20, 140)
-    ax.set_ylim(bottom=0)
+    """Cheng et al.'s means and error bars (read from their chart) against the design value and
+    what the motor covers (03-CALCULATIONS/scripts/power_envelope.py)."""
+    for y, (name, mean, top) in enumerate((("BIAX", 69, 81), ("TRIAX", 74, 86))):
+        ax.errorbar(mean, y, xerr=top - mean, color=STEEL["900"], marker="o", ms=3.5, capsize=2,
+                    lw=0.9)
+        ax.text(mean - (top - mean) - 1.5, y, name, ha="right", va="center", fontsize=SMALL)
+    for x, colour, ls, text in ((83, SUB, "--", "design\n83"),
+                                (102, ACCENT, "-", "motor, still\nair: 102"),
+                                (138, ACCENT, ":", "motor,\ns = 0.5: 138"),
+                                (141, OCHRE, "-.", "trend\nillustration: 141")):
+        ax.axvline(x, color=colour, lw=0.9, ls=ls)
+        ha = "right" if x == 138 else "left"
+        ax.text(x + (-1 if ha == "right" else 1), 1.75, text, fontsize=SMALL, color=colour,
+                va="top", ha=ha, linespacing=1.1)
+    ax.set_xlim(40, 165)
+    ax.set_ylim(-0.4, 1.85)
     ax.set_yticks([])
-    ax.legend(loc="upper right", frameon=False, fontsize=SMALL, handlelength=1.2, borderaxespad=0.2)
-    ax.set_xlabel("specific energy at 6 mm and 60 kg/h, kJ/kg")
-    ax.set_ylabel("probability density")
-    label(ax, "d")
-
-
-def motor_exceedance(ax):
-    s = _t5()
-    motor = float(s["motor_kw"])
-    for key, colour, text, side in (("power6", STEEL["900"], "6 mm screen", 1),
-                                    ("power8", OCHRE, "8 mm, this mill", -1)):
-        p = np.sort(s[key])
-        exceed = 1 - np.arange(p.size) / p.size
-        ax.plot(p, exceed, color=colour, lw=1.1, label=text)
-        at = float(np.mean(s[key] > motor))
-        ax.plot(motor, at, "o", ms=3, color=colour, zorder=5)
-        ax.text(motor + 0.3 * side, at, f"{at * 100:.1f}%", fontsize=SMALL, color=colour,
-                va="center", ha="left" if side > 0 else "right")
-    ax.axvline(motor, color=ACCENT, lw=1.0)
-    ax.set_yscale("log")
-    ax.set_ylim(1e-3, 1)
-    ax.set_xlim(3, 14)
-    ax.legend(loc="lower left", frameon=False, fontsize=SMALL, handlelength=1.2, borderaxespad=0.2)
-    ax.set_xlabel("mill power, kW")
-    ax.set_ylabel("probability of exceeding")
-    label(ax, "e")
+    ax.set_xlabel("net specific energy, kJ/kg")
+    label(ax, "d", x=-0.01)
 
 
 # ── Fig. 6: three results of the arrangement ─────────────────────────────────────────
 def bearing_minimum_load(ax):
-    b = harvest(REP / "fig_bearing_life.py", "fig = plt.figure(figsize=(7.0, 5.7))")
-    names, run = list(b["CATALOGUE"]), b["W_B_RUN"]
-    for i, name in enumerate(names):
-        m = b["min_load_N"](name)
-        chosen = name == b["PICK_B"]
+    """NTN's minimum load for each 45 mm bearing (_min_load.py) against rotor bearing B's running
+    load (params.json). The course report's script still checks itself on the older rating."""
+    import _min_load
+    P = json.loads((PROJ / "02-SPEC" / "params.json").read_text())
+    W = _find(P, "bearing_B_radial_load_N")["running_N"]
+    for i, name in enumerate(("6209", "6309", "6409")):
+        m = _min_load.min_load_N(name)
+        chosen = name == "6209"
         ax.barh(i, m, height=0.56, color=STEEL["700"] if chosen else STEEL["300"], lw=0)
-        ax.text(m + 25, i, f"{run / m:.2f}x", va="center", fontsize=SMALL,
-                color=INK if chosen else SUB)
-    ax.axvline(run, color=ACCENT, lw=1.0)
-    ax.text(run + 25, -0.5, f"running {run:.0f} N", color=ACCENT, fontsize=SMALL, va="center")
-    ax.set_yticks(range(len(names)), [f"{n} {b['CATALOGUE'][n]['series']}" for n in names])
-    ax.set_ylim(len(names) - 0.4, -0.6)
-    ax.set_xlim(0, 1500)
+        ax.text(max(m, W + 10 if chosen else m) + 25, i, f"{W / m:.2f}x", va="center", fontsize=SMALL, color=INK if chosen else SUB)
+    ax.axvline(W, color=ACCENT, lw=1.0)
+    ax.text(W + 25, 2.45, f"running\n{W:.0f} N", color=ACCENT, fontsize=SMALL, va="bottom")
+    ax.set_yticks(range(3), ["6209 light", "6309 medium", "6409 heavy"])
+    ax.set_ylim(2.6, -0.6)
+    ax.set_xlim(0, 1400)
     ax.set_xlabel("minimum load needed, N")
     label(ax, "a", x=-0.05)
+
+
+def _find(node, key):
+    if isinstance(node, dict):
+        if key in node:
+            v = node[key]
+            return v if "running_N" in v else v["value"]
+        for child in node.values():
+            found = _find(child, key)
+            if found is not None:
+                return found
+    return None
 
 
 def clutch_capacity(ax):
@@ -289,7 +272,7 @@ def chain_selection(ax):
     ax.axvline(ours["rpm"], color=SUB, lw=0.5, ls=(0, (3, 2)))
     ax.plot(ours["rpm"], ours["hp"], "o", ms=4, color=ACCENT, zorder=5)
     ax.annotate(f"this design\n{ours['hp']:g} hp, {ch['selects'](ours)}", (ours["rpm"], ours["hp"]),
-                xytext=(5, -5), textcoords="offset points", ha="left", va="top", fontsize=SMALL,
+                xytext=(-4, -8), textcoords="offset points", ha="right", va="top", fontsize=SMALL,
                 color=ACCENT)
     ax.set_xscale("log")
     ax.set_yscale("log")
@@ -308,9 +291,15 @@ def fe_field(fig, ax, stem, letter):
     view_file = STU / f"{stem}.view.json"
     view = json.loads(view_file.read_text()) if view_file.exists() else {}
     field = m.cell_data_dict["von Mises"]["tetra"]
-    sm, vmax, _ = _fea.draw_field(ax, m.points, m.cells_dict["tetra"], field,
-                                  view.get("to_machine", _fea.MACHINE),
-                                  view.get("eye", (1.0, -1.0, 1.0)))
+    turn = np.asarray(view.get("to_machine", _fea.MACHINE), float)
+    eye = view.get("eye", (1.0, -1.0, 1.0))
+    sm, vmax, _ = _fea.draw_field(ax, m.points, m.cells_dict["tetra"], field, turn, eye)
+    # where the element peak lies, in draw_field's own projection (it may be on a hidden face)
+    screen = m.points @ turn.T
+    screen = (screen - screen.mean(axis=0)) @ _fea.camera(eye).T
+    peak = screen[m.cells_dict["tetra"][field.argmax()]].mean(axis=0)
+    ax.plot(peak[0], peak[1], "x", ms=5, mew=1.8, color="white", clip_on=False, zorder=9)
+    ax.plot(peak[0], peak[1], "x", ms=4.5, mew=0.9, color=INK, clip_on=False, zorder=10)
     bar = fig.colorbar(sm, ax=ax, shrink=0.78, pad=0.03, aspect=16)
     bar.ax.tick_params(labelsize=SMALL, length=2, width=0.4)
     bar.outline.set_linewidth(0.4)
@@ -328,29 +317,25 @@ def _t6():
 def pair_errors(ax):
     t6 = _t6()
     err = np.expm1(t6["e"]) * 100
-    band = np.expm1(t6["results"]["study"]["pi95"]) * 100
     order = np.argsort(err)
     names = [t6["PAIRS"][k][1].replace("Lame", "Lamé").replace("rho v^2", "ρv²") for k in order]
     y = np.arange(err.size)
-    ax.axvspan(-band, band, color="#e3ebf2", lw=0)
     ax.axvline(0, color=INK, lw=0.6)
     for yi, k in zip(y, order):
         design = t6["kind"][k] == "study"
         colour = ACCENT if design else STEEL["700"]
         ax.plot([0, err[k]], [yi, yi], color="#9aa3ad", lw=0.6)
         ax.plot(err[k], yi, "s" if design else "o", ms=3.2, color=colour, mec=INK, mew=0.3)
-    ax.set_yticks(y, names, fontsize=SMALL)
+    ax.set_yticks(y, names, fontsize=8)
     ax.tick_params(axis="y", length=0)
     ax.set_ylim(-0.7, err.size - 0.3)
     ax.set_xlim(-7.5, 7.5)
-    ax.text(band - 0.2, err.size - 1.2, f"next part, 95%:\n±{band:.1f}%", ha="right", va="top",
-            fontsize=SMALL, color=STEEL["700"])
     ax.plot([], [], "s", ms=3.2, color=ACCENT, mec=INK, mew=0.3, ls="", label="design part")
     ax.plot([], [], "o", ms=3.2, color=STEEL["700"], mec=INK, mew=0.3, ls="", label="solver check")
-    ax.legend(loc="lower right", frameon=False, fontsize=SMALL, handletextpad=0.3,
+    ax.legend(loc="lower right", frameon=False, fontsize=8, handletextpad=0.3,
               borderaxespad=0.2, bbox_to_anchor=(1.0, 0.06))
     ax.set_xlabel("finite element / hand − 1, %")
-    label(ax, "a", x=-0.02)
+    ax.tick_params(labelsize=8)
 
 
 def bias_scatter(ax):
@@ -385,11 +370,11 @@ def bias_scatter(ax):
 def drive_map(ax):
     d = harvest(REP / "fig_drivetrain_map.py", "ps.apply(box=False)")
     st = {k: (name, rpm, tq, pw) for k, name, _, _, rpm, tq, pw, _ in d["STATIONS"]}
-    bw, bh, gap = 0.86, 0.54, 0.46
-    rows = {"rotor": 1.40, "fan": 0.80, "cs": 0.20}
-    trunk = 1.08
+    bw, bh, gap = 0.86, 0.58, 0.60
+    rows = {"rotor": 1.48, "fan": 0.84, "cs": 0.20}
+    trunk = 1.10
     col = [trunk + 0.42 + i * (bw + gap) for i in range(4)]
-    place = {"motor": (0.02, 0.80), "rotor": (col[0], 1.40), "fan": (col[0], 0.80),
+    place = {"motor": (0.02, 0.84), "rotor": (col[0], 1.48), "fan": (col[0], 0.84),
              "cs": (col[0], 0.20), "auger": (col[1], 0.20), "rollA": (col[2], 0.20),
              "rollB": (col[3], 0.20)}
 
@@ -399,10 +384,10 @@ def drive_map(ax):
         edge = ACCENT if key == "motor" else INK
         ax.add_patch(Rectangle((x, y), bw, bh, fc="white", ec=edge, lw=0.9 if key == "motor" else 0.7))
         ax.text(x + bw / 2, y + bh - 0.06, name.title(),
-                ha="center", va="top", fontsize=7, color=edge, fontweight="bold")
-        ax.text(x + bw / 2, y + bh - 0.19, f"{rpm:,.0f} rev/min\n{tq:,.2f} N·m", ha="center",
+                ha="center", va="top", fontsize=8, color=edge, fontweight="bold")
+        ax.text(x + bw / 2, y + bh - 0.17, f"{rpm:,.0f} rev/min\n{tq:,.2f} N·m", ha="center",
                 va="top", fontsize=SMALL, color=INK, linespacing=1.15)
-        ax.text(x + bw / 2, y + 0.03, f"{pw:.2f} kW", ha="center", va="bottom", fontsize=SMALL,
+        ax.text(x + bw / 2, y + 0.015, f"{pw:.2f} kW", ha="center", va="bottom", fontsize=SMALL,
                 color=STEEL["700"])
 
     def arrow(x0, x1, y, name, ratio):
@@ -424,9 +409,9 @@ def drive_map(ax):
     used = sum(st[k][3] for k in ("rotor", "fan", "cs"))
     ax.text(col[1], 1.15, "Speed rises once and falls four times. The branches never rejoin:\n"
             f"{st['rotor'][3]:.2f} + {st['fan'][3]:.2f} + {st['cs'][3]:.2f} = {used:.2f} kW "
-            f"drawn of {st['motor'][3]:.2f} rated.", fontsize=7, color=INK, va="center",
+            f"before no-load power, of {st['motor'][3]:.2f} rated.", fontsize=8, color=INK, va="center",
             linespacing=1.3)
     ax.set_xlim(0, col[3] + bw + 0.02)
-    ax.set_ylim(0.15, 1.95)
+    ax.set_ylim(0.15, 2.07)
     ax.set_aspect("equal")
     ax.set_axis_off()

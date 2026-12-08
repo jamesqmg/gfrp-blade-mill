@@ -1,5 +1,8 @@
 """Flat belt drive, motor to classifier fan.  Element 14, lecture 1.
 
+PART A (the classifier) SUPERSEDED 2026-12-02 by classifier_partition.py:
+the fibre leaves as heavy bundles, not as carried filaments (DECISIONS, K2).
+
 THE LAST OF THE FOURTEEN. Written 2026-09-09.
 
 WHAT UNBLOCKED IT. `SPRINT-PLAN.md` recorded this element as blocked on
@@ -442,13 +445,10 @@ for label, ok in checks:
         fact(label, ok)
 print()
 print("  FOR params.json:")
+print("    classifier.* : PART A IS SUPERSEDED 2026-12-02 by classifier_partition.py")
+print("    (DECISIONS). Its numbers above stay as the record of the first")
+print("    pass; the belt below is unchanged, sized on the SPEC 37 1.1 kW allocation.")
 for k, v in (
-        ("classifier.cut_size_um", f"{CUT_PUBLISHED:.0f}"),
-        ("classifier.classifying_velocity_m_s", f"{v_air:.4f}"),
-        ("classifier.throat_diameter_mm", f"{d_loading*1000:.0f}"),
-        ("classifier.throat_area_m2", f"{a_loading:.4f}"),
-        ("classifier.air_flow_m3_s", f"{q_req:.4f}"),
-        ("classifier.fan_power_derived_kW", f"{p_fan_derived/1000:.3f}"),
         ("drives.flat_belt.design_power_W", f"{P_DESIGN:.0f}"),
         ("drives.flat_belt.driver_pulley_mm", f"{D_DR}"),
         ("drives.flat_belt.driven_pulley_mm", f"{D_DN}"),

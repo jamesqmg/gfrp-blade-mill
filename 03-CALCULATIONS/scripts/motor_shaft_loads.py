@@ -18,8 +18,8 @@ MATERIAL: a manufacturer's permissible radial thrust table.
    the extension (column L), the conservative end, because the sheave's belt line
    on the extension is a layout position rather than a published one.
 
-2. NON-DRIVE END. The catalogue gives this extension's dimensions, 28j6 x 60,
-   and no permissible load. So the 28 mm stub is checked as a shaft by Khurmi
+2. NON-DRIVE END. The catalogue gives this extension's dimensions, 42k6 x 110,
+   and no permissible load. So the 42 mm stub is checked as a shaft by Khurmi
    Art. 14.10 (combined bending and torsion, Table 14.2 shock factors) at its
    shoulder, and the bearing's acceptance of the load is written as a
    requirement on the motor order rather than claimed.
@@ -58,7 +58,7 @@ speed_factor = (N_TABLE / N_MOTOR) ** (1 / 3)
 print(f"  catalogue: {CAT['value']}")
 print(f"  speed correction (L = (C/P)^3, lecture 10): (1470 / {N_MOTOR:.0f})^(1/3) = {speed_factor:.4f}")
 print()
-print("  1. DRIVE END, main V-belt, WEG Tables 14.1 and 14.2, 4 pole, frame 132")
+print("  1. DRIVE END, main V-belt, WEG Tables 14.1 and 14.2, 4 pole, frame 160")
 print(f"  {'basis':<22}{'table kN':>10}{'at 1760':>10}{'design N':>10}{'margin':>8}{'running':>10}")
 checks = []
 for life, cols in (("L10 20,000 h", TAB["L10_20000h"]), ("L10 40,000 h", TAB["L10_40000h"])):
@@ -67,15 +67,19 @@ for life, cols in (("L10 20,000 h", TAB["L10_20000h"]), ("L10 40,000 h", TAB["L1
         m_design, m_run = allow / F_DE, allow / (F_DE / OVERLOAD)
         print(f"  {life + ', ' + where.replace('at_L_half', 'L/2').replace('at_L', 'L'):<22}"
               f"{cols[where]:>10.1f}{allow:>10.0f}{F_DE:>10.1f}{m_design:>7.2f}x{m_run:>9.2f}x")
-de_margin = TAB["L10_20000h"]["at_L"] * 1000 * speed_factor / F_DE
-checks.append(("drive end: design pull inside the 20,000 h rating at the shaft tip", de_margin >= 1.0))
-print("  Read: the design pull (1.5x overload) is inside the 20,000 h rating even at the")
-print("  tip; running pull is inside the 40,000 h rating everywhere. The 40,000 h row at the")
-print("  tip is the only one the OVERLOADED pull does not clear, which is a life statement,")
-print("  not a strength one.")
+# The sheave sits wholly on the extension, so its belt line is no further out than
+# (extension length - half the sheave face). Interpolate Table 14.1 there.
+EXT = CAT["shaft_de_mm"]["length"]
+X_BELT = EXT - val(P["vbelt"], "sheave_width_mm") / 2
+_T = TAB["L10_20000h"]
+ALLOW_X = _T["at_L_half"] + (_T["at_L"] - _T["at_L_half"]) * (X_BELT - EXT / 2) / (EXT / 2)
+de_margin = ALLOW_X * 1000 * speed_factor / F_DE
+print(f"  at the sheave's belt line, {X_BELT:.0f} mm from the shoulder: {ALLOW_X:.2f} kN table, "
+      f"{ALLOW_X * 1000 * speed_factor:.0f} N at 1760 against {F_DE:.0f} N, {de_margin:.2f}x")
+checks.append(("drive end: design pull inside the 20,000 h rating at the belt line", de_margin >= 1.0))
 print()
 
-print("  2. NON-DRIVE END, feed V-belt on the 28j6 x 60 extension, Khurmi Art. 14.10")
+print("  2. NON-DRIVE END, feed V-belt on the 42k6 x 110 extension, Khurmi Art. 14.10")
 arm = L_NDE / 2                                          # belt line at mid-extension
 M = F_NDE * arm                                          # N.mm
 T = T_NDE * 1000
@@ -87,18 +91,18 @@ print(f"  feed V-belt pull {F_NDE:.1f} N (1.5x overload) at the mid-extension, a
 print(f"  M = {M / 1000:.2f} N.m, T = {T_NDE:.2f} N.m, Km = {KM}, Kt = {KT}")
 print(f"  Te = sqrt((Km M)^2 + (Kt T)^2) = {Te / 1000:.2f} N.m")
 print(f"  tau = 16 Te / (pi d^3) = {tau:.1f} MPa against {TAU_ALLOW:.0f} MPa, {TAU_ALLOW / tau:.2f}x")
-checks.append(("non-drive end: 28 mm extension in combined bending and torsion", TAU_ALLOW / tau >= 1.0))
-print("  REQUIREMENT ON THE MOTOR ORDER, not a checked value: the maker confirms the 6207-ZZ")
+checks.append(("non-drive end: 42 mm extension in combined bending and torsion", TAU_ALLOW / tau >= 1.0))
+print(f"  REQUIREMENT ON THE MOTOR ORDER, not a checked value: the maker confirms the {CAT['bearing_nde']}")
 print(f"  non-drive-end bearing accepts {F_NDE:.0f} N at the extension. The catalogue does not tabulate it.")
 print()
-print("  CLOSES OPEN-QUESTIONS 46. The sheave on this extension must be bored 28 mm, not 38.")
+print(f"  The sheave on this extension is bored {D_NDE:.0f} mm.")
 print()
 for label, ok in checks:
     print(f"  {'PASS' if ok else 'FAIL'}  {label}")
 _MARGINS = {
-    "drive end: design pull inside the 20,000 h rating at the shaft tip":
-        (F_DE, TAB["L10_20000h"]["at_L"] * 1000 * speed_factor, False, "N", "WEG Table 14.1"),
-    "non-drive end: 28 mm extension in combined bending and torsion":
+    "drive end: design pull inside the 20,000 h rating at the belt line":
+        (F_DE, ALLOW_X * 1000 * speed_factor, False, "N", "WEG Table 14.1"),
+    "non-drive end: 42 mm extension in combined bending and torsion":
         (tau, TAU_ALLOW, False, "MPa"),
 }
 # Recorded silently, so the transcript above is unchanged. Only the labels in

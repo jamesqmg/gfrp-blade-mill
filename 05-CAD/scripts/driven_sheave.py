@@ -77,11 +77,12 @@ with BuildPart() as sheave:
     #     TANGENT to the bore cylinder at one point, which is a non-manifold
     #     edge and fails the validity gate even though it renders fine. The
     #     slot must pass THROUGH the bore void, not touch it.
+    v_no_key = sheave.part.volume      # measured before the keyway, for the cut check
     key_top = BORE / 2 + KEY_DEPTH
     with Locations((0, key_top / 2, FACE / 2)):
         Box(KEY_W, key_top, FACE * 2, mode=Mode.SUBTRACT)
 
-V_NO_KEY = 567_784.89          # measured before the keyway, for the cut check
+V_NO_KEY = v_no_key
 part = sheave.part
 if part.volume >= V_NO_KEY:
     raise RuntimeError(

@@ -45,6 +45,8 @@
   "duct_hood": "housing",
   "duct_pickup": "housing",
   "duct_fines": "housing",
+  "duct_clean": "housing",
+  "dust_collector": "housing",
   "hoist_jib": "hoist",
   "bearing_lineshaft_A": "bearing",
   "bearing_lineshaft_B": "bearing",

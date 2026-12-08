@@ -1,0 +1,97 @@
+{
+ "script": "classifier_partition",
+ "section": "C",
+ "title": "Zigzag classifier partition and fan duty",
+ "checks": [
+  {
+   "label": "Stokes limit, shape factor 3, reproduces 0.0785 m/s",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "Stokes limit reproduces the 0.2042 m/s resin grain",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "air speed at or above the 2 m/s industrial floor",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "solids loading at or below the zigzag limit",
+   "value": 1.111111111111111,
+   "allowable": 2.0,
+   "higher_is_better": false,
+   "ratio": 1.8000000000000003,
+   "unit": "kg/m3",
+   "note": "Kaas 2022",
+   "ok": true
+  },
+  {
+   "label": "specific throughput inside 5 to 15 t/(m2 h)",
+   "value": 10.0,
+   "allowable": 15.0,
+   "higher_is_better": false,
+   "ratio": 1.5,
+   "unit": "t/m2h",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "specific throughput above the band's floor",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "channel width no more than its depth",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "fan duty at 20 in. w.c. within the SPEC 37 allocation",
+   "value": 771.2775119617227,
+   "allowable": 1100.0,
+   "higher_is_better": false,
+   "ratio": 1.4262052023300678,
+   "unit": "W",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "composite recovery above 0.9 in every sensitivity case",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  }
+ ]
+}

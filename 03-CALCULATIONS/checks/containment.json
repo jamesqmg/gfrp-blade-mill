@@ -1,0 +1,107 @@
+{
+ "script": "containment",
+ "section": "Q",
+ "title": "Containment, hammer loss, dust and wear",
+ "checks": [
+  {
+   "label": "shoulder wall holds the 1546 J bound, worst model (plug, linear)",
+   "value": 1983.7440000000004,
+   "allowable": 1545.5888221922835,
+   "higher_is_better": true,
+   "ratio": 1.2834875430751576,
+   "unit": "J",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "bearing A static, design load plus F/2",
+   "value": 7713.219360801468,
+   "allowable": 45000.0,
+   "higher_is_better": false,
+   "ratio": 5.834139792353076,
+   "unit": "N",
+   "note": "6409 C0r",
+   "ok": true
+  },
+  {
+   "label": "bearing B static, design load plus F/2",
+   "value": 5288.319360801467,
+   "allowable": 20400.0,
+   "higher_is_better": false,
+   "ratio": 3.8575582539909794,
+   "unit": "N",
+   "note": "6209 C0r",
+   "ok": true
+  },
+  {
+   "label": "shaft bending, F L/4 plus the belt moment, against Re/1.5",
+   "value": 133.81403162521525,
+   "allowable": 433.3333333333333,
+   "higher_is_better": false,
+   "ratio": 3.2383250700270967,
+   "unit": "MPa",
+   "note": "42CrMo4 QT",
+   "ok": true
+  },
+  {
+   "label": "foundation anchors, M16 4.6, combined stress against proof",
+   "value": 61.457378809430175,
+   "allowable": 225.0,
+   "higher_is_better": false,
+   "ratio": 3.6610738101553304,
+   "unit": "MPa",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "a vibration trip separates running from a lost hammer",
+   "value": 3.1357274856917465,
+   "allowable": 2.0,
+   "higher_is_better": true,
+   "ratio": 1.5678637428458733,
+   "unit": "mm/s",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "collector drop inside the fan's 20 in. w.c. dust-system allowance",
+   "value": 2500.0,
+   "allowable": 4981.6,
+   "higher_is_better": false,
+   "ratio": 1.9926400000000002,
+   "unit": "Pa",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "fan at the worst dust-system drop inside its allowance",
+   "value": 0.771,
+   "allowable": 1.1,
+   "higher_is_better": false,
+   "ratio": 1.4267185473411155,
+   "unit": "kW",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "case-hardened core is stronger in tension than Fe E 400",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  },
+  {
+   "label": "hammer service material is specified",
+   "value": null,
+   "allowable": null,
+   "higher_is_better": null,
+   "ratio": null,
+   "unit": "",
+   "note": "",
+   "ok": true
+  }
+ ]
+}

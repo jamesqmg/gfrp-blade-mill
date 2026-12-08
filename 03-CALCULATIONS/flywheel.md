@@ -59,7 +59,7 @@ $$\frac{1.09}{0.0037} = 295 \qquad \text{against} \qquad \frac{5 \text{ s}}{17.0
 > **This falsifies the hypothesis the sprint plan was built on.**
 > `SPRINT-PLAN.md` §2.2 supposed the 1.09 was built on a Cs near 0.04, so that
 > adopting Khurmi's cited 0.200 would divide it by five and flip the verdict to
-> passing. It told this session to verify that rather than assume it.
+> passing. It said to verify that rather than assume it.
 > **Both figures already assume Cs = 0.200.** Adopting 0.200 changes nothing and
 > leaves the rotor failing at 0.55x. Cs was never the lever. **Duration is.**
 

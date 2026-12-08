@@ -25,20 +25,20 @@
   },
   {
    "label": "shoe footprint fits the sheave width",
-   "value": 36.43653478410079,
-   "allowable": 63.0,
+   "value": 53.428314395949265,
+   "allowable": 82.0,
    "higher_is_better": false,
-   "ratio": 1.7290337946047016,
+   "ratio": 1.5347667417001074,
    "unit": "mm",
    "note": "",
    "ok": true
   },
   {
    "label": "pressure under the material maximum",
-   "value": 0.10000000000000006,
+   "value": 0.10000000000000002,
    "allowable": 0.3,
    "higher_is_better": false,
-   "ratio": 2.9999999999999982,
+   "ratio": 2.999999999999999,
    "unit": "N/mm2",
    "note": "powder metal, dry",
    "ok": true
@@ -55,10 +55,10 @@
   },
   {
    "label": "shoe heat bound clears the facing ceiling",
-   "value": 74.38931821850721,
+   "value": 50.91220610256939,
    "allowable": 550.0,
    "higher_is_better": false,
-   "ratio": 7.393534625286649,
+   "ratio": 10.802910384436142,
    "unit": "deg C",
    "note": "upper bound, all heat into the shoes",
    "ok": true
